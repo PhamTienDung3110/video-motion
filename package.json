@@ -1,0 +1,29 @@
+{
+  "name": "reel-explainer-template",
+  "version": "1.0.0",
+  "description": "Data-driven Remotion 9:16 vertical tech-explainer Reel template (dark grid, macOS browser zoom, karaoke captions, animated badges, terminal typer)",
+  "scripts": {
+    "dev": "remotion studio",
+    "audio": "bash scripts/generate_audio.sh",
+    "audio:edge": "bash scripts/generate_audio.sh --engine edge",
+    "audio:aws-s3": "bash scripts/generate_audio.sh --config src/config/awsS3Reel.ts --out-ts src/config/generatedAwsS3Audio.ts --out-prefix aws-s3- --speed 0.90 --lead-in 0.45 --sentence-gap 0.65 --scene-tail 1.50 --bpm 98",
+    "build": "remotion bundle",
+    "render": "remotion render src/index.ts TechReel out/video.mp4 --codec=h264",
+    "render:fb": "remotion render src/index.ts TechReel-Facebook out/video-facebook.mp4 --codec=h264",
+    "render:yt": "remotion render src/index.ts TechReel-YouTube out/video-youtube.mp4 --codec=h264",
+    "render:aws-s3": "remotion render src/index.ts AwsS3Reel out/aws-s3-chuyen-de-01.mp4 --codec=h264 --concurrency=2",
+    "still": "remotion still src/index.ts TechReel out/preview.png --frame=60",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.547",
+    "@remotion/google-fonts": "4.0.547",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "remotion": "4.0.547"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^5.8.2"
+  }
+}
