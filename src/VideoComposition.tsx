@@ -81,7 +81,7 @@ export const VideoComposition: React.FC<VideoCompositionProps> = ({
   return (
     <AbsoluteFill>
       {/* Layer 1: Continuous dark grid + floating bokeh + scene-tinted radial glow */}
-      <Background accent={activeEntry.scene.accent} />
+      <Background accent={activeEntry.scene.accent} theme={config.theme} />
 
       {/* Layer 2: Sequential dip-to-background fades (zero ghosted overlapping text!) */}
       {entries.map((entry, idx) => (

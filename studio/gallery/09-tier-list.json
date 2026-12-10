@@ -1,0 +1,88 @@
+{
+  "id": "tier-list",
+  "name": "Tier list xếp hạng",
+  "category": "Tương tác",
+  "description": "Bảng S/A/B/C/D, từng mục rơi vào hàng của nó. Người xem tranh luận thứ hạng trong comment.",
+  "videoType": "reel-tiktok",
+  "config": {
+    "id": "tier-list",
+    "theme": "midnight",
+    "transitionFrames": 10,
+    "scenes": [
+      {
+        "id": "hook",
+        "type": "title-hook",
+        "accent": "red",
+        "durationSec": 3,
+        "kicker": "Quan điểm cá nhân",
+        "lines": [
+          "Xếp hạng món ăn",
+          "khi thức khuya code"
+        ],
+        "highlight": [
+          "thức khuya"
+        ],
+        "icon": "laptop",
+        "narration": "Xếp hạng món ăn khi thức khuya code. Quan điểm cá nhân thôi nhé."
+      },
+      {
+        "id": "tiers",
+        "type": "tier-list",
+        "accent": "red",
+        "durationSec": 12,
+        "title": "Đồ ăn đêm cho dev",
+        "tiers": [
+          "S",
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "items": [
+          {
+            "label": "Mì tôm trứng",
+            "tier": "S"
+          },
+          {
+            "label": "Bánh mì",
+            "tier": "A"
+          },
+          {
+            "label": "Trà sữa",
+            "tier": "B"
+          },
+          {
+            "label": "Cà phê thứ 4",
+            "tier": "D"
+          },
+          {
+            "label": "Phở",
+            "tier": "S"
+          },
+          {
+            "label": "Snack",
+            "tier": "C"
+          },
+          {
+            "label": "Nhịn đói",
+            "tier": "D"
+          }
+        ],
+        "narration": "Mì tôm trứng, hạng S. Bánh mì, hạng A. Trà sữa, hạng B. Ly cà phê thứ tư, hạng D. Phở, chắc chắn hạng S. Snack, hạng C. Và nhịn đói, hạng D."
+      },
+      {
+        "id": "cta",
+        "type": "cta-outro",
+        "accent": "red",
+        "durationSec": 4,
+        "hideCaptions": true,
+        "questionLines": [
+          "Bạn sẽ xếp",
+          "món nào khác?"
+        ],
+        "commentPrompt": "Comment tier list của bạn 👇",
+        "narration": "Bạn sẽ xếp món nào khác? Comment tier list của bạn nhé."
+      }
+    ]
+  }
+}

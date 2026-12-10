@@ -1,0 +1,63 @@
+{
+  "id": "flash-sale",
+  "name": "Flash sale / Giới thiệu sản phẩm",
+  "category": "Bán hàng",
+  "description": "Ảnh sản phẩm nổi, giá cũ bị gạch, giá mới bật lên, đồng hồ đếm ngược. Thêm `image` là URL ảnh sản phẩm của bạn.",
+  "videoType": "reel-facebook",
+  "config": {
+    "id": "flash-sale",
+    "theme": "sunset",
+    "transitionFrames": 10,
+    "scenes": [
+      {
+        "id": "hook",
+        "type": "title-hook",
+        "accent": "red",
+        "durationSec": 3,
+        "kicker": "Chỉ hôm nay",
+        "lines": [
+          "Giảm sốc",
+          "trong 3 giờ"
+        ],
+        "highlight": [
+          "Giảm sốc"
+        ],
+        "icon": "bell",
+        "narration": "Giảm sốc, chỉ trong ba giờ."
+      },
+      {
+        "id": "product",
+        "type": "product-sale",
+        "accent": "amber",
+        "durationSec": 8,
+        "badge": "Flash sale",
+        "name": "Tai nghe không dây XYZ",
+        "icon": "music",
+        "oldPrice": "1.290.000đ",
+        "price": "790.000đ",
+        "discount": "-39%",
+        "features": [
+          "Chống ồn",
+          "Pin 30 giờ",
+          "Bảo hành 12 tháng"
+        ],
+        "countdown": "02:59:59",
+        "cta": "Mua ngay",
+        "narration": "Tai nghe không dây XYZ, chống ồn, pin ba mươi giờ. Giá chỉ còn bảy trăm chín mươi nghìn. Chương trình kết thúc sau ba giờ."
+      },
+      {
+        "id": "cta",
+        "type": "cta-outro",
+        "accent": "amber",
+        "durationSec": 4,
+        "hideCaptions": true,
+        "questionLines": [
+          "Muốn nhận",
+          "mã giảm thêm?"
+        ],
+        "commentPrompt": "Comment “MUA” 👇",
+        "narration": "Muốn nhận mã giảm thêm? Comment mua nhé."
+      }
+    ]
+  }
+}

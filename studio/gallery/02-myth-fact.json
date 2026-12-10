@@ -1,0 +1,76 @@
+{
+  "id": "myth-fact",
+  "name": "Lầm tưởng vs Sự thật",
+  "category": "So sánh",
+  "description": "Thẻ “Lầm tưởng” bị gạch đi, thẻ “Sự thật” bật lên. Hợp nội dung phá bỏ hiểu lầm.",
+  "videoType": "reel-instagram",
+  "config": {
+    "id": "myth-fact",
+    "theme": "ocean",
+    "transitionFrames": 10,
+    "scenes": [
+      {
+        "id": "hook",
+        "type": "title-hook",
+        "accent": "blue",
+        "durationSec": 3.5,
+        "kicker": "Bảo mật",
+        "lines": [
+          "Bạn vẫn tin",
+          "2 điều này",
+          "về mật khẩu?"
+        ],
+        "highlight": [
+          "mật khẩu"
+        ],
+        "icon": "alert",
+        "narration": "Bạn vẫn tin hai điều này về mật khẩu?"
+      },
+      {
+        "id": "myth-1",
+        "type": "split-compare",
+        "accent": "blue",
+        "durationSec": 5.5,
+        "title": "Lầm tưởng #1",
+        "top": {
+          "label": "Lầm tưởng",
+          "text": "Mật khẩu phức tạp là đủ an toàn"
+        },
+        "bottom": {
+          "label": "Sự thật",
+          "text": "Dùng lại một mật khẩu ở nhiều nơi mới là rủi ro lớn nhất"
+        },
+        "narration": "Nhiều người nghĩ mật khẩu phức tạp là đủ. Thật ra dùng lại một mật khẩu ở nhiều nơi mới là rủi ro lớn nhất."
+      },
+      {
+        "id": "myth-2",
+        "type": "split-compare",
+        "accent": "green",
+        "durationSec": 5.5,
+        "title": "Lầm tưởng #2",
+        "top": {
+          "label": "Lầm tưởng",
+          "text": "Bật xác thực 2 bước rất phiền"
+        },
+        "bottom": {
+          "label": "Sự thật",
+          "text": "Chỉ mất vài giây, chặn gần hết các vụ chiếm tài khoản"
+        },
+        "narration": "Bật xác thực hai bước không hề phiền. Chỉ mất vài giây mà chặn gần hết các vụ chiếm tài khoản."
+      },
+      {
+        "id": "cta",
+        "type": "cta-outro",
+        "accent": "blue",
+        "durationSec": 4,
+        "hideCaptions": true,
+        "questionLines": [
+          "Bạn từng tin",
+          "điều nào?"
+        ],
+        "commentPrompt": "Comment 1 hoặc 2 👇",
+        "narration": "Bạn từng tin điều nào? Comment một hoặc hai nhé."
+      }
+    ]
+  }
+}

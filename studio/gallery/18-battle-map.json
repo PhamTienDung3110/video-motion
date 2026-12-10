@@ -1,0 +1,157 @@
+{
+  "id": "battle-map",
+  "name": "Bản đồ trận đánh",
+  "category": "Lịch sử",
+  "description": "Bản đồ giấy cổ: sông được vẽ ra, địa điểm hiện lên, mũi tên hành quân hai phe chạy lần lượt. Có thể thay bằng ảnh bản đồ thật (`image`).",
+  "videoType": "shorts-youtube",
+  "config": {
+    "id": "battle-map",
+    "theme": "vintage",
+    "transitionFrames": 10,
+    "scenes": [
+      {
+        "id": "hook",
+        "type": "title-hook",
+        "accent": "amber",
+        "durationSec": 3,
+        "kicker": "Năm 1288",
+        "lines": [
+          "Trận đánh dùng",
+          "cả thuỷ triều",
+          "làm vũ khí"
+        ],
+        "highlight": [
+          "thuỷ triều"
+        ],
+        "narration": "Trận đánh dùng cả thuỷ triều làm vũ khí."
+      },
+      {
+        "id": "map",
+        "type": "map-story",
+        "accent": "amber",
+        "durationSec": 13,
+        "title": "Sông Bạch Đằng, 1288",
+        "water": [
+          [
+            [
+              8,
+              4
+            ],
+            [
+              30,
+              26
+            ],
+            [
+              46,
+              44
+            ],
+            [
+              58,
+              62
+            ],
+            [
+              72,
+              80
+            ],
+            [
+              90,
+              97
+            ]
+          ]
+        ],
+        "markers": [
+          {
+            "x": 56,
+            "y": 58,
+            "label": "Bãi cọc",
+            "kind": "battle"
+          },
+          {
+            "x": 26,
+            "y": 56,
+            "label": "Quân Trần mai phục",
+            "kind": "camp"
+          },
+          {
+            "x": 76,
+            "y": 46,
+            "label": "Quân Trần mai phục",
+            "kind": "camp"
+          },
+          {
+            "x": 82,
+            "y": 90,
+            "label": "Ra biển"
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              20,
+              16
+            ],
+            "to": [
+              50,
+              52
+            ],
+            "side": "a",
+            "label": "Thuyền Nguyên rút",
+            "curve": 0.05
+          },
+          {
+            "from": [
+              30,
+              60
+            ],
+            "to": [
+              52,
+              62
+            ],
+            "side": "b",
+            "curve": -0.2
+          },
+          {
+            "from": [
+              74,
+              50
+            ],
+            "to": [
+              61,
+              60
+            ],
+            "side": "b",
+            "curve": 0.2
+          }
+        ],
+        "legend": {
+          "a": "Thuỷ quân Nguyên",
+          "b": "Quân Trần"
+        },
+        "narration": "Trần Hưng Đạo cho cắm cọc gỗ dưới lòng sông Bạch Đằng. Lúc triều lên, quân Trần nhử thuỷ quân Nguyên đi vào. Khi nước rút, thuyền giặc mắc cọc, quân Trần từ hai bên bờ đánh ra."
+      },
+      {
+        "id": "fact",
+        "type": "archive-fact",
+        "accent": "amber",
+        "durationSec": 5,
+        "label": "Kết quả",
+        "year": "1288",
+        "text": "Thuỷ quân Nguyên bị đánh tan, tướng Ô Mã Nhi bị bắt sống.",
+        "narration": "Thuỷ quân Nguyên bị đánh tan, tướng Ô Mã Nhi bị bắt sống."
+      },
+      {
+        "id": "cta",
+        "type": "cta-outro",
+        "accent": "amber",
+        "durationSec": 4,
+        "hideCaptions": true,
+        "questionLines": [
+          "Bạn muốn xem",
+          "trận đánh nào tiếp?"
+        ],
+        "commentPrompt": "Comment tên trận 👇",
+        "narration": "Bạn muốn xem trận đánh nào tiếp theo? Comment tên trận nhé."
+      }
+    ]
+  }
+}

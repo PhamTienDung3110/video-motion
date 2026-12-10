@@ -1,0 +1,83 @@
+{
+  "id": "top-list",
+  "name": "Top list đếm ngược",
+  "category": "Listicle",
+  "description": "Hook chữ lớn → từng mục #3 #2 #1 với số khổng lồ và thanh tiến độ. Kiểu “Top N” giữ người xem tới cuối.",
+  "videoType": "reel-facebook",
+  "config": {
+    "id": "top-list",
+    "theme": "midnight",
+    "transitionFrames": 10,
+    "scenes": [
+      {
+        "id": "hook",
+        "type": "title-hook",
+        "accent": "amber",
+        "durationSec": 3.5,
+        "kicker": "Mẹo học tập",
+        "lines": [
+          "3 thói quen",
+          "giúp bạn học",
+          "nhanh gấp đôi"
+        ],
+        "highlight": [
+          "nhanh gấp đôi"
+        ],
+        "icon": "brain",
+        "narration": "Ba thói quen giúp bạn học nhanh gấp đôi. Số một sẽ làm bạn bất ngờ."
+      },
+      {
+        "id": "item-3",
+        "type": "list-item",
+        "accent": "blue",
+        "durationSec": 4,
+        "number": 3,
+        "total": 3,
+        "listTitle": "Top 3 thói quen",
+        "title": "Học theo khung 25 phút",
+        "body": "Tập trung 25 phút, nghỉ 5 phút.\nNão nhớ lâu hơn khi được nghỉ.",
+        "icon": "bell",
+        "narration": "Số ba: học theo khung hai mươi lăm phút, rồi nghỉ năm phút."
+      },
+      {
+        "id": "item-2",
+        "type": "list-item",
+        "accent": "green",
+        "durationSec": 4,
+        "number": 2,
+        "total": 3,
+        "listTitle": "Top 3 thói quen",
+        "title": "Tự giảng lại cho người khác",
+        "body": "Giải thích được bằng lời đơn giản\nnghĩa là bạn đã hiểu thật.",
+        "icon": "mic",
+        "narration": "Số hai: tự giảng lại cho người khác bằng lời thật đơn giản."
+      },
+      {
+        "id": "item-1",
+        "type": "list-item",
+        "accent": "purple",
+        "durationSec": 4.5,
+        "number": 1,
+        "total": 3,
+        "listTitle": "Top 3 thói quen",
+        "title": "Ôn lại đúng lúc sắp quên",
+        "body": "Ôn sau 1 ngày, 3 ngày, 7 ngày.\nÍt thời gian hơn, nhớ lâu hơn.",
+        "icon": "bulb",
+        "narration": "Và số một: ôn lại đúng lúc sắp quên, sau một ngày, ba ngày, rồi bảy ngày."
+      },
+      {
+        "id": "cta",
+        "type": "cta-outro",
+        "accent": "purple",
+        "durationSec": 4,
+        "hideCaptions": true,
+        "questionLines": [
+          "Bạn đang dùng",
+          "thói quen nào?"
+        ],
+        "commentPrompt": "Comment số của bạn 👇",
+        "narration": "Bạn đang dùng thói quen nào? Comment cho mình biết nhé."
+      }
+    ]
+  }
+}

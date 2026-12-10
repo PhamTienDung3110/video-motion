@@ -1,0 +1,59 @@
+{
+  "id": "before-after",
+  "name": "Trước / Sau",
+  "category": "So sánh",
+  "description": "Cùng một việc, làm trước và sau khi áp dụng mẹo. Thẻ “Sau” thắng rõ ràng.",
+  "videoType": "reel-tiktok",
+  "config": {
+    "id": "before-after",
+    "theme": "sunset",
+    "transitionFrames": 10,
+    "scenes": [
+      {
+        "id": "hook",
+        "type": "title-hook",
+        "accent": "purple",
+        "durationSec": 3,
+        "kicker": "Viết caption",
+        "lines": [
+          "Sửa 1 câu",
+          "caption tăng",
+          "gấp đôi tương tác"
+        ],
+        "highlight": [
+          "gấp đôi"
+        ],
+        "narration": "Sửa một câu caption, tương tác tăng gấp đôi."
+      },
+      {
+        "id": "ba-1",
+        "type": "split-compare",
+        "accent": "purple",
+        "durationSec": 6,
+        "title": "Câu mở đầu",
+        "top": {
+          "label": "Trước",
+          "text": "Hôm nay mình chia sẻ vài mẹo về Excel"
+        },
+        "bottom": {
+          "label": "Sau",
+          "text": "Mẹo Excel này giúp mình về sớm 1 tiếng mỗi ngày"
+        },
+        "narration": "Đừng viết: hôm nay mình chia sẻ vài mẹo. Hãy nói thẳng lợi ích: mẹo này giúp mình về sớm một tiếng mỗi ngày."
+      },
+      {
+        "id": "cta",
+        "type": "cta-outro",
+        "accent": "purple",
+        "durationSec": 4,
+        "hideCaptions": true,
+        "questionLines": [
+          "Bạn sẽ sửa",
+          "caption nào?"
+        ],
+        "commentPrompt": "Comment caption của bạn 👇",
+        "narration": "Bạn sẽ sửa caption nào? Comment để mình góp ý nhé."
+      }
+    ]
+  }
+}

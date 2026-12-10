@@ -1,0 +1,47 @@
+{
+  "id": "quote",
+  "name": "Trích dẫn truyền cảm hứng",
+  "category": "Truyền cảm hứng",
+  "description": "Dấu ngoặc lớn, chữ hiện dần theo nhịp đọc, tên tác giả xuất hiện cuối. Nền đen tối giản.",
+  "videoType": "reel-instagram",
+  "config": {
+    "id": "quote",
+    "theme": "noir",
+    "transitionFrames": 12,
+    "scenes": [
+      {
+        "id": "quote-1",
+        "type": "quote",
+        "accent": "amber",
+        "durationSec": 6,
+        "text": "Bạn không cần thấy cả cầu thang. Chỉ cần bước lên bậc đầu tiên.",
+        "author": "Tên tác giả",
+        "role": "Thay bằng nguồn trích dẫn của bạn",
+        "narration": "Bạn không cần thấy cả cầu thang. Chỉ cần bước lên bậc đầu tiên."
+      },
+      {
+        "id": "quote-2",
+        "type": "quote",
+        "accent": "purple",
+        "durationSec": 6,
+        "text": "Mỗi ngày tiến bộ 1% — sau một năm, bạn là một con người khác.",
+        "author": "Tên tác giả",
+        "role": "Thay bằng nguồn trích dẫn của bạn",
+        "narration": "Mỗi ngày tiến bộ một phần trăm. Sau một năm, bạn là một con người khác."
+      },
+      {
+        "id": "cta",
+        "type": "cta-outro",
+        "accent": "amber",
+        "durationSec": 4,
+        "hideCaptions": true,
+        "questionLines": [
+          "Câu nào",
+          "chạm tới bạn?"
+        ],
+        "commentPrompt": "Lưu lại để đọc mỗi sáng 🔖",
+        "narration": "Câu nào chạm tới bạn? Lưu lại để đọc mỗi sáng nhé."
+      }
+    ]
+  }
+}

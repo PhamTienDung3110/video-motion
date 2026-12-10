@@ -1,0 +1,106 @@
+{
+  "id": "stages",
+  "name": "5 giai đoạn của…",
+  "category": "Listicle",
+  "description": "Mỗi giai đoạn một cảnh, thanh “mức độ hỗn loạn” tăng dần và hình rung mạnh hơn. Hài, dễ đồng cảm.",
+  "videoType": "reel-tiktok",
+  "config": {
+    "id": "stages",
+    "theme": "sunset",
+    "transitionFrames": 8,
+    "scenes": [
+      {
+        "id": "hook",
+        "type": "title-hook",
+        "accent": "amber",
+        "durationSec": 3,
+        "kicker": "Dev nào cũng từng",
+        "lines": [
+          "5 giai đoạn",
+          "khi sửa bug"
+        ],
+        "highlight": [
+          "sửa bug"
+        ],
+        "icon": "wrench",
+        "narration": "Năm giai đoạn khi sửa bug."
+      },
+      {
+        "id": "s1",
+        "type": "stage",
+        "accent": "green",
+        "durationSec": 3,
+        "index": 1,
+        "total": 5,
+        "listTitle": "5 giai đoạn sửa bug",
+        "title": "Chắc lỗi nhỏ thôi",
+        "caption": "5 phút là xong",
+        "icon": "spark",
+        "narration": "Một: chắc lỗi nhỏ thôi, năm phút là xong."
+      },
+      {
+        "id": "s2",
+        "type": "stage",
+        "accent": "green",
+        "durationSec": 3,
+        "index": 2,
+        "total": 5,
+        "listTitle": "5 giai đoạn sửa bug",
+        "title": "Ủa sao máy mình chạy được?",
+        "icon": "laptop",
+        "narration": "Hai: ủa, sao máy mình chạy được?"
+      },
+      {
+        "id": "s3",
+        "type": "stage",
+        "accent": "amber",
+        "durationSec": 3,
+        "index": 3,
+        "total": 5,
+        "listTitle": "5 giai đoạn sửa bug",
+        "title": "Thêm console.log khắp nơi",
+        "icon": "code",
+        "narration": "Ba: thêm console log khắp nơi."
+      },
+      {
+        "id": "s4",
+        "type": "stage",
+        "accent": "red",
+        "durationSec": 3,
+        "index": 4,
+        "total": 5,
+        "listTitle": "5 giai đoạn sửa bug",
+        "title": "Nghi ngờ cả thư viện",
+        "caption": "chắc lỗi của framework",
+        "icon": "alert",
+        "narration": "Bốn: nghi ngờ cả thư viện."
+      },
+      {
+        "id": "s5",
+        "type": "stage",
+        "accent": "red",
+        "durationSec": 3.5,
+        "index": 5,
+        "total": 5,
+        "listTitle": "5 giai đoạn sửa bug",
+        "title": "Thiếu một dấu phẩy",
+        "caption": "mất cả buổi chiều",
+        "icon": "brain",
+        "narration": "Năm: hoá ra thiếu một dấu phẩy."
+      },
+      {
+        "id": "cta",
+        "type": "cta-outro",
+        "accent": "amber",
+        "durationSec": 4,
+        "hideCaptions": true,
+        "questionLines": [
+          "Bạn đang ở",
+          "giai đoạn mấy?"
+        ],
+        "commentPrompt": "Comment số 👇",
+        "narration": "Bạn đang ở giai đoạn mấy? Comment số nhé."
+      }
+    ]
+  }
+}

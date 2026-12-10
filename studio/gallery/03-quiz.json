@@ -1,0 +1,75 @@
+{
+  "id": "quiz",
+  "name": "Đố vui 3 giây",
+  "category": "Tương tác",
+  "description": "Câu hỏi trắc nghiệm A/B/C/D với vòng đếm ngược, rồi lật đáp án. Kéo comment rất mạnh.",
+  "videoType": "reel-tiktok",
+  "config": {
+    "id": "quiz",
+    "theme": "sunset",
+    "transitionFrames": 10,
+    "scenes": [
+      {
+        "id": "hook",
+        "type": "title-hook",
+        "accent": "amber",
+        "durationSec": 3,
+        "kicker": "Thử thách",
+        "lines": [
+          "Chỉ 10% trả lời",
+          "đúng câu này"
+        ],
+        "highlight": [
+          "10%"
+        ],
+        "narration": "Chỉ mười phần trăm người xem trả lời đúng câu này."
+      },
+      {
+        "id": "q1",
+        "type": "quiz",
+        "accent": "amber",
+        "durationSec": 7,
+        "label": "Câu 1",
+        "question": "Dịch vụ AWS nào dùng để lưu trữ file dạng object?",
+        "options": [
+          "EC2",
+          "S3",
+          "RDS",
+          "Lambda"
+        ],
+        "answerIndex": 1,
+        "explanation": "S3 = Simple Storage Service, lưu object không giới hạn dung lượng.",
+        "narration": "Dịch vụ AWS nào dùng để lưu trữ file dạng object? Ba, hai, một. Đáp án là S3."
+      },
+      {
+        "id": "q2",
+        "type": "quiz",
+        "accent": "red",
+        "durationSec": 7,
+        "label": "Câu 2",
+        "question": "Lệnh nào hiển thị các commit gần nhất trong Git?",
+        "options": [
+          "git status",
+          "git log",
+          "git push"
+        ],
+        "answerIndex": 1,
+        "explanation": "git log liệt kê lịch sử commit, mới nhất ở trên.",
+        "narration": "Lệnh nào hiển thị các commit gần nhất trong Git? Đáp án là git log."
+      },
+      {
+        "id": "cta",
+        "type": "cta-outro",
+        "accent": "amber",
+        "durationSec": 4,
+        "hideCaptions": true,
+        "questionLines": [
+          "Bạn đúng",
+          "mấy câu?"
+        ],
+        "commentPrompt": "Comment điểm của bạn 👇",
+        "narration": "Bạn đúng mấy câu? Comment điểm của bạn nhé."
+      }
+    ]
+  }
+}

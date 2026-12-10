@@ -43,7 +43,23 @@ SR = 48_000
 
 
 def extract_scenes_from_ts(ts_path: Path) -> List[Dict]:
-    """Parse scene id, narration, hideCaptions, and default durationSec from sampleReel.ts."""
+    """Parse scene id, narration, hideCaptions, and default durationSec from a .ts or .json config."""
+    if ts_path.suffix.lower() == ".json":
+        data = json.loads(ts_path.read_text(encoding="utf-8"))
+        raw_scenes = data.get("scenes") if isinstance(data, dict) else None
+        if not raw_scenes and isinstance(data, dict) and isinstance(data.get("config"), dict):
+            raw_scenes = data["config"].get("scenes")
+        if not raw_scenes:
+            raise RuntimeError(f"No `scenes` array in {ts_path}")
+        return [
+            {
+                "id": str(sc["id"]),
+                "defaultDurationSec": float(sc.get("durationSec", 4.0)),
+                "hideCaptions": bool(sc.get("hideCaptions", False)),
+                "narration": str(sc.get("narration") or "").strip(),
+            }
+            for sc in raw_scenes
+        ]
     # Use node with esbuild/strip or a lightweight regex block extractor per scene object.
     text = ts_path.read_text(encoding="utf-8")
     # Match each scene block inside `scenes: [ ... ]`
@@ -105,6 +121,41 @@ def prepare_tts_text(narration: str) -> str:
         (r"\b99,6%\b", "chín mươi chín phẩy sáu phần trăm"),
         (r"\b99%\b", "chín mươi chín phần trăm"),
         (r"\b98%\b", "chín mươi tám phần trăm"),
+        # Course vocabulary (Claude architect series): spell acronyms, read domains.
+        (r"\bClaude\.ai\b", "Claude chấm ai"),
+        (r"\bMCP\b", "em xi pi"),
+        (r"\bAPI\b", "ây pi ai"),
+        (r"\bAPIs\b", "ây pi ai"),
+        (r"\bSDK\b", "ét đi kây"),
+        (r"\bRAG\b", "rác"),
+        (r"\bLLM\b", "eo eo em"),
+        (r"\bOCR\b", "ô xi a"),
+        (r"\bFAQ\b", "ép ây kiu"),
+        (r"\bJSON\b", "giây sơn"),
+        (r"\bAI\b", "ây ai"),
+        (r"\beval\b", "i-van"),
+        (r"\bevals\b", "i-van"),
+        (r"\bAWS\b", "ây đắp liu ét"),
+        (r"\bGCP\b", "gi xi pi"),
+        (r"\bBAA\b", "bê ây ây"),
+        (r"\bSSO\b", "ét ét ô"),
+        (r"\bSQL\b", "ét kiu eo"),
+        (r"\bIAM\b", "ai em"),
+        (r"\bGDPR\b", "gi đi pi a"),
+        (r"\bHIPAA\b", "hi-pa"),
+        (r"\bHTTP\b", "ếch ti ti pi"),
+        (r"\bCRM\b", "xi a em"),
+        (r"\bBM25\b", "bê em hai lăm"),
+        (r"\bDPA\b", "đi pi ây"),
+        (r"\bFedRAMP\b", "phét ram"),
+        (r"\bIDE\b", "ai đi i"),
+        (r"\bCSP\b", "xi ét pi"),
+        (r"\bML\b", "em eo"),
+        (r"\bCI\b", "xi ai"),
+        (r"\bID\b", "ai đi"),
+        (r"\bVS Code\b", "vi ét code"),
+        (r"\bM1\b", "em một"),
+        (r"\bAB(\d+)", r"A B \1"),
     ]
     for pattern, repl in replacements:
         s = re.sub(pattern, repl, s)
@@ -691,6 +742,8 @@ def main() -> None:
     parser.add_argument("--config", default=str(SAMPLE_REEL_TS), help="Path to scene config .ts file")
     parser.add_argument("--out-ts", default=str(OUT_TS_FILE), help="Path to output generatedAudio .ts file")
     parser.add_argument("--out-prefix", default="", help="Optional filename prefix in public/audio/ (e.g. 'aws-s3-')")
+    parser.add_argument("--out-audio-dir", default=None, help="Directory for voiceover/bgm mp3 (default: public/audio)")
+    parser.add_argument("--out-json", default=None, help="Write durations + captions as JSON here instead of the .ts file")
     parser.add_argument("--engine", choices=["vieneu", "edge"], default="vieneu")
     parser.add_argument("--voice", default=None, help="Preset voice name (default: 'Hải Đăng' for vieneu, 'vi-VN-NamMinhNeural' for edge)")
     parser.add_argument("--precision", choices=["fp32", "int8"], default="fp32", help="VieNeu ONNX precision (use fp32 on non-VNNI CPUs)")
@@ -707,6 +760,9 @@ def main() -> None:
     config_path = Path(args.config).resolve()
     out_ts_path = Path(args.out_ts).resolve()
     prefix = args.out_prefix
+    global OUT_AUDIO_DIR
+    if args.out_audio_dir:
+        OUT_AUDIO_DIR = Path(args.out_audio_dir).resolve()
 
     voice = args.voice or ("Hải Đăng" if args.engine == "vieneu" else "vi-VN-NamMinhNeural")
     ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
@@ -796,6 +852,21 @@ def main() -> None:
         )
         print(f"Wrote BGM: {out_bgm_mp3}")
 
+    if args.out_json:
+        Path(args.out_json).write_text(
+            json.dumps(
+                {
+                    "engine": args.engine,
+                    "voice": voice,
+                    "sceneDurations": scene_durations,
+                    "wordCaptions": captions,
+                },
+                ensure_ascii=False,
+            ),
+            encoding="utf-8",
+        )
+        print(f"Wrote {args.out_json} ({len(captions)} synced word captions across {len(scene_durations)} scenes).")
+        return
     write_generated_ts(out_ts_path, args.engine, voice, scene_durations, captions)
     print(f"Wrote {out_ts_path} ({len(captions)} synced word captions across {len(scene_durations)} scenes).")
 

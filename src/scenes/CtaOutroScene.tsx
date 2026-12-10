@@ -9,6 +9,7 @@ const DEFAULT_PLATFORM_CTA: Record<PlatformType, string> = {
   facebook: "Theo dõi trang",
   youtube: "Đăng ký kênh",
   tiktok: "Follow kênh",
+  instagram: "Follow ngay",
 };
 
 export const CtaOutroScene: React.FC<{

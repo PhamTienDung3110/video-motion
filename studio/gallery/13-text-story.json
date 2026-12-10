@@ -1,0 +1,38 @@
+{
+  "id": "text-story",
+  "name": "Kể chuyện bằng chữ",
+  "category": "Kể chuyện",
+  "description": "Thẻ bài đăng kiểu diễn đàn, chữ sáng dần theo lời đọc và tự cuộn. Một trong các kiểu không lộ mặt phổ biến nhất.",
+  "videoType": "reel-facebook",
+  "config": {
+    "id": "text-story",
+    "theme": "midnight",
+    "transitionFrames": 10,
+    "scenes": [
+      {
+        "id": "story",
+        "type": "text-story",
+        "accent": "amber",
+        "durationSec": 16,
+        "community": "Chuyện nghề IT",
+        "author": "Ẩn danh",
+        "title": "Lần đầu mình deploy lên production",
+        "body": "Năm đầu đi làm, mình được giao deploy bản cập nhật nhỏ vào chiều thứ Sáu. Mọi thứ chạy ngon trên máy, test xanh hết. Bấm deploy xong mình tắt máy đi ăn tối.\n\n20 phút sau, điện thoại rung liên tục. Trang thanh toán trắng xoá. Hoá ra mình trỏ nhầm file cấu hình của môi trường test.\n\nAnh lead gọi lại, không mắng câu nào, chỉ bảo: “Rollback trước, rút kinh nghiệm sau.” Từ hôm đó team có luật: không deploy chiều thứ Sáu.",
+        "narration": "Năm đầu đi làm, mình được giao deploy bản cập nhật nhỏ vào chiều thứ Sáu. Mọi thứ chạy ngon trên máy. Bấm deploy xong mình đi ăn tối. Hai mươi phút sau, điện thoại rung liên tục. Trang thanh toán trắng xoá, vì mình trỏ nhầm file cấu hình. Anh lead chỉ bảo: rollback trước, rút kinh nghiệm sau. Từ hôm đó, team có luật: không deploy chiều thứ Sáu."
+      },
+      {
+        "id": "cta",
+        "type": "cta-outro",
+        "accent": "amber",
+        "durationSec": 4,
+        "hideCaptions": true,
+        "questionLines": [
+          "Lần deploy",
+          "đáng nhớ của bạn?"
+        ],
+        "commentPrompt": "Kể trong comment 👇",
+        "narration": "Lần deploy đáng nhớ nhất của bạn là gì? Kể cho mình nghe nhé."
+      }
+    ]
+  }
+}

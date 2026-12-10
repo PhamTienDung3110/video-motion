@@ -1,0 +1,58 @@
+{
+  "id": "checklist",
+  "name": "Checklist từng bước",
+  "category": "Hướng dẫn",
+  "description": "Danh sách việc được tick lần lượt theo lời đọc. Hợp hướng dẫn, quy trình, “trước khi làm X”.",
+  "videoType": "reel-instagram",
+  "config": {
+    "id": "checklist",
+    "theme": "ocean",
+    "transitionFrames": 10,
+    "scenes": [
+      {
+        "id": "hook",
+        "type": "title-hook",
+        "accent": "green",
+        "durationSec": 3,
+        "kicker": "Lưu lại ngay",
+        "lines": [
+          "Check 4 điều này",
+          "trước khi đăng Reels"
+        ],
+        "highlight": [
+          "4"
+        ],
+        "icon": "bookmark",
+        "narration": "Kiểm tra bốn điều này trước khi đăng Reels."
+      },
+      {
+        "id": "list",
+        "type": "checklist",
+        "accent": "green",
+        "durationSec": 9,
+        "eyebrow": "Checklist đăng video",
+        "title": "Trước khi bấm Đăng",
+        "items": [
+          "Hook rõ trong 3 giây đầu",
+          "Phụ đề to, không bị UI che",
+          "Nhạc nền nhỏ hơn giọng đọc",
+          "Kêu gọi comment ở cuối"
+        ],
+        "narration": "Hook rõ trong ba giây đầu. Phụ đề to, không bị che. Nhạc nền nhỏ hơn giọng đọc. Và kêu gọi comment ở cuối."
+      },
+      {
+        "id": "cta",
+        "type": "cta-outro",
+        "accent": "green",
+        "durationSec": 4,
+        "hideCaptions": true,
+        "questionLines": [
+          "Bạn hay quên",
+          "bước nào?"
+        ],
+        "commentPrompt": "Lưu lại để dùng 🔖",
+        "narration": "Bạn hay quên bước nào? Lưu video lại để dùng nhé."
+      }
+    ]
+  }
+}

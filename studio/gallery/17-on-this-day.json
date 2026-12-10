@@ -1,0 +1,50 @@
+{
+  "id": "on-this-day",
+  "name": "Ngày này năm xưa",
+  "category": "Lịch sử",
+  "description": "Tờ lịch lật xuống, con dấu năm đóng mạnh, rồi hiện sự kiện. Đăng đều mỗi ngày theo đúng ngày lịch.",
+  "videoType": "reel-facebook",
+  "config": {
+    "id": "on-this-day",
+    "theme": "vintage",
+    "transitionFrames": 10,
+    "scenes": [
+      {
+        "id": "day",
+        "type": "on-this-day",
+        "accent": "amber",
+        "durationSec": 7,
+        "day": 2,
+        "month": 9,
+        "year": "1945",
+        "headline": "Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập",
+        "detail": "khai sinh nước Việt Nam Dân chủ Cộng hoà",
+        "place": "Quảng trường Ba Đình, Hà Nội",
+        "narration": "Ngày này năm xưa, mùng hai tháng chín năm một chín bốn lăm, tại Quảng trường Ba Đình, Chủ tịch Hồ Chí Minh đọc bản Tuyên ngôn Độc lập, khai sinh nước Việt Nam Dân chủ Cộng hoà."
+      },
+      {
+        "id": "fact",
+        "type": "archive-fact",
+        "accent": "amber",
+        "durationSec": 7,
+        "label": "Bạn có biết?",
+        "year": "1945",
+        "text": "Bản Tuyên ngôn mở đầu bằng lời trích Tuyên ngôn Độc lập của Mỹ năm 1776 và Tuyên ngôn Nhân quyền và Dân quyền của Pháp.",
+        "narration": "Bạn có biết? Bản Tuyên ngôn mở đầu bằng lời trích Tuyên ngôn Độc lập của Mỹ năm một bảy bảy sáu, và Tuyên ngôn Nhân quyền và Dân quyền của Pháp."
+      },
+      {
+        "id": "cta",
+        "type": "cta-outro",
+        "accent": "amber",
+        "durationSec": 4,
+        "hideCaptions": true,
+        "questionLines": [
+          "Theo dõi để xem",
+          "ngày mai có gì"
+        ],
+        "commentPrompt": "Lưu lại 🔖",
+        "narration": "Theo dõi để xem ngày mai năm xưa có gì nhé."
+      }
+    ]
+  }
+}

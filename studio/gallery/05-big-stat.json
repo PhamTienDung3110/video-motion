@@ -1,0 +1,69 @@
+{
+  "id": "big-stat",
+  "name": "Con số gây sốc",
+  "category": "Số liệu",
+  "description": "Một con số khổng lồ đếm lên, kèm nhãn và bối cảnh. Hợp tin nhanh, báo cáo, case study.",
+  "videoType": "reel-facebook",
+  "config": {
+    "id": "big-stat",
+    "theme": "midnight",
+    "transitionFrames": 10,
+    "scenes": [
+      {
+        "id": "hook",
+        "type": "title-hook",
+        "accent": "red",
+        "durationSec": 3,
+        "kicker": "Số liệu",
+        "lines": [
+          "Con số này",
+          "khiến mình",
+          "giật mình"
+        ],
+        "highlight": [
+          "giật mình"
+        ],
+        "icon": "eye",
+        "narration": "Con số này khiến mình giật mình."
+      },
+      {
+        "id": "stat-1",
+        "type": "big-stat",
+        "accent": "red",
+        "durationSec": 5,
+        "eyebrow": "Mỗi ngày",
+        "value": 3,
+        "suffix": " giây",
+        "label": "là thời gian người xem quyết định lướt qua",
+        "context": "Số liệu ví dụ — thay bằng số liệu có nguồn của bạn.",
+        "narration": "Chỉ ba giây là đủ để người xem quyết định lướt qua video của bạn."
+      },
+      {
+        "id": "stat-2",
+        "type": "big-stat",
+        "accent": "green",
+        "durationSec": 5,
+        "eyebrow": "Nếu giữ được hook",
+        "value": 2.5,
+        "decimals": 1,
+        "suffix": "x",
+        "label": "lượt xem hết video",
+        "context": "Số liệu ví dụ — thay bằng số liệu có nguồn của bạn.",
+        "narration": "Nhưng nếu giữ được hook, lượt xem hết video có thể tăng gấp hai phẩy năm lần."
+      },
+      {
+        "id": "cta",
+        "type": "cta-outro",
+        "accent": "green",
+        "durationSec": 4,
+        "hideCaptions": true,
+        "questionLines": [
+          "Bạn mất bao lâu",
+          "để vào ý chính?"
+        ],
+        "commentPrompt": "Comment số giây 👇",
+        "narration": "Bạn mất bao lâu để vào ý chính? Comment cho mình nhé."
+      }
+    ]
+  }
+}

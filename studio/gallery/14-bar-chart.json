@@ -1,0 +1,74 @@
+{
+  "id": "bar-chart",
+  "name": "Biểu đồ số liệu",
+  "category": "Số liệu",
+  "description": "Các cột chạy dài ra, số đếm lên, cột nổi bật phát sáng. Hợp so sánh, báo cáo, “một ngày của tôi”.",
+  "videoType": "reel-instagram",
+  "config": {
+    "id": "bar-chart",
+    "theme": "midnight",
+    "transitionFrames": 10,
+    "scenes": [
+      {
+        "id": "hook",
+        "type": "title-hook",
+        "accent": "purple",
+        "durationSec": 3,
+        "kicker": "Sự thật phũ phàng",
+        "lines": [
+          "Một ngày",
+          "của dev thực sự"
+        ],
+        "highlight": [
+          "thực sự"
+        ],
+        "icon": "eye",
+        "narration": "Một ngày của dev thực sự trông như thế nào?"
+      },
+      {
+        "id": "chart",
+        "type": "bar-chart",
+        "accent": "purple",
+        "durationSec": 8,
+        "title": "Giờ mỗi ngày dùng cho…",
+        "unit": " giờ",
+        "decimals": 1,
+        "highlightIndex": 3,
+        "bars": [
+          {
+            "label": "Họp",
+            "value": 3
+          },
+          {
+            "label": "Đọc tin nhắn",
+            "value": 1.5
+          },
+          {
+            "label": "Viết code",
+            "value": 2
+          },
+          {
+            "label": "Sửa bug vừa viết",
+            "value": 2.5,
+            "accent": "red"
+          }
+        ],
+        "footnote": "Số liệu vui, không phải khảo sát",
+        "narration": "Họp ba tiếng. Đọc tin nhắn một tiếng rưỡi. Viết code hai tiếng. Và sửa bug vừa viết, hai tiếng rưỡi."
+      },
+      {
+        "id": "cta",
+        "type": "cta-outro",
+        "accent": "purple",
+        "durationSec": 4,
+        "hideCaptions": true,
+        "questionLines": [
+          "Ngày của bạn",
+          "giống không?"
+        ],
+        "commentPrompt": "Comment cột dài nhất 👇",
+        "narration": "Ngày của bạn có giống không? Comment cho mình nhé."
+      }
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "id": "this-or-that",
+  "name": "Chọn 1 trong 2",
+  "category": "Tương tác",
+  "description": "Hai lựa chọn đặt cạnh nhau, chờ vài giây rồi hiện % bình chọn. Câu hỏi càng gây tranh cãi càng nhiều comment.",
+  "videoType": "reel-instagram",
+  "config": {
+    "id": "this-or-that",
+    "theme": "noir",
+    "transitionFrames": 10,
+    "scenes": [
+      {
+        "id": "q1",
+        "type": "this-or-that",
+        "accent": "blue",
+        "durationSec": 6,
+        "question": "Bạn chọn cái nào?",
+        "left": {
+          "label": "Làm remote",
+          "icon": "laptop",
+          "pct": 64
+        },
+        "right": {
+          "label": "Lên văn phòng",
+          "icon": "toolbox",
+          "pct": 36
+        },
+        "footnote": "Kết quả minh hoạ — thay bằng số liệu của bạn",
+        "narration": "Làm remote hay lên văn phòng? Bạn chọn cái nào?"
+      },
+      {
+        "id": "q2",
+        "type": "this-or-that",
+        "accent": "blue",
+        "durationSec": 6,
+        "question": "Còn cái này?",
+        "left": {
+          "label": "Dark mode",
+          "icon": "eye",
+          "pct": 81
+        },
+        "right": {
+          "label": "Light mode",
+          "icon": "bulb",
+          "pct": 19
+        },
+        "footnote": "Kết quả minh hoạ — thay bằng số liệu của bạn",
+        "narration": "Dark mode hay light mode?"
+      },
+      {
+        "id": "cta",
+        "type": "cta-outro",
+        "accent": "blue",
+        "durationSec": 4,
+        "hideCaptions": true,
+        "questionLines": [
+          "Bạn chọn",
+          "bên nào?"
+        ],
+        "commentPrompt": "Comment trái hay phải 👇",
+        "narration": "Bạn chọn bên nào? Comment trái hay phải nhé."
+      }
+    ]
+  }
+}

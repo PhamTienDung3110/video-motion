@@ -1,0 +1,57 @@
+{
+  "id": "figure",
+  "name": "Chân dung nhân vật",
+  "category": "Lịch sử",
+  "description": "Khung chân dung viền vàng, tên, năm sinh–mất, các ý chính hiện lần lượt. Thêm `image` là URL ảnh chân dung.",
+  "videoType": "reel-facebook",
+  "config": {
+    "id": "figure",
+    "theme": "vintage",
+    "transitionFrames": 10,
+    "scenes": [
+      {
+        "id": "hook",
+        "type": "title-hook",
+        "accent": "amber",
+        "durationSec": 3,
+        "kicker": "Nhân vật lịch sử",
+        "lines": [
+          "Vị tướng 2 lần",
+          "đánh bại Nguyên Mông"
+        ],
+        "highlight": [
+          "Nguyên Mông"
+        ],
+        "narration": "Vị tướng hai lần chỉ huy đánh bại quân Nguyên Mông."
+      },
+      {
+        "id": "profile",
+        "type": "figure-profile",
+        "accent": "amber",
+        "durationSec": 11,
+        "title": "Danh tướng nhà Trần",
+        "name": "Trần Hưng Đạo",
+        "years": "? – 1300",
+        "facts": [
+          "Tên thật là Trần Quốc Tuấn",
+          "Tổng chỉ huy kháng chiến chống Nguyên Mông lần 2 (1285) và lần 3 (1288)",
+          "Tác giả “Hịch tướng sĩ” và “Binh thư yếu lược”"
+        ],
+        "narration": "Trần Hưng Đạo, tên thật là Trần Quốc Tuấn. Ông là tổng chỉ huy trong hai cuộc kháng chiến chống Nguyên Mông năm một hai tám lăm và một hai tám tám, đồng thời là tác giả Hịch tướng sĩ và Binh thư yếu lược."
+      },
+      {
+        "id": "cta",
+        "type": "cta-outro",
+        "accent": "amber",
+        "durationSec": 4,
+        "hideCaptions": true,
+        "questionLines": [
+          "Bạn muốn biết",
+          "về nhân vật nào?"
+        ],
+        "commentPrompt": "Comment tên nhân vật 👇",
+        "narration": "Bạn muốn biết thêm về nhân vật nào? Comment cho mình nhé."
+      }
+    ]
+  }
+}

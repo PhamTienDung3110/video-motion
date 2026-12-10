@@ -1,0 +1,78 @@
+{
+  "id": "carousel",
+  "name": "Carousel dạng video",
+  "category": "Hướng dẫn",
+  "description": "Các thẻ trượt ngang như bài carousel Instagram, có chấm trang và phím tắt dạng keycap. Kiểu người xem hay lưu lại.",
+  "videoType": "reel-instagram",
+  "config": {
+    "id": "carousel",
+    "theme": "ocean",
+    "transitionFrames": 10,
+    "scenes": [
+      {
+        "id": "hook",
+        "type": "title-hook",
+        "accent": "green",
+        "durationSec": 3,
+        "kicker": "Lưu lại dùng dần",
+        "lines": [
+          "5 phím tắt VS Code",
+          "nên biết sớm"
+        ],
+        "highlight": [
+          "VS Code"
+        ],
+        "icon": "code",
+        "narration": "Năm phím tắt VS Code bạn nên biết sớm."
+      },
+      {
+        "id": "slides",
+        "type": "carousel",
+        "accent": "green",
+        "durationSec": 15,
+        "eyebrow": "Phím tắt VS Code (Windows / Linux)",
+        "slides": [
+          {
+            "title": "Mở nhanh file",
+            "keys": "Ctrl+P",
+            "text": "Gõ vài chữ của tên file là mở được ngay."
+          },
+          {
+            "title": "Bảng lệnh",
+            "keys": "Ctrl+Shift+P",
+            "text": "Mọi lệnh của VS Code nằm ở đây."
+          },
+          {
+            "title": "Chọn chữ giống nhau tiếp theo",
+            "keys": "Ctrl+D",
+            "text": "Bấm nhiều lần để sửa nhiều chỗ cùng lúc."
+          },
+          {
+            "title": "Di chuyển dòng",
+            "keys": "Alt+↑",
+            "text": "Alt + mũi tên lên / xuống để kéo dòng."
+          },
+          {
+            "title": "Bật / tắt terminal",
+            "keys": "Ctrl+`",
+            "text": "Không cần rời khỏi editor."
+          }
+        ],
+        "narration": "Control P để mở nhanh file. Control Shift P mở bảng lệnh. Control D chọn chữ giống nhau tiếp theo. Alt mũi tên để di chuyển dòng. Và Control dấu huyền để bật tắt terminal."
+      },
+      {
+        "id": "cta",
+        "type": "cta-outro",
+        "accent": "green",
+        "durationSec": 4,
+        "hideCaptions": true,
+        "questionLines": [
+          "Phím tắt",
+          "bạn dùng nhiều nhất?"
+        ],
+        "commentPrompt": "Lưu lại để dùng 🔖",
+        "narration": "Phím tắt bạn dùng nhiều nhất là gì? Lưu video lại nhé."
+      }
+    ]
+  }
+}

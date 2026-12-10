@@ -1,0 +1,78 @@
+{
+  "id": "chat-story",
+  "name": "Truyện tin nhắn",
+  "category": "Kể chuyện",
+  "description": "Đoạn chat hiện từng tin, có “đang soạn tin…” trước mỗi câu trả lời. Người xem đọc trước để đoán câu tiếp theo.",
+  "videoType": "reel-tiktok",
+  "config": {
+    "id": "chat-story",
+    "theme": "midnight",
+    "transitionFrames": 10,
+    "scenes": [
+      {
+        "id": "hook",
+        "type": "title-hook",
+        "accent": "blue",
+        "durationSec": 3,
+        "kicker": "Chuyện công sở",
+        "lines": [
+          "Sếp nhắn lúc",
+          "11 giờ đêm…"
+        ],
+        "highlight": [
+          "11 giờ đêm"
+        ],
+        "icon": "bell",
+        "narration": "Sếp nhắn tin lúc mười một giờ đêm."
+      },
+      {
+        "id": "chat",
+        "type": "chat",
+        "accent": "blue",
+        "durationSec": 12,
+        "contactName": "Sếp",
+        "contactStatus": "Đang hoạt động",
+        "messages": [
+          {
+            "from": "them",
+            "text": "Em ơi, ngủ chưa?"
+          },
+          {
+            "from": "me",
+            "text": "Dạ chưa ạ, có gì không anh?"
+          },
+          {
+            "from": "them",
+            "text": "Mai demo khách lúc 8h nhé"
+          },
+          {
+            "from": "me",
+            "text": "Ơ… tính năng mới làm được một nửa 😰"
+          },
+          {
+            "from": "them",
+            "text": "Đùa đấy, mai nghỉ lễ mà 😂"
+          },
+          {
+            "from": "me",
+            "text": "…"
+          }
+        ],
+        "narration": "Em ơi, ngủ chưa? Dạ chưa ạ. Mai demo khách lúc tám giờ nhé. Ơ, tính năng mới làm được một nửa. Đùa đấy, mai nghỉ lễ mà."
+      },
+      {
+        "id": "cta",
+        "type": "cta-outro",
+        "accent": "blue",
+        "durationSec": 4,
+        "hideCaptions": true,
+        "questionLines": [
+          "Sếp bạn có",
+          "hay đùa vậy không?"
+        ],
+        "commentPrompt": "Kể chuyện của bạn 👇",
+        "narration": "Sếp bạn có hay đùa vậy không? Kể cho mình nghe nhé."
+      }
+    ]
+  }
+}

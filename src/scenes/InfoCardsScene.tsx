@@ -61,14 +61,15 @@ export const InfoCardsScene: React.FC<{ scene: InfoCardsSceneConfig }> = ({
               >
                 <Icon name={card.icon} size={96} />
               </div>
-              <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+              <div style={{ display: "flex", flexDirection: "column", gap: 10, minWidth: 0 }}>
                 <div
                   style={{
                     fontFamily: FONT_SANS,
-                    fontSize: 50,
+                    fontSize: card.title.length > 26 ? 36 : card.title.length > 20 ? 44 : 50,
                     fontWeight: 900,
                     lineHeight: 1.15,
                     color: palette.text,
+                    overflowWrap: "anywhere",
                   }}
                 >
                   {card.title}

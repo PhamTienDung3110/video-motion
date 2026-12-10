@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Data-driven Remotion 9:16 vertical tech-explainer Reel template (dark grid, macOS browser zoom, karaoke captions, animated badges, terminal typer)",
   "scripts": {
+    "app": "node studio/server.mjs",
     "dev": "remotion studio",
     "audio": "bash scripts/generate_audio.sh",
     "audio:edge": "bash scripts/generate_audio.sh --engine edge",

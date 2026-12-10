@@ -63,3 +63,35 @@ npm run render:yt     # Bản YouTube Shorts (Đăng ký kênh)
    ```
 3. **Gắn giọng đọc + nhạc nền:** Đặt file vào `public/audio/voiceover.mp3` và `public/audio/bgm.mp3`, rồi mở comment phần `audio` trong `src/config/sampleReel.ts`.
 4. **Gắn timestamp phụ đề chính xác từ Whisper/TTS:** Truyền mảng `wordCaptions: [{ text, startSec, endSec }, ...]` vào `ReelProjectConfig`.
+
+## Video Studio (giao diện quản lý video)
+
+```bash
+npm run app   # mở http://localhost:5170
+```
+
+- **Thư mục**: tạo thư mục, trong mỗi thư mục bấm **Thêm hàng**. Mỗi hàng là một video.
+- **Kịch bản**: mỗi hàng chọn 1 kịch bản trong **Thư viện kịch bản**. Thư viện chia theo các thư mục video; hàng trong thư mục nào thì chọn được kịch bản của thư mục đó và của nhóm **Mẫu chung**.
+- **Kiểu video**: Facebook Reels / Instagram Reels / TikTok / YouTube Shorts. **Output** mặc định Google Drive (thư mục `Video Studio/<tên thư mục>`), hoặc chỉ lưu máy.
+- **Export template** tải file mẫu đầu vào. **Import JSON** nhận 1 hoặc nhiều file, mỗi file là 1 kịch bản hoặc danh sách (`[...]` / `{ "items": [...] }`), mỗi mục có `config`. Import ở trang thư mục video thì vừa thêm kịch bản vào thư viện của thư mục, vừa tạo hàng video; import ở Thư viện thì chỉ thêm kịch bản.
+- **Mẫu video** (tab riêng): 23 mẫu theo các kiểu phổ biến trên Facebook / Instagram Reels / TikTok, gồm listicle, so sánh, đố vui, tier list, chọn 1 trong 2, truyện tin nhắn, kể chuyện bằng chữ, biểu đồ, carousel, flash sale, và nhóm **Lịch sử** (ngày này năm xưa, bản đồ trận đánh, chân dung nhân vật, “bạn có biết” tư liệu, dòng thời gian triều đại, lầm tưởng lịch sử). Server tự render preview (không tiếng, nửa độ phân giải) vào `previews/` khi rảnh, và render lại khi mẫu hoặc code Remotion đổi. **Dùng mẫu này** chép mẫu thành kịch bản trong thư mục được chọn, có thể tạo luôn hàng video. Mẫu nằm ở `studio/gallery/*.json`.
+- Kiểu cảnh cho các mẫu: `src/scenes/FormatScenes.tsx` (`title-hook`, `list-item`, `quote`, `split-compare`, `quiz`, `big-stat`, `checklist`), `FormatScenes2.tsx` (`chat`, `tier-list`, `this-or-that`, `timeline`, `stage`, `text-story`, `bar-chart`, `carousel`, `product-sale`), `HistoryScenes.tsx` (`on-this-day`, `map-story`, `figure-profile`, `archive-fact`). Tông nền `config.theme`: `midnight` | `sunset` | `ocean` | `noir` | `vintage`.
+- Google Drive: Cài đặt → dán OAuth client (loại *Desktop app*, bật Google Drive API) → **Kết nối Google Drive**.
+- Dữ liệu, file render và token Google nằm ở `/mnt/D/video-studio-data` (đổi bằng biến môi trường `STUDIO_DATA_DIR`).
+- Pipeline mỗi hàng: kịch bản → giọng đọc + phụ đề + nhạc nền (`scripts/generate_audio.py`) → render composition `DynamicReel` → upload Drive. Các video chạy lần lượt theo hàng đợi.
+
+## Video khoá học (`content/`)
+
+Kịch bản video cho khoá học Claude Architect, viết bằng code để dễ sửa và đồng bộ lại.
+
+```bash
+node content/dump.mjs <screenId> [module1]      # xem nội dung một màn hình của khoá học (đọc từ ~/claude/data)
+node content/build.mjs module1                  # gom content/module1/s*.mjs → content/module1.json
+node content/build.mjs module1 --sync           # đẩy lên Studio (folder "Claude Architect · Module 1"):
+                                                #   kịch bản trùng tên → cập nhật config, kịch bản mới → tạo script + dòng
+node content/stills.mjs module1 05.3 /tmp/x carousel   # render ảnh tĩnh từng cảnh để soát bố cục (không cần TTS)
+```
+
+- `content/lib.mjs`: hàm tạo cảnh (`hook`, `cards` ≤3 thẻ, `item`, `compare` — dòng trên luôn bị gạch nên chỉ dùng cho cặp sai/đúng, `check`, `quiz`, `slides`, `flow` (timeline đánh số), `tier` (xếp nhóm, nhãn tầng dài được), `bars`, `stat`, `chat`, `story`, `quote`, `recap`, `outro`) và `video(part, title, scenes)`.
+- Mỗi tệp `content/module1/sNN.mjs` là một mục của khoá học, mỗi mục tách thành nhiều video ~1–2 phút; tên video `M1 · <phần> · <tiêu đề>` để xếp đúng thứ tự.
+- Từ viết tắt đọc sai thì thêm quy tắc vào `prepare_tts_text` trong `scripts/generate_audio.py`.

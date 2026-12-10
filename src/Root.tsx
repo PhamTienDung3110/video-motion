@@ -4,7 +4,7 @@ import { AWS_S3_REEL_CONFIG } from "./config/awsS3Reel";
 import { SAMPLE_REEL_CONFIG } from "./config/sampleReel";
 import { LAYOUT } from "./theme/tokens";
 import { computeTimeline } from "./utils/timeline";
-import { VideoComposition } from "./VideoComposition";
+import { VideoComposition, type VideoCompositionProps } from "./VideoComposition";
 
 const defaultTimeline = computeTimeline(SAMPLE_REEL_CONFIG);
 const awsS3Timeline = computeTimeline(AWS_S3_REEL_CONFIG);
@@ -30,6 +30,21 @@ const awsS3YoutubeConfig = {
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      {/* Studio app: config (scenes + audio + captions) is passed in via inputProps */}
+      <Composition
+        id="DynamicReel"
+        component={VideoComposition}
+        durationInFrames={defaultTimeline.totalFrames}
+        fps={SAMPLE_REEL_CONFIG.fps}
+        width={LAYOUT.width}
+        height={LAYOUT.height}
+        defaultProps={{ config: SAMPLE_REEL_CONFIG } as VideoCompositionProps}
+        calculateMetadata={({ props }) => ({
+          durationInFrames: computeTimeline(props.config).totalFrames,
+          fps: props.config.fps,
+        })}
+      />
+
       {/* AWS SAA-C03 Chuyên đề 01: Amazon S3 & S3 Glacier (2026) */}
       <Composition
         id="AwsS3Reel"

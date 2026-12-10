@@ -1,0 +1,80 @@
+{
+  "id": "dynasties",
+  "name": "Dòng thời gian triều đại",
+  "category": "Lịch sử",
+  "description": "Các mốc năm hiện dần trên nền giấy cổ. Hợp tóm tắt lịch sử, chuỗi sự kiện, đời một nhân vật.",
+  "videoType": "shorts-youtube",
+  "config": {
+    "id": "dynasties",
+    "theme": "vintage",
+    "transitionFrames": 10,
+    "scenes": [
+      {
+        "id": "hook",
+        "type": "title-hook",
+        "accent": "amber",
+        "durationSec": 3,
+        "kicker": "Tóm tắt lịch sử",
+        "lines": [
+          "Các triều đại",
+          "trong 60 giây"
+        ],
+        "highlight": [
+          "60 giây"
+        ],
+        "narration": "Các triều đại phong kiến Việt Nam, tóm tắt thật nhanh."
+      },
+      {
+        "id": "line",
+        "type": "timeline",
+        "accent": "amber",
+        "durationSec": 14,
+        "title": "Từ Ngô Quyền đến nhà Hậu Lê",
+        "events": [
+          {
+            "year": "939",
+            "title": "Nhà Ngô"
+          },
+          {
+            "year": "968",
+            "title": "Nhà Đinh"
+          },
+          {
+            "year": "980",
+            "title": "Nhà Tiền Lê"
+          },
+          {
+            "year": "1009",
+            "title": "Nhà Lý"
+          },
+          {
+            "year": "1225",
+            "title": "Nhà Trần"
+          },
+          {
+            "year": "1400",
+            "title": "Nhà Hồ"
+          },
+          {
+            "year": "1428",
+            "title": "Nhà Hậu Lê"
+          }
+        ],
+        "narration": "Năm chín trăm ba mươi chín, nhà Ngô. Chín trăm sáu mươi tám, nhà Đinh. Chín trăm tám mươi, nhà Tiền Lê. Một nghìn không trăm lẻ chín, nhà Lý. Một nghìn hai trăm hai mươi lăm, nhà Trần. Một nghìn bốn trăm, nhà Hồ. Và một nghìn bốn trăm hai mươi tám, nhà Hậu Lê."
+      },
+      {
+        "id": "cta",
+        "type": "cta-outro",
+        "accent": "amber",
+        "durationSec": 4,
+        "hideCaptions": true,
+        "questionLines": [
+          "Phần 2:",
+          "từ Mạc tới Nguyễn?"
+        ],
+        "commentPrompt": "Comment “có” 👇",
+        "narration": "Muốn xem phần hai từ nhà Mạc tới nhà Nguyễn? Comment có nhé."
+      }
+    ]
+  }
+}

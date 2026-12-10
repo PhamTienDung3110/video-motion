@@ -1,0 +1,73 @@
+{
+  "id": "timeline",
+  "name": "Dòng thời gian / Ngày xưa vs Bây giờ",
+  "category": "Kể chuyện",
+  "description": "Các mốc năm hiện dần dọc một đường kẻ đang chạy. Hợp kể lịch sử, hành trình, “then and now”.",
+  "videoType": "reel-facebook",
+  "config": {
+    "id": "timeline",
+    "theme": "ocean",
+    "transitionFrames": 10,
+    "scenes": [
+      {
+        "id": "hook",
+        "type": "title-hook",
+        "accent": "blue",
+        "durationSec": 3,
+        "kicker": "Ngày xưa vs Bây giờ",
+        "lines": [
+          "Chiếc điện thoại",
+          "đã đi xa thế nào?"
+        ],
+        "highlight": [
+          "điện thoại"
+        ],
+        "icon": "monitor",
+        "narration": "Chiếc điện thoại đã đi xa thế nào?"
+      },
+      {
+        "id": "line",
+        "type": "timeline",
+        "accent": "blue",
+        "durationSec": 12,
+        "title": "Từ cục gạch đến máy tính bỏ túi",
+        "events": [
+          {
+            "year": "1973",
+            "title": "Cuộc gọi đầu tiên",
+            "text": "từ một chiếc điện thoại di động cầm tay"
+          },
+          {
+            "year": "1992",
+            "title": "Tin nhắn SMS đầu tiên",
+            "text": "nội dung chỉ là “Merry Christmas”"
+          },
+          {
+            "year": "2007",
+            "title": "iPhone đầu tiên ra mắt",
+            "text": "màn hình cảm ứng thành chuẩn mới"
+          },
+          {
+            "year": "Nay",
+            "title": "Máy ảnh, ví tiền, văn phòng",
+            "text": "tất cả trong một chiếc điện thoại"
+          }
+        ],
+        "narration": "Năm một chín bảy ba, cuộc gọi đầu tiên từ điện thoại di động cầm tay. Năm một chín chín hai, tin nhắn SMS đầu tiên. Năm hai nghìn không trăm lẻ bảy, iPhone đầu tiên ra mắt. Và bây giờ, máy ảnh, ví tiền, văn phòng đều nằm trong một chiếc điện thoại."
+      },
+      {
+        "id": "cta",
+        "type": "cta-outro",
+        "accent": "blue",
+        "durationSec": 4,
+        "hideCaptions": true,
+        "questionLines": [
+          "Chiếc điện thoại",
+          "đầu tiên của bạn?"
+        ],
+        "commentPrompt": "Comment tên máy 👇",
+        "narration": "Chiếc điện thoại đầu tiên của bạn là gì? Comment nhé."
+      }
+    ]
+  }
+}

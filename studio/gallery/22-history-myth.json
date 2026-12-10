@@ -1,0 +1,67 @@
+{
+  "id": "history-myth",
+  "name": "Lầm tưởng lịch sử",
+  "category": "Lịch sử",
+  "description": "Lầm tưởng bị gạch, sự thật bật lên, trên nền giấy cổ. Phá hiểu lầm là kiểu nội dung lịch sử được chia sẻ nhiều.",
+  "videoType": "reel-tiktok",
+  "config": {
+    "id": "history-myth",
+    "theme": "vintage",
+    "transitionFrames": 10,
+    "scenes": [
+      {
+        "id": "hook",
+        "type": "title-hook",
+        "accent": "amber",
+        "durationSec": 3,
+        "kicker": "Lầm tưởng lịch sử",
+        "lines": [
+          "Napoleon",
+          "thật sự rất lùn?"
+        ],
+        "highlight": [
+          "rất lùn"
+        ],
+        "narration": "Napoleon thật sự rất lùn?"
+      },
+      {
+        "id": "myth",
+        "type": "split-compare",
+        "accent": "amber",
+        "durationSec": 7,
+        "title": "Napoleon Bonaparte",
+        "top": {
+          "label": "Lầm tưởng",
+          "text": "Napoleon thấp bé khác thường"
+        },
+        "bottom": {
+          "label": "Sự thật",
+          "text": "Cao khoảng 1m68–1m70, ngang tầm đàn ông Pháp thời đó"
+        },
+        "narration": "Nhiều người nghĩ Napoleon thấp bé khác thường. Thật ra ông cao khoảng một mét sáu tám đến một mét bảy, ngang tầm đàn ông Pháp thời đó."
+      },
+      {
+        "id": "why",
+        "type": "archive-fact",
+        "accent": "amber",
+        "durationSec": 6,
+        "label": "Vì sao?",
+        "text": "Đơn vị “inch” của Pháp dài hơn inch Anh, cộng thêm tranh biếm hoạ của Anh luôn vẽ ông nhỏ bé.",
+        "narration": "Hiểu lầm đến từ việc đơn vị inch của Pháp dài hơn inch Anh, cộng thêm tranh biếm hoạ của Anh luôn vẽ ông nhỏ bé."
+      },
+      {
+        "id": "cta",
+        "type": "cta-outro",
+        "accent": "amber",
+        "durationSec": 4,
+        "hideCaptions": true,
+        "questionLines": [
+          "Bạn còn tin",
+          "lầm tưởng nào?"
+        ],
+        "commentPrompt": "Comment 👇",
+        "narration": "Bạn còn tin lầm tưởng lịch sử nào? Comment cho mình nhé."
+      }
+    ]
+  }
+}

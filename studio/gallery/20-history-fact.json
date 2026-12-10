@@ -1,0 +1,48 @@
+{
+  "id": "history-fact",
+  "name": "Bạn có biết? (tư liệu)",
+  "category": "Lịch sử",
+  "description": "Tờ hồ sơ giấy cũ, chữ máy đánh chữ gõ dần, con dấu đỏ. Hợp các sự thật lịch sử ngắn, ít người biết.",
+  "videoType": "reel-instagram",
+  "config": {
+    "id": "history-fact",
+    "theme": "vintage",
+    "transitionFrames": 10,
+    "scenes": [
+      {
+        "id": "f1",
+        "type": "archive-fact",
+        "accent": "amber",
+        "durationSec": 7,
+        "label": "Bạn có biết?",
+        "year": "1076",
+        "text": "Quốc Tử Giám được lập năm 1076, được coi là trường đại học đầu tiên của Việt Nam.",
+        "source": "Đại Việt sử ký toàn thư",
+        "narration": "Bạn có biết? Quốc Tử Giám được lập năm một nghìn không trăm bảy mươi sáu, được coi là trường đại học đầu tiên của Việt Nam."
+      },
+      {
+        "id": "f2",
+        "type": "archive-fact",
+        "accent": "amber",
+        "durationSec": 7,
+        "label": "Còn nữa",
+        "year": "1070",
+        "text": "Văn Miếu có 82 tấm bia tiến sĩ, được UNESCO công nhận là Di sản tư liệu thế giới.",
+        "narration": "Văn Miếu còn lưu giữ tám mươi hai tấm bia tiến sĩ, được UNESCO công nhận là di sản tư liệu thế giới."
+      },
+      {
+        "id": "cta",
+        "type": "cta-outro",
+        "accent": "amber",
+        "durationSec": 4,
+        "hideCaptions": true,
+        "questionLines": [
+          "Bạn đã đến",
+          "Văn Miếu chưa?"
+        ],
+        "commentPrompt": "Lưu lại 🔖",
+        "narration": "Bạn đã đến Văn Miếu chưa? Lưu video lại nhé."
+      }
+    ]
+  }
+}
