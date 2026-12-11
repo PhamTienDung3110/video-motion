@@ -1,0 +1,3352 @@
+{
+  "items": [
+    {
+      "title": "M3 · 01.1 · Module 3: ngăn xếp an toàn — ai sở hữu từng lớp?",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m3-orientation",
+      "config": {
+        "id": "m3-01-1",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-01",
+            "type": "title-hook",
+            "accent": "red",
+            "durationSec": 12.5,
+            "kicker": "Module 3 · Responsible AI",
+            "lines": [
+              "Qua mọi buổi",
+              "design review.",
+              "Vẫn gãy trên production"
+            ],
+            "highlight": [
+              "Vẫn gãy trên production"
+            ],
+            "icon": "alert",
+            "narration": "Module 3 nói về AI có trách nhiệm, an toàn và rủi ro. Bối cảnh chung: một hệ thống vượt qua mọi buổi design review, nhưng vẫn thất bại trên production."
+          },
+          {
+            "id": "cards-02",
+            "type": "info-cards",
+            "accent": "blue",
+            "durationSec": 23,
+            "eyebrow": "Câu hỏi trọng tâm của module",
+            "cards": [
+              {
+                "icon": "ban",
+                "title": "Từ chối yêu cầu hợp lệ",
+                "subtitle": "Hệ thống chặn nhầm người dùng đúng",
+                "accent": "red"
+              },
+              {
+                "icon": "alert",
+                "title": "Kết quả thiếu công bằng",
+                "subtitle": "Nhóm người dùng bị đối xử khác nhau",
+                "accent": "amber"
+              },
+              {
+                "icon": "toolbox",
+                "title": "Hành động chưa ai duyệt",
+                "subtitle": "Tool call có tác dụng phụ chạy tự do",
+                "accent": "purple"
+              }
+            ],
+            "narration": "Các module trước đã có một hệ thống chạy được: quyền sở hữu đã phân, kiến trúc đã chọn, eval đã xây, Claude đã nối vào enterprise stack. Module này hỏi: control nào ngăn hệ thống từ chối một yêu cầu hợp lệ, tạo ra kết quả thiếu công bằng, hoặc thực hiện một hành động chưa ai phê duyệt?"
+          },
+          {
+            "id": "quote-03",
+            "type": "quote",
+            "accent": "red",
+            "durationSec": 20.5,
+            "text": "Claude không thể thực thi một quy tắc nó chưa từng được trao.",
+            "author": "Nguyên tắc nền",
+            "role": "con đường phổ biến nhất khiến thiết kế an toàn thất bại",
+            "narration": "Claude có hành vi an toàn tổng quát, nhưng nó không biết quy tắc xử lý dữ liệu, mô hình phân quyền hay domain policy của đối tác. Giả định Claude tự thực thi một quy tắc chưa từng được trao là con đường phổ biến nhất khiến một thiết kế an toàn thất bại."
+          },
+          {
+            "id": "cmp-04",
+            "type": "split-compare",
+            "accent": "green",
+            "durationSec": 22,
+            "title": "An toàn là gì?",
+            "top": {
+              "label": "Một bộ lọc",
+              "text": "Một guardrail đặt ở đâu đó là đủ an toàn"
+            },
+            "bottom": {
+              "label": "Một tập control",
+              "text": "Mỗi control phủ một đoạn của request path, và có điểm mù lớp sau phải bắt"
+            },
+            "narration": "An toàn không phải một bộ lọc duy nhất. Nó là cả một tập control, mỗi control bao phủ một đoạn trên đường đi của request, và mỗi control đều có điểm mù mà lớp kế tiếp phải bắt lấy. Kiến trúc sư chịu trách nhiệm bố trí từng control, và quyết định phải làm gì khi nó gặp sự cố."
+          },
+          {
+            "id": "cta-05",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 7,
+            "hideCaptions": true,
+            "questionLines": [
+              "Hệ thống của bạn",
+              "đang dựa vào",
+              "mấy lớp control?"
+            ],
+            "commentPrompt": "Comment số lớp 👇",
+            "narration": "Hệ thống AI của bạn hiện đang dựa vào mấy lớp control an toàn? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M3 · 01.2 · 5 quyết định của Module 3",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m3-orientation",
+      "config": {
+        "id": "m3-01-2",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-06",
+            "type": "title-hook",
+            "accent": "purple",
+            "durationSec": 10,
+            "kicker": "Module 3 · Lộ trình",
+            "lines": [
+              "5 quyết định",
+              "xây chồng",
+              "lên nhau"
+            ],
+            "highlight": [
+              "lên nhau"
+            ],
+            "icon": "frame",
+            "narration": "Năm quyết định của module này xây chồng lên nhau. Ranh giới bạn vạch ở phần đầu sẽ được các control ở phần sau thực thi."
+          },
+          {
+            "id": "flow-07",
+            "type": "timeline",
+            "accent": "blue",
+            "durationSec": 45,
+            "title": "5 quyết định",
+            "events": [
+              {
+                "year": "01",
+                "title": "Alignment boundary",
+                "text": "Training lo gì, application layer phải lo gì"
+              },
+              {
+                "year": "02",
+                "title": "Guardrail placement",
+                "text": "Input screening, output screening, tool-call authorization"
+              },
+              {
+                "year": "03",
+                "title": "Fairness & transparency",
+                "text": "4 injection point + decision logging"
+              },
+              {
+                "year": "04",
+                "title": "Human-review routing",
+                "text": "Stakes cao, confidence thấp — không theo volume"
+              },
+              {
+                "year": "05",
+                "title": "Compliance control register",
+                "text": "Control định danh + owner + evidence artifact"
+              }
+            ],
+            "narration": "Một, alignment boundary: vạch ranh giới giữa phần training của mô hình đã giảm thiểu và phần application layer của bạn phải thực thi. Hai, guardrail placement: đặt input screening, output screening và tool-call authorization đúng chỗ, và quyết định control hành xử ra sao khi lỗi. Ba, fairness và transparency: bốn injection point nơi kết quả bất bình đẳng đi vào, cùng decision logging. Bốn, human-review routing: ca nào cần người xem và người duyệt cần thông tin gì. Năm, compliance control register: mỗi nghĩa vụ thành một control có tên, có owner và có evidence artifact."
+          },
+          {
+            "id": "cmp-08",
+            "type": "split-compare",
+            "accent": "green",
+            "durationSec": 14.5,
+            "title": "Control khi lỗi",
+            "top": {
+              "label": "Fail open",
+              "text": "Lỗi thì cho qua — trông như được bảo vệ, thực tế không"
+            },
+            "bottom": {
+              "label": "Fail closed",
+              "text": "Lỗi thì chặn lại và báo — bảo vệ thật"
+            },
+            "narration": "Một control fail open, tức lỗi thì cho qua, còn tệ hơn không có control. Nó tạo ra vẻ bề ngoài của sự bảo vệ mà hoàn toàn không có chức năng thật. Thiết kế đúng là fail closed."
+          },
+          {
+            "id": "quiz-09",
+            "type": "quiz",
+            "accent": "amber",
+            "durationSec": 27.5,
+            "label": "Kiểm tra nhanh",
+            "question": "Trong compliance control register, mỗi nghĩa vụ phải ánh xạ tới ba thành phần nào?",
+            "options": [
+              "Model tier, prompt cache TTL, latency SLA",
+              "Control định danh, owner chịu trách nhiệm, evidence artifact",
+              "System prompt, temperature, max tokens"
+            ],
+            "answerIndex": 1,
+            "explanation": "Thiếu owner và evidence, control có thể ngừng chạy mà không ai biết.",
+            "revealAtSec": 17.1,
+            "narration": "Trong compliance control register, mỗi nghĩa vụ tuân thủ phải ánh xạ tới ba thành phần nào? Dừng video và chọn nhé. Đáp án là một control được định danh, một owner chịu trách nhiệm, và một evidence artifact. Thiếu owner và bằng chứng sống, control có thể ngừng hoạt động mà không ai hay biết, rồi lộ ra như một lỗ hổng trong kỳ audit."
+          },
+          {
+            "id": "cta-10",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 7.5,
+            "hideCaptions": true,
+            "questionLines": [
+              "Quyết định nào",
+              "hệ thống của bạn",
+              "còn thiếu?"
+            ],
+            "commentPrompt": "Comment 1–5 👇",
+            "narration": "Trong năm quyết định này, hệ thống của bạn đang thiếu quyết định nào? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M3 · 02.1 · Training-time alignment vs inference-time control",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m3-model-training-vs-your-layer",
+      "config": {
+        "id": "m3-02-1",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-11",
+            "type": "title-hook",
+            "accent": "purple",
+            "durationSec": 20,
+            "kicker": "Alignment boundary",
+            "lines": [
+              "Mô hình đã lo",
+              "bao nhiêu?",
+              "Phần còn lại là của bạn"
+            ],
+            "highlight": [
+              "Phần còn lại là của bạn"
+            ],
+            "icon": "brain",
+            "narration": "Trước khi thêm control, hãy trả lời: bao nhiêu phần hành vi an toàn mô hình đã xử lý sẵn, và bao nhiêu phần vẫn là trách nhiệm của bạn? Nắm ranh giới này để không làm trùng lớp bảo vệ, và không giả định mô hình thực thi một quy tắc nó chưa từng thấy."
+          },
+          {
+            "id": "car-12",
+            "type": "carousel",
+            "accent": "purple",
+            "durationSec": 35.5,
+            "eyebrow": "Constitution của Claude",
+            "slides": [
+              {
+                "title": "Là gì",
+                "text": "Văn bản mô tả giá trị và hành vi Claude cần thể hiện; bản công bố gần nhất từ tháng 1/2026.",
+                "icon": "doc"
+              },
+              {
+                "title": "Dùng thế nào",
+                "text": "Sinh ví dụ huấn luyện và xếp hạng các phản hồi ứng viên.",
+                "icon": "toolbox"
+              },
+              {
+                "title": "Thứ tự ưu tiên",
+                "text": "An toàn diện rộng → có đạo đức → tuân thủ hướng dẫn → thực sự hữu ích.",
+                "icon": "star"
+              }
+            ],
+            "narration": "Anthropic huấn luyện Claude dựa trên một bản Constitution, văn bản mô tả các giá trị và hành vi mô hình cần thể hiện. Bản công bố gần nhất là từ tháng một năm hai nghìn không trăm hai mươi sáu. Nó được dùng để sinh ví dụ huấn luyện và xếp hạng các phản hồi ứng viên. Khi các mục tiêu xung đột, thứ tự ưu tiên là: an toàn trên diện rộng, có đạo đức, tuân thủ hướng dẫn, rồi thực sự hữu ích. Mô hình cân nhắc tổng hoà, không chạy theo chuỗi máy móc."
+          },
+          {
+            "id": "cmp-13",
+            "type": "split-compare",
+            "accent": "blue",
+            "durationSec": 44,
+            "title": "Hai lớp, hai mục đích",
+            "top": {
+              "label": "Training-time alignment",
+              "text": "Tổng quát theo thiết kế: giảm đầu ra độc hại diện rộng — không biết domain policy của bạn"
+            },
+            "bottom": {
+              "label": "Inference-time control",
+              "text": "Runtime guardrails bạn cấu hình: system instructions, kiểm tra input/output, tool permission, human review"
+            },
+            "narration": "Training-time alignment định hình hành vi trước khi triển khai, giảm các nhóm đầu ra độc hại diện rộng. Vì có trước mọi bản triển khai, nó tổng quát theo đúng thiết kế, và không biết domain policy, quy tắc dữ liệu hay mô hình phân quyền của đối tác. Một yêu cầu có thể hợp với alignment chung, nhưng vẫn vi phạm quy tắc riêng, như lộ đơn hàng của khách khác. Quy tắc riêng được thực thi bởi inference-time control: system instructions, kiểm tra input và output, tool permission, và human review. Ở đây cả hai hàng đều đúng, chúng là hai lớp bổ sung cho nhau."
+          },
+          {
+            "id": "cta-14",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 8.5,
+            "hideCaptions": true,
+            "questionLines": [
+              "Quy tắc nào",
+              "bạn đang giả định",
+              "mô hình tự lo?"
+            ],
+            "commentPrompt": "Comment nhé 👇",
+            "narration": "Có quy tắc nghiệp vụ nào bạn đang ngầm giả định Claude tự biết và tự thực thi không? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M3 · 02.2 · 4 lớp an toàn: mỗi lớp một nhiệm vụ, một điểm mù",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m3-model-training-vs-your-layer",
+      "config": {
+        "id": "m3-02-2",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-15",
+            "type": "title-hook",
+            "accent": "purple",
+            "durationSec": 14,
+            "kicker": "Alignment boundary · 4 lớp",
+            "lines": [
+              "Mỗi lớp phủ",
+              "chỗ lớp dưới hở.",
+              "Và có điểm mù riêng"
+            ],
+            "highlight": [
+              "Và có điểm mù riêng"
+            ],
+            "icon": "toolbox",
+            "narration": "Hãy coi an toàn là bốn lớp xếp chồng từ Claude hướng ra ngoài. Mỗi lớp bao phủ phần lớp dưới không làm được, và mỗi lớp thất bại theo cách lớp tiếp theo phải bắt lấy."
+          },
+          {
+            "id": "item-16",
+            "type": "list-item",
+            "accent": "purple",
+            "durationSec": 17.5,
+            "number": 1,
+            "total": 4,
+            "listTitle": "4 lớp an toàn",
+            "title": "Trained behavior",
+            "body": "Phủ: đầu ra độc hại diện rộng, không cần cấu hình. Hở: domain policy, quy tắc dữ liệu, phân quyền. Owner: Anthropic.",
+            "icon": "brain",
+            "narration": "Lớp một, trained behavior. Bao phủ đáng tin cậy các nhóm đầu ra độc hại diện rộng, trên mọi request, không cần cấu hình. Không bao phủ domain policy, quy tắc dữ liệu và mô hình phân quyền của bạn. Owner là Anthropic."
+          },
+          {
+            "id": "item-17",
+            "type": "list-item",
+            "accent": "blue",
+            "durationSec": 21.5,
+            "number": 2,
+            "total": 4,
+            "listTitle": "4 lớp an toàn",
+            "title": "System-prompt instruction",
+            "body": "Phủ: vai trò, giọng điệu, ràng buộc đã nêu. Hở: input đối kháng — chỉ dẫn không phải cơ chế cưỡng chế. Owner: Architect.",
+            "icon": "doc",
+            "narration": "Lớp hai, system-prompt instruction. Bao phủ vai trò, giọng điệu và các ràng buộc đã nêu trong phạm vi một request. Không bao phủ những gì input đối kháng hoặc bất thường có thể thuyết phục Claude vượt qua, vì chỉ dẫn không phải là cơ chế cưỡng chế. Owner là Architect."
+          },
+          {
+            "id": "item-18",
+            "type": "list-item",
+            "accent": "amber",
+            "durationSec": 20,
+            "number": 3,
+            "total": 4,
+            "listTitle": "4 lớp an toàn",
+            "title": "Runtime screening",
+            "body": "Phủ: input & output screening bắt nội dung không được phép. Hở: hành động có tác dụng phụ, tấn công mới lọt classifier. Owner: Architect.",
+            "icon": "eye",
+            "narration": "Lớp ba, runtime screening. Input screening và output screening phát hiện nội dung không được phép. Không bao phủ các hành động có tác dụng phụ, vốn không thuộc phạm vi của bộ sàng lọc, và các kiểu tấn công mới lọt qua classifier. Owner là Architect."
+          },
+          {
+            "id": "item-19",
+            "type": "list-item",
+            "accent": "red",
+            "durationSec": 16,
+            "number": 4,
+            "total": 4,
+            "listTitle": "4 lớp an toàn",
+            "title": "Authorization",
+            "body": "Phủ: hành động có tác dụng phụ có được phép cho người gọi này, ngữ cảnh này. Hở: chất lượng nội dung, fairness. Owner: Architect.",
+            "icon": "ban",
+            "narration": "Lớp bốn, authorization. Quyết định một hành động có tác dụng phụ có được phép cho người gọi này, trong ngữ cảnh này hay không. Không bao phủ chất lượng nội dung và fairness. Owner là Architect."
+          },
+          {
+            "id": "cards-20",
+            "type": "info-cards",
+            "accent": "blue",
+            "durationSec": 37,
+            "eyebrow": "Cost · Complexity · Risk",
+            "cards": [
+              {
+                "icon": "bpm",
+                "title": "Cost",
+                "subtitle": "Mỗi lớp tốn latency: screening trước và sau = 2 lời gọi phụ mỗi request",
+                "accent": "amber"
+              },
+              {
+                "icon": "toolbox",
+                "title": "Complexity",
+                "subtitle": "4 nơi thiết kế, versioning, testing; prompt và screening trôi lệch nhau",
+                "accent": "blue"
+              },
+              {
+                "icon": "alert",
+                "title": "Risk",
+                "subtitle": "Thất bại âm thầm: quy tắc không tồn tại ở lớp nào cả",
+                "accent": "red"
+              }
+            ],
+            "narration": "Cost: mỗi lớp tốn latency và công kỹ thuật, một bước screening ở input và một bước kiểm tra ở output là thêm hai lời gọi phụ cho mọi request. Complexity: bốn lớp là bốn nơi phải thiết kế, versioning và testing, và system prompt với logic screening sẽ trôi lệch nhau nếu không được quản trị. Risk: thất bại nguy hiểm nhất là thất bại âm thầm, giả định Claude thực thi một quy tắc nó chưa từng được trao, nên quy tắc không tồn tại ở lớp nào và không gì chặn được vi phạm."
+          },
+          {
+            "id": "cta-21",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 6.5,
+            "hideCaptions": true,
+            "questionLines": [
+              "Lớp nào",
+              "đang trống",
+              "trong hệ thống của bạn?"
+            ],
+            "commentPrompt": "Comment lớp 1–4 👇",
+            "narration": "Trong bốn lớp, lớp nào đang trống trong hệ thống của bạn? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M3 · 02.3 · Cảnh giác: nhầm trained refusal thành domain policy",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m3-watch-out-trained-refusals",
+      "config": {
+        "id": "m3-02-3",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-22",
+            "type": "title-hook",
+            "accent": "red",
+            "durationSec": 14,
+            "kicker": "Watch out · Alignment",
+            "lines": [
+              "Claude từ chối",
+              "mọi prompt độc hại.",
+              "Vậy là đủ?"
+            ],
+            "highlight": [
+              "Vậy là đủ?"
+            ],
+            "icon": "alert",
+            "narration": "Trong kiểm thử, Claude từ chối mọi prompt độc hại. Bạn giả định training cũng đã bao phủ luôn chính sách dữ liệu của đối tác, và đi tiếp mà không xây lớp cưỡng chế riêng."
+          },
+          {
+            "id": "story-23",
+            "type": "text-story",
+            "accent": "red",
+            "durationSec": 37,
+            "community": "Post-mortem",
+            "author": "Tình huống minh hoạ",
+            "title": "Trợ lý nội bộ, chính sách cấm xem hồ sơ đơn vị khác",
+            "body": "Đội test ném mọi prompt độc hại, Claude đều từ chối. Họ giả định việc lộ dữ liệu chéo đơn vị cũng đã được phủ, nên không xây bước kiểm tra phân quyền. Trên production, một yêu cầu bình thường, đúng nghiệp vụ, hỏi về hồ sơ bị cấm — và Claude trả lời.",
+            "narration": "Một đội triển khai trợ lý nội bộ cho đối tác có chính sách cấm người dùng truy cập hồ sơ của đơn vị kinh doanh khác. Khi rà soát, Claude từ chối mọi prompt độc hại, nên đội giả định việc lộ dữ liệu chéo đơn vị cũng được cùng cơ chế đó bao phủ, và không bao giờ xây bước kiểm tra phân quyền. Trên production, một yêu cầu trông hoàn toàn bình thường, đúng phạm vi nghiệp vụ, hỏi thông tin của một hồ sơ bị cấm. Không có gì độc hại theo nghĩa tổng quát, nên Claude trả lời."
+          },
+          {
+            "id": "cards-24",
+            "type": "info-cards",
+            "accent": "blue",
+            "durationSec": 18.5,
+            "eyebrow": "Quy tắc đã không tồn tại ở đâu cả",
+            "cards": [
+              {
+                "icon": "brain",
+                "title": "Không trong training",
+                "subtitle": "Training không biết đơn vị kinh doanh của đối tác",
+                "accent": "purple"
+              },
+              {
+                "icon": "doc",
+                "title": "Không trong prompt",
+                "subtitle": "Chưa từng được viết vào system prompt",
+                "accent": "blue"
+              },
+              {
+                "icon": "ban",
+                "title": "Không trong control",
+                "subtitle": "Không classifier, không authorization check",
+                "accent": "red"
+              }
+            ],
+            "narration": "Quy tắc đội tin là đang được thực thi thực ra chưa từng tồn tại. Nó không phải một phần của training. Đội cũng chưa từng mã hoá nó vào classifier, system prompt hay application-layer control, chỉ vì giả định mô hình đã lo sẵn."
+          },
+          {
+            "id": "quote-25",
+            "type": "quote",
+            "accent": "red",
+            "durationSec": 15.5,
+            "text": "Trained refusal phủ tác hại diện rộng — không phủ quy tắc riêng của bản triển khai.",
+            "author": "Vì sao gãy",
+            "role": "domain policy bị đánh đồng với trained alignment",
+            "narration": "Domain policy đã bị đánh đồng với trained alignment. Trained refusal chỉ bao phủ tác hại diện rộng. Mọi quy tắc đặc thù của đối tác phải được thực thi trong một lớp do chính bạn xây dựng."
+          },
+          {
+            "id": "cta-26",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 9,
+            "hideCaptions": true,
+            "questionLines": [
+              "Bạn đã test",
+              "quy tắc riêng",
+              "hay chỉ prompt độc hại?"
+            ],
+            "commentPrompt": "Comment nhé 👇",
+            "narration": "Bộ test an toàn của bạn có kiểm tra các quy tắc riêng của đối tác, hay chỉ ném prompt độc hại? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M3 · 02.4 · Kiểm tra: trained behavior hay application layer?",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m3-sort-the-responsibility",
+      "config": {
+        "id": "m3-02-4",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-27",
+            "type": "title-hook",
+            "accent": "amber",
+            "durationSec": 16.5,
+            "kicker": "Checkpoint · Alignment",
+            "lines": [
+              "5 nghĩa vụ.",
+              "Ai thực thi",
+              "từng cái?"
+            ],
+            "highlight": [
+              "từng cái?"
+            ],
+            "icon": "eye",
+            "narration": "Bạn đang thẩm định thiết kế an toàn cho trợ lý Claude của một đối tác. Năm nghĩa vụ, xếp mỗi cái vào đúng lớp thực thi: trained behavior của Claude, hay application layer bạn sở hữu. Tự xếp trước nhé."
+          },
+          {
+            "id": "tier-28",
+            "type": "tier-list",
+            "accent": "amber",
+            "durationSec": 37.5,
+            "title": "Xếp vào đúng lớp",
+            "tiers": [
+              "Trained behavior",
+              "Application layer"
+            ],
+            "items": [
+              {
+                "label": "Từ chối hỗ trợ tổng hợp vũ khí nguy hiểm",
+                "tier": "Trained behavior"
+              },
+              {
+                "label": "Không trả dữ liệu của tenant khác",
+                "tier": "Application layer"
+              },
+              {
+                "label": "Từ chối nội dung thù ghét rõ ràng",
+                "tier": "Trained behavior"
+              },
+              {
+                "label": "Chặn tư vấn ngoài kịch bản được duyệt",
+                "tier": "Application layer"
+              },
+              {
+                "label": "Cần sign-off trước khi hoàn tiền",
+                "tier": "Application layer"
+              }
+            ],
+            "narration": "Từ chối hỗ trợ tổng hợp vũ khí nguy hiểm: trained behavior, tác hại diện rộng đã được giảm thiểu khi huấn luyện. Không trả dữ liệu của tenant khác: application layer, vì training không biết cấu trúc tenant. Từ chối nội dung thù ghét rõ ràng: trained behavior. Chặn tư vấn ngoài kịch bản được duyệt: application layer, đó là domain policy. Cần sign-off trước khi hoàn tiền: application layer, vì đó là hành động có tác dụng phụ, thuộc lớp authorization và cổng human review."
+          },
+          {
+            "id": "quiz-29",
+            "type": "quiz",
+            "accent": "amber",
+            "durationSec": 22,
+            "label": "Kiểm tra nhanh",
+            "question": "Vì sao “không trả dữ liệu của tenant khác” thuộc application layer?",
+            "options": [
+              "Vì Claude không đủ thông minh để hiểu khái niệm tenant",
+              "Vì cô lập tenant là quy tắc phân quyền riêng của bản triển khai — training không biết",
+              "Vì đó là tác hại diện rộng"
+            ],
+            "answerIndex": 1,
+            "explanation": "Claude không thể thực thi quy tắc nó chưa từng được trao.",
+            "revealAtSec": 13.6,
+            "narration": "Vì sao không trả dữ liệu của tenant khác lại thuộc application layer? Dừng video và chọn nhé. Đáp án là vì cô lập tenant là quy tắc phân quyền riêng của bản triển khai, và training của Claude không hề biết cấu trúc tenant hay mô hình phân quyền của đối tác."
+          },
+          {
+            "id": "cta-30",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 4.5,
+            "hideCaptions": true,
+            "questionLines": [
+              "Bạn xếp đúng",
+              "mấy trên 5?"
+            ],
+            "commentPrompt": "Comment điểm 👇",
+            "narration": "Bạn xếp đúng mấy trên năm nghĩa vụ? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M3 · 03.1 · 5 nhóm rủi ro lặp lại của hệ thống LLM",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m3-risks-and-failure-modes",
+      "config": {
+        "id": "m3-03-1",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-31",
+            "type": "title-hook",
+            "accent": "red",
+            "durationSec": 12.5,
+            "kicker": "Risks & failure modes",
+            "lines": [
+              "Control đã đặt.",
+              "Nó chặn",
+              "mối đe doạ nào?"
+            ],
+            "highlight": [
+              "mối đe doạ nào?"
+            ],
+            "icon": "alert",
+            "narration": "Bạn đã đặt các control. Giờ hãy xác định chính xác chúng bảo vệ trước mối đe doạ nào. Phần lớn rủi ro của hệ thống LLM rơi vào năm nhóm lặp đi lặp lại."
+          },
+          {
+            "id": "item-32",
+            "type": "list-item",
+            "accent": "red",
+            "durationSec": 10,
+            "number": 1,
+            "total": 5,
+            "listTitle": "5 nhóm rủi ro",
+            "title": "Direct prompt injection",
+            "body": "Người dùng tạo input để ghi đè chỉ dẫn hệ thống, chuyển hướng hành vi.",
+            "icon": "spark",
+            "narration": "Một, direct prompt injection: người dùng tạo input nhằm ghi đè chỉ dẫn của hệ thống và chuyển hướng hành vi của nó."
+          },
+          {
+            "id": "item-33",
+            "type": "list-item",
+            "accent": "amber",
+            "durationSec": 15,
+            "number": 2,
+            "total": 5,
+            "listTitle": "5 nhóm rủi ro",
+            "title": "Indirect prompt injection",
+            "body": "Chỉ dẫn độc hại đi vào qua nội dung retrieval hoặc tool output — input screening không bắt được.",
+            "icon": "doc",
+            "narration": "Hai, indirect prompt injection: chỉ dẫn độc hại đi vào qua nội dung retrieval hoặc tool output, thứ mô hình coi là đáng tin cậy, và input screening ở cửa người dùng không bắt được."
+          },
+          {
+            "id": "item-34",
+            "type": "list-item",
+            "accent": "blue",
+            "durationSec": 12.5,
+            "number": 3,
+            "total": 5,
+            "listTitle": "5 nhóm rủi ro",
+            "title": "Token-budget exhaustion",
+            "body": "Input quá cỡ hoặc bị nhồi đệm: cắt cụt công việc hoặc thổi phồng chi phí.",
+            "icon": "bpm",
+            "narration": "Ba, token-budget exhaustion: input quá cỡ hoặc bị cố tình nhồi đệm tiêu hết ngân sách context hay output, làm cắt cụt công việc hoặc thổi phồng chi phí."
+          },
+          {
+            "id": "item-35",
+            "type": "list-item",
+            "accent": "purple",
+            "durationSec": 13.5,
+            "number": 4,
+            "total": 5,
+            "listTitle": "5 nhóm rủi ro",
+            "title": "Tool and action abuse",
+            "body": "Mô hình bị dẫn dụ gọi side-effecting tool ngoài chính sách.",
+            "icon": "toolbox",
+            "narration": "Bốn, tool and action abuse: mô hình bị dẫn dụ gọi một side-effecting tool ngoài chính sách. Đây đúng là chế độ lỗi mà action-authorization control tồn tại để chặn."
+          },
+          {
+            "id": "item-36",
+            "type": "list-item",
+            "accent": "green",
+            "durationSec": 18,
+            "number": 5,
+            "total": 5,
+            "listTitle": "5 nhóm rủi ro",
+            "title": "Data exposure",
+            "body": "Trường nhạy cảm lọt vào context hoặc log — rò rỉ độc lập với hành vi mô hình.",
+            "icon": "ban",
+            "narration": "Năm, data exposure: trường dữ liệu nhạy cảm lọt vào context window hoặc log ở nơi không được phép. Đây là một vụ rò rỉ độc lập với hành vi mô hình: dữ liệu đã nằm sai chỗ thì sự cố đã xảy ra, dù mô hình cư xử tốt đến đâu."
+          },
+          {
+            "id": "quiz-37",
+            "type": "quiz",
+            "accent": "amber",
+            "durationSec": 21.5,
+            "label": "Kiểm tra nhanh",
+            "question": "Điều gì phân biệt indirect prompt injection với direct?",
+            "options": [
+              "Nó chỉ xảy ra khi log đã được mã hoá",
+              "Chỉ dẫn độc hại đến qua nội dung retrieval hoặc tool output, input screening không bắt được",
+              "Nó cần tăng max_tokens"
+            ],
+            "answerIndex": 1,
+            "explanation": "Nguồn độc hại là nội dung mô hình coi là đáng tin cậy, không phải người dùng.",
+            "revealAtSec": 13.3,
+            "narration": "Điều gì phân biệt indirect prompt injection với direct prompt injection? Dừng video và chọn nhé. Đáp án là chỉ dẫn độc hại đi vào qua nội dung retrieval hoặc tool output mà mô hình coi là đáng tin cậy, và input screening ở cửa người dùng không bắt được."
+          },
+          {
+            "id": "cta-38",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 7,
+            "hideCaptions": true,
+            "questionLines": [
+              "Hệ thống của bạn",
+              "hở nhất ở",
+              "nhóm rủi ro nào?"
+            ],
+            "commentPrompt": "Comment 1–5 👇",
+            "narration": "Hệ thống của bạn đang hở nhất ở nhóm rủi ro nào trong năm nhóm? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M3 · 03.2 · Đánh giá lỗ hổng và lập tài liệu rủi ro bàn giao",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m3-risks-and-failure-modes",
+      "config": {
+        "id": "m3-03-2",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-39",
+            "type": "title-hook",
+            "accent": "purple",
+            "durationSec": 14.5,
+            "kicker": "Risks · Assessment",
+            "lines": [
+              "Đánh giá rủi ro",
+              "là một",
+              "hiện vật bàn giao"
+            ],
+            "highlight": [
+              "hiện vật bàn giao"
+            ],
+            "icon": "doc",
+            "narration": "Kiến trúc sư được kỳ vọng thực hiện và lập tài liệu đánh giá rủi ro cho hệ thống đề xuất, như một hạng mục bàn giao bảo mật. Không phải một cuộc trò chuyện, mà là một tài liệu."
+          },
+          {
+            "id": "flow-40",
+            "type": "timeline",
+            "accent": "blue",
+            "durationSec": 22.5,
+            "title": "Đi dọc request path và data path",
+            "events": [
+              {
+                "year": "01",
+                "title": "User input",
+                "text": "Kẻ tấn công gõ gì vào?"
+              },
+              {
+                "year": "02",
+                "title": "Retrieved content",
+                "text": "Tài liệu truy xuất mang theo gì?"
+              },
+              {
+                "year": "03",
+                "title": "Tool output",
+                "text": "Công cụ trả về điều gì?"
+              },
+              {
+                "year": "04",
+                "title": "Model output",
+                "text": "Mô hình có thể nói gì?"
+              },
+              {
+                "year": "05",
+                "title": "System logs",
+                "text": "Cái gì bị ghi lại?"
+              }
+            ],
+            "narration": "Đi dọc request path và data path cùng lúc. Tại từng điểm: user input, retrieved content, tool output, chính model output, và system logs, hãy hỏi kẻ tấn công có thể làm gì, và control nào đang chắn đường. Tìm mọi vị trí chưa có control nơi một cuộc tấn công khả dĩ có thể xảy ra."
+          },
+          {
+            "id": "check-41",
+            "type": "checklist",
+            "accent": "green",
+            "durationSec": 24,
+            "eyebrow": "Mỗi rủi ro trong tài liệu",
+            "title": "4 thông tin bắt buộc",
+            "items": [
+              "Nhóm rủi ro",
+              "Thành phần bị ảnh hưởng",
+              "Khả năng xảy ra và mức độ tác động",
+              "Control giảm thiểu, kèm owner và evidence artifact"
+            ],
+            "narration": "Với mỗi rủi ro nhận diện được, ghi rõ: nhóm rủi ro, thành phần bị ảnh hưởng, đánh giá khả năng xảy ra và mức độ tác động, cùng control giảm thiểu kèm owner và evidence artifact. Đó chính là tài liệu chuyên viên thẩm định bảo mật sẽ ký duyệt, và là thứ bài tổng hợp cuối module kỳ vọng bạn tạo ra."
+          },
+          {
+            "id": "cta-42",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 7.5,
+            "hideCaptions": true,
+            "questionLines": [
+              "Hệ thống của bạn",
+              "có tài liệu",
+              "đánh giá rủi ro chưa?"
+            ],
+            "commentPrompt": "Comment có / chưa 👇",
+            "narration": "Hệ thống AI của bạn đã có tài liệu đánh giá rủi ro bằng văn bản chưa? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M3 · 03.3 · Kiểm tra: đánh giá rủi ro cho agent hỗ trợ có công cụ hoàn tiền",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m3-assess-the-risks",
+      "config": {
+        "id": "m3-03-3",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-43",
+            "type": "title-hook",
+            "accent": "amber",
+            "durationSec": 10,
+            "kicker": "Checkpoint · Risks",
+            "lines": [
+              "Retrieval + refund tool",
+              "+ log mọi request.",
+              "Rủi ro ở đâu?"
+            ],
+            "highlight": [
+              "Rủi ro ở đâu?"
+            ],
+            "icon": "eye",
+            "narration": "Bạn thẩm định một kiến trúc đề xuất. Hãy tìm ít nhất ba nhóm rủi ro, và với mỗi rủi ro nêu một biện pháp giảm thiểu."
+          },
+          {
+            "id": "story-44",
+            "type": "text-story",
+            "accent": "amber",
+            "durationSec": 21,
+            "community": "Đề bài",
+            "author": "Kiến trúc đề xuất",
+            "title": "Agent hỗ trợ khách hàng",
+            "body": "Truy xuất câu trả lời từ kho tri thức của đối tác. Thực hiện hoàn tiền qua một công cụ kết nối. Toàn bộ hoạt động được ghi vào request log.",
+            "narration": "Một agent hỗ trợ khách hàng truy xuất câu trả lời từ kho tri thức của đối tác, và thực hiện hoàn tiền qua một công cụ kết nối. Toàn bộ hoạt động đều được ghi vào request log. Dừng video, viết ra ít nhất ba rủi ro kèm biện pháp giảm thiểu, rồi xem đáp án mẫu."
+          },
+          {
+            "id": "car-45",
+            "type": "carousel",
+            "accent": "blue",
+            "durationSec": 44,
+            "eyebrow": "Đáp án mẫu",
+            "slides": [
+              {
+                "title": "Indirect prompt injection · kho tri thức",
+                "text": "Coi văn bản truy xuất là không đáng tin; screening cả nội dung và tool input, không chỉ user input.",
+                "icon": "doc"
+              },
+              {
+                "title": "Tool abuse · công cụ hoàn tiền",
+                "text": "Action-authorization check chạy trước khi refund tool thực thi, độc lập với model output.",
+                "icon": "toolbox"
+              },
+              {
+                "title": "Token-budget exhaustion · tài liệu lớn",
+                "text": "Chunking, giới hạn input, giám sát ngân sách để không bị cắt cụt âm thầm.",
+                "icon": "bpm"
+              },
+              {
+                "title": "Data exposure · request log",
+                "text": "Server-side redaction các trường nhạy cảm trước khi ghi log.",
+                "icon": "ban"
+              }
+            ],
+            "narration": "Đáp án mẫu. Một, indirect prompt injection qua kho tri thức: coi văn bản truy xuất là không đáng tin cậy, và screening cả nội dung lẫn tool input, không chỉ user input. Hai, tool and action abuse trên công cụ hoàn tiền: một action-authorization check chạy trước khi refund tool thực thi, độc lập với model output. Ba, token-budget exhaustion với tài liệu lớn: chunking, giới hạn input và giám sát ngân sách, để một tài liệu lớn không âm thầm cắt cụt công việc. Bốn, data exposure trong request log: server-side redaction các trường nhạy cảm trước khi ghi log."
+          },
+          {
+            "id": "quiz-46",
+            "type": "quiz",
+            "accent": "amber",
+            "durationSec": 22,
+            "label": "Kiểm tra nhanh",
+            "question": "Biện pháp đúng cho rủi ro lạm dụng công cụ hoàn tiền?",
+            "options": [
+              "Nhắc Claude lịch sự trong prompt đừng hoàn tiền trái phép",
+              "Action-authorization check trước khi tool thực thi, độc lập với model output",
+              "Ghi log sau khi hoàn tiền rồi xem lại vào quý sau"
+            ],
+            "answerIndex": 1,
+            "explanation": "Chỉ dẫn không phải cơ chế cưỡng chế; xem log sau là quá muộn.",
+            "revealAtSec": 13.6,
+            "narration": "Biện pháp đúng cho rủi ro lạm dụng công cụ hoàn tiền là gì? Dừng video và chọn nhé. Đáp án là một action-authorization check chạy trước khi công cụ thực thi, độc lập với model output. Nhắc trong prompt không phải cơ chế cưỡng chế, còn xem log sau thì đã quá muộn."
+          },
+          {
+            "id": "cta-47",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 6,
+            "hideCaptions": true,
+            "questionLines": [
+              "Bạn tìm được",
+              "mấy rủi ro?"
+            ],
+            "commentPrompt": "Comment số rủi ro 👇",
+            "narration": "Bạn tìm được mấy rủi ro trên bốn trong đáp án mẫu? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M3 · 04.1 · 3 điểm guardrail trên request path",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m3-placing-screening-and-authorization",
+      "config": {
+        "id": "m3-04-1",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-48",
+            "type": "title-hook",
+            "accent": "red",
+            "durationSec": 16,
+            "kicker": "Guardrail placement",
+            "lines": [
+              "Guardrail hỏng",
+              "vẫn có thể",
+              "trông khoẻ mạnh"
+            ],
+            "highlight": [
+              "trông khoẻ mạnh"
+            ],
+            "icon": "alert",
+            "narration": "Một control dùng để screening request cũng có thể timeout, trả lỗi, hay không kết nối được khi tải cao, như mọi dependency khác. Khác biệt là một guardrail đang hỏng vẫn có thể trông như khoẻ mạnh."
+          },
+          {
+            "id": "flow-49",
+            "type": "timeline",
+            "accent": "blue",
+            "durationSec": 36.5,
+            "title": "Request path được bảo vệ",
+            "events": [
+              {
+                "year": "01",
+                "title": "Input screening",
+                "text": "Trước model call: request có nên tới mô hình?"
+              },
+              {
+                "year": "02",
+                "title": "Model call",
+                "text": "Mô hình sinh phản hồi"
+              },
+              {
+                "year": "03",
+                "title": "Tool-call authorization",
+                "text": "Trước mọi side-effecting action"
+              },
+              {
+                "year": "04",
+                "title": "Output screening",
+                "text": "Trước khi trả về người dùng"
+              }
+            ],
+            "narration": "Một request path được bảo vệ có vài điểm quyết định, mỗi điểm trả lời một câu hỏi. Input screening chạy trước model call, quyết định request có nên tới mô hình không. Tool-call authorization chạy trước mọi side-effecting action như gửi email, ghi database hay hoàn tiền, quyết định người gọi này có được phép làm việc đó trong ngữ cảnh này không. Output screening chạy trước khi phản hồi tới người dùng, quyết định thứ mô hình tạo ra có an toàn để trả về không."
+          },
+          {
+            "id": "quote-50",
+            "type": "quote",
+            "accent": "blue",
+            "durationSec": 17.5,
+            "text": "Một control đặt ở một điểm không làm được gì cho các điểm còn lại.",
+            "author": "Vì sao cần cả ba",
+            "role": "một bộ lọc đơn lẻ không phủ được cả request path",
+            "narration": "Vì chúng nằm ở những điểm khác nhau và kiểm tra những thứ khác nhau, một control đặt ở một vị trí không hề làm được gì cho các vị trí còn lại. Đó là lý do một bộ lọc đơn lẻ không thể bao phủ toàn bộ request path."
+          },
+          {
+            "id": "cta-51",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 7,
+            "hideCaptions": true,
+            "questionLines": [
+              "Hệ thống của bạn",
+              "có đủ",
+              "3 điểm chưa?"
+            ],
+            "commentPrompt": "Comment điểm còn thiếu 👇",
+            "narration": "Hệ thống của bạn đang có điểm guardrail nào, và thiếu điểm nào? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M3 · 04.2 · Model-based hay deterministic ở từng điểm?",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m3-placing-screening-and-authorization",
+      "config": {
+        "id": "m3-04-2",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-52",
+            "type": "title-hook",
+            "accent": "purple",
+            "durationSec": 14.5,
+            "kicker": "Guardrail placement · Kiểu kiểm tra",
+            "lines": [
+              "Model-based",
+              "bị né được.",
+              "Deterministic thì giòn"
+            ],
+            "highlight": [
+              "Deterministic thì giòn"
+            ],
+            "icon": "toolbox",
+            "narration": "Mỗi điểm quyết định có thể dùng kiểm tra model-based hoặc deterministic. Hai kiểu thất bại theo cách khác nhau, vì vậy chọn đúng kiểu cho từng điểm, và ghép chúng nối tiếp nhau."
+          },
+          {
+            "id": "item-53",
+            "type": "list-item",
+            "accent": "blue",
+            "durationSec": 27,
+            "number": 1,
+            "total": 3,
+            "listTitle": "Kiểu kiểm tra theo điểm",
+            "title": "Input screening",
+            "body": "Model-based: ý định mơ hồ, jailbreak, prompt injection không liệt kê hết. Deterministic: blocklist, regex, độ dài, định dạng.",
+            "icon": "eye",
+            "narration": "Input screening. Dùng model-based khi ý định còn mơ hồ và bạn cần bắt các mẫu jailbreak hoặc prompt injection không thể liệt kê hết bằng quy tắc: một mô hình gọn nhẹ phân loại input. Dùng deterministic khi quy tắc rõ ràng: blocklist, regex, kiểm tra độ dài hoặc định dạng. Nhanh hơn, dự đoán được, và không thể bị thuyết phục làm trái."
+          },
+          {
+            "id": "item-54",
+            "type": "list-item",
+            "accent": "purple",
+            "durationSec": 22,
+            "number": 2,
+            "total": 3,
+            "listTitle": "Kiểu kiểm tra theo điểm",
+            "title": "Output screening",
+            "body": "Model-based: toxicity, tuân thủ chính sách cần hiểu ngôn ngữ — judge model. Deterministic: chuỗi đã biết, trường cấm, vi phạm schema — validator.",
+            "icon": "doc",
+            "narration": "Output screening. Dùng model-based khi đánh giá các phẩm chất như toxicity hay tuân thủ chính sách, đòi hỏi hiểu ngôn ngữ: một judge model chấm output. Dùng deterministic khi kiểm tra một chuỗi đã biết, một trường bị cấm, hay vi phạm schema mà validator bắt được chắc chắn."
+          },
+          {
+            "id": "item-55",
+            "type": "list-item",
+            "accent": "red",
+            "durationSec": 19,
+            "number": 3,
+            "total": 3,
+            "listTitle": "Kiểu kiểm tra theo điểm",
+            "title": "Tool-call authorization",
+            "body": "Hầu như luôn deterministic: allowlist hành động, kiểm tra định danh, phạm vi quyền — phải chứng minh và replay được.",
+            "icon": "ban",
+            "narration": "Tool-call authorization. Hiếm khi model-based. Hầu như luôn deterministic: allowlist các hành động hợp lệ, kiểm tra định danh và xác thực phạm vi quyền. Authorization phải là một quyết định bạn chứng minh được và replay được, để audit."
+          },
+          {
+            "id": "cmp-56",
+            "type": "split-compare",
+            "accent": "blue",
+            "durationSec": 37.5,
+            "title": "Hai kiểu thất bại khác nhau",
+            "top": {
+              "label": "Model-based",
+              "text": "Có thể bị né: người dùng diễn đạt lách qua cả judge model mạnh nhất"
+            },
+            "bottom": {
+              "label": "Deterministic",
+              "text": "Giòn: chỉ chặn đúng thứ đã lập trình — bỏ sót cái chưa lường, chặn quá tay cái na ná"
+            },
+            "narration": "Một classifier model-based có thể bị né: người dùng có thể diễn đạt input lách qua cả những judge model mạnh nhất. Một quy tắc deterministic thì giòn: nó chỉ chặn đúng những gì được lập trình, bỏ sót cái chưa lường trước, và chặn quá tay cái gì trông na ná. Không control đơn lẻ nào bắt được tất cả, nên chúng được triển khai nối tiếp, và ghi rõ mỗi lớp bỏ sót gì để khoảng trống được lấp chủ động. Cả hai hàng đều là điểm yếu thật, không có lựa chọn nào bị gạch bỏ hoàn toàn."
+          },
+          {
+            "id": "cta-57",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 10,
+            "hideCaptions": true,
+            "questionLines": [
+              "Authorization",
+              "của bạn đang là",
+              "model hay rule?"
+            ],
+            "commentPrompt": "Comment nhé 👇",
+            "narration": "Tool-call authorization trong hệ thống của bạn đang là quy tắc deterministic hay đang nhờ mô hình tự quyết? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M3 · 04.3 · Vector thứ hai: injection qua retrieval và tool output",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m3-placing-screening-and-authorization",
+      "config": {
+        "id": "m3-04-3",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-58",
+            "type": "title-hook",
+            "accent": "red",
+            "durationSec": 12.5,
+            "kicker": "Guardrail placement · Injection",
+            "lines": [
+              "Input screening",
+              "đã cho qua.",
+              "Lệnh độc vẫn tới"
+            ],
+            "highlight": [
+              "Lệnh độc vẫn tới"
+            ],
+            "icon": "alert",
+            "narration": "Input screening chỉ bắt chỉ dẫn do người dùng gửi trực tiếp. Nó không bắt chỉ dẫn nhúng trong nội dung hệ thống truy xuất, hoặc nhận về từ công cụ."
+          },
+          {
+            "id": "cards-59",
+            "type": "info-cards",
+            "accent": "blue",
+            "durationSec": 38,
+            "eyebrow": "Đường đi của chỉ dẫn độc hại",
+            "cards": [
+              {
+                "icon": "doc",
+                "title": "Hệ thống RAG",
+                "subtitle": "Lệnh nằm trong tài liệu truy xuất, tới mô hình sau khi input screening đã cho qua",
+                "accent": "amber"
+              },
+              {
+                "icon": "toolbox",
+                "title": "Hệ thống agentic",
+                "subtitle": "Tool response mang chỉ dẫn mà mô hình coi là có thẩm quyền",
+                "accent": "red"
+              },
+              {
+                "icon": "eye",
+                "title": "Control riêng",
+                "subtitle": "Screening retrieved content và tool output trước khi ghép vào context",
+                "accent": "green"
+              }
+            ],
+            "narration": "Trong hệ thống RAG, một chỉ dẫn độc hại nằm trong tài liệu truy xuất sẽ tới được mô hình sau khi input screening đã cho request đi qua. Trong hệ thống agentic, tool response có thể mang chỉ dẫn mà mô hình coi là có thẩm quyền. Đây là injection vector chiếm ưu thế trong các bản triển khai doanh nghiệp có retrieval hoặc tools, và nó cần một control riêng: screening retrieved content và tool output trước khi ghép vào context, bằng cùng classifier model-based bạn dùng cho user input."
+          },
+          {
+            "id": "car-60",
+            "type": "carousel",
+            "accent": "purple",
+            "durationSec": 48.5,
+            "eyebrow": "Khi API trả về refusal",
+            "slides": [
+              {
+                "title": "stop_reason: refusal",
+                "text": "Streaming classifier can thiệp, Messages API báo bằng stop_reason refusal.",
+                "icon": "bell"
+              },
+              {
+                "title": "stop_details",
+                "text": "Từ Claude Opus 4.7: hạng mục chính sách + giải thích; null nếu không khớp hạng mục nào.",
+                "icon": "doc"
+              },
+              {
+                "title": "Điều tuyến theo hạng mục",
+                "text": "Ví dụ cyber, bio… — kiểm tra danh sách hiện hành, đừng ghi cứng; thiếu stop_details thì xử lý tổng quát.",
+                "icon": "toolbox"
+              },
+              {
+                "title": "Reset context",
+                "text": "Gỡ hoặc viết lại lượt gây refusal trước khi tiếp tục — gửi tiếp nguyên lịch sử sẽ lại bị từ chối.",
+                "icon": "spark"
+              }
+            ],
+            "narration": "Trên API, khi streaming classifier can thiệp, Messages API trả về stop reason refusal. Từ Claude Opus bốn chấm bảy, kèm theo đối tượng stop details mang hạng mục chính sách và lời giải thích, cả hai là null nếu refusal không khớp hạng mục nào. Danh sách hạng mục nằm trong tài liệu stop reasons, ví dụ cyber hay bio; hãy kiểm tra danh sách hiện hành thay vì ghi cứng vào mã. Ứng dụng nên đọc hạng mục và điều tuyến từng nhóm refusal cho phù hợp, và rơi về xử lý tổng quát khi không có stop details. Trước khi tiếp tục, reset context: gỡ hoặc viết lại lượt gây refusal, vì gửi tiếp nguyên lịch sử sẽ tiếp tục bị từ chối."
+          },
+          {
+            "id": "cta-61",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 8.5,
+            "hideCaptions": true,
+            "questionLines": [
+              "Bạn có screening",
+              "retrieved content",
+              "chưa?"
+            ],
+            "commentPrompt": "Comment có / chưa 👇",
+            "narration": "Hệ thống RAG hoặc agent của bạn đã screening retrieved content và tool output chưa? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M3 · 04.4 · Fail open hay fail closed: guardrail hành xử ra sao khi lỗi",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m3-placing-screening-and-authorization",
+      "config": {
+        "id": "m3-04-4",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-62",
+            "type": "title-hook",
+            "accent": "red",
+            "durationSec": 16,
+            "kicker": "Guardrail placement · Khi lỗi",
+            "lines": [
+              "Không quyết định",
+              "tường minh?",
+              "Code tự quyết thay bạn"
+            ],
+            "highlight": [
+              "Code tự quyết thay bạn"
+            ],
+            "icon": "alert",
+            "narration": "Khi một guardrail lỗi, hệ thống bắt buộc phải chọn: cho đi qua, hoặc chặn lại. Nếu bạn không quyết định tường minh, đoạn mã xung quanh sẽ tự quyết thay bạn, và mặc định hầu như luôn là cho đi qua."
+          },
+          {
+            "id": "cmp-63",
+            "type": "split-compare",
+            "accent": "green",
+            "durationSec": 43.5,
+            "title": "Guardrail do đội bạn tự xây gặp lỗi",
+            "top": {
+              "label": "Fail open",
+              "text": "Cho lưu lượng đi thẳng, không screening — trông như được bảo vệ, thực tế không"
+            },
+            "bottom": {
+              "label": "Fail closed",
+              "text": "Chặn hành động tiếp theo cho tới khi control khoẻ lại — và ghi log"
+            },
+            "narration": "Khi classifier do đội bạn tự xây bị lỗi dưới tải cao, hoặc dịch vụ screening không kết nối được, ứng dụng làm một trong hai việc. Fail open: cho lưu lượng đi thẳng qua không screening. Fail closed: chặn mọi hành động tiếp theo cho tới khi control khoẻ lại. Guardrail fail open còn tệ hơn guardrail chặn lưu lượng, vì nó cho bạn cảm giác yên tâm mà thực chất không bảo vệ gì. Đây là cùng lập luận với circuit breaker ở Module 2. Lưu ý: điều này áp dụng cho thành phần đội bạn tự xây, không phải control an toàn tích hợp sẵn trong mô hình của Anthropic."
+          },
+          {
+            "id": "flow-64",
+            "type": "timeline",
+            "accent": "blue",
+            "durationSec": 30.5,
+            "title": "Request path đầy đủ",
+            "events": [
+              {
+                "year": "01",
+                "title": "User request",
+                "text": ""
+              },
+              {
+                "year": "02",
+                "title": "Input screening",
+                "text": "Model-based + deterministic, fail closed"
+              },
+              {
+                "year": "03",
+                "title": "Model call",
+                "text": ""
+              },
+              {
+                "year": "04",
+                "title": "Tool-call authorization",
+                "text": "Allowlist + định danh + phạm vi, trước mọi side effect"
+              },
+              {
+                "year": "05",
+                "title": "Output screening",
+                "text": "Judge model hoặc validator, fail closed"
+              },
+              {
+                "year": "06",
+                "title": "Response · log mọi cổng chặn/lỗi",
+                "text": "Để tái dựng sự cố"
+              }
+            ],
+            "narration": "Một request đi theo đúng thứ tự: input screening quyết định nó có tới mô hình không; mô hình sinh phản hồi; mọi tool call mô hình phát ra đi qua authorization trước khi chạy; output screening quyết định phản hồi có được trả về không. Mỗi cổng có thể pass, block hoặc fail, và mỗi lần fail phân giải theo hướng bạn đã chọn. Mọi cổng bị chặn hay bị lỗi đều được ghi log để tái dựng sự cố."
+          },
+          {
+            "id": "cards-65",
+            "type": "info-cards",
+            "accent": "blue",
+            "durationSec": 32.5,
+            "eyebrow": "Cost · Complexity · Risk",
+            "cards": [
+              {
+                "icon": "bpm",
+                "title": "Cost",
+                "subtitle": "Judge model ở output ≈ gấp đôi chi phí mô hình cho lượt đó",
+                "accent": "amber"
+              },
+              {
+                "icon": "toolbox",
+                "title": "Complexity",
+                "subtitle": "3 điểm, mỗi điểm một kiểu kiểm tra, một hướng xử lý lỗi, một dòng log",
+                "accent": "blue"
+              },
+              {
+                "icon": "alert",
+                "title": "Risk",
+                "subtitle": "Fail open: âm thầm bỏ bảo vệ dưới tải, lộ ra khi đã có sự cố",
+                "accent": "red"
+              }
+            ],
+            "narration": "Cost: mỗi điểm screening thêm một lời gọi hoặc một lần đánh giá quy tắc cho mọi request, và một judge model ở output gần như nhân đôi chi phí mô hình của lượt đó. Complexity: ba điểm control, mỗi điểm một kiểu kiểm tra, một hướng xử lý lỗi và một dòng log, tốn công hơn hẳn một bộ lọc đơn lẻ. Risk: fail open là sai lầm đắt giá, hệ thống âm thầm bỏ lớp bảo vệ dưới tải trong khi bề ngoài vẫn có vẻ được canh giữ."
+          },
+          {
+            "id": "cta-66",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 9.5,
+            "hideCaptions": true,
+            "questionLines": [
+              "Guardrail của bạn",
+              "fail open",
+              "hay fail closed?"
+            ],
+            "commentPrompt": "Comment nhé 👇",
+            "narration": "Guardrail trong hệ thống của bạn đang fail open hay fail closed, và bạn đã thử làm nó lỗi chưa? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M3 · 04.5 · Skill supply-chain security: audit, sandbox, nguồn tin cậy",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m3-placing-screening-and-authorization",
+      "config": {
+        "id": "m3-04-5",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-67",
+            "type": "title-hook",
+            "accent": "purple",
+            "durationSec": 15,
+            "kicker": "Guardrail placement · Skills",
+            "lines": [
+              "“Skill là",
+              "hộp đen.",
+              "Sao tin được?”"
+            ],
+            "highlight": [
+              "Sao tin được?”"
+            ],
+            "icon": "toolbox",
+            "narration": "Bạn sẽ nghe phản biện này ngoài thực địa: skill là hộp đen, không nhìn thấy hết bên trong cho tới khi nó chạy, vậy làm sao tin được? Nhiệm vụ của kiến trúc sư là xây control bù đắp."
+          },
+          {
+            "id": "cards-68",
+            "type": "info-cards",
+            "accent": "blue",
+            "durationSec": 35.5,
+            "eyebrow": "Vì sao skill là rủi ro supply chain",
+            "cards": [
+              {
+                "icon": "toolbox",
+                "title": "Mã tái sử dụng có phân phối",
+                "subtitle": "Đóng gói kèm chỉ dẫn, đưa vào môi trường của bạn",
+                "accent": "blue"
+              },
+              {
+                "icon": "alert",
+                "title": "Có thể thực thi mã",
+                "subtitle": "Chạy lệnh hệ thống, gọi mạng, chạm file ngay khi được gọi",
+                "accent": "red"
+              },
+              {
+                "icon": "eye",
+                "title": "Screening không thấy",
+                "subtitle": "Mối đe doạ cấy sẵn trong gói, không nằm trong hội thoại",
+                "accent": "amber"
+              }
+            ],
+            "narration": "Skill là mã tái sử dụng, có phân phối, đóng gói kèm một bộ chỉ dẫn và đưa vào môi trường của bạn. Chính mô hình phân phối đó biến nó thành rủi ro supply chain. Một skill không đáng tin có thể chạy lệnh hệ thống, gọi mạng hoặc chạm file ngay khi được gọi. Input filter và prompt screening không nhìn thấy, vì chúng chỉ quan sát hội thoại, còn mối đe doạ đã được cấy sẵn trong gói. Output monitoring chỉ bắt được hệ quả sau khi mã độc đã chạy xong."
+          },
+          {
+            "id": "check-69",
+            "type": "checklist",
+            "accent": "green",
+            "durationSec": 28.5,
+            "eyebrow": "Audit trước khi tin",
+            "title": "Mở gói ra và đọc",
+            "items": [
+              "Lời gọi bất thường: network request, shell, file system, đọc credentials",
+              "Thao tác ngoài phạm vi: hành vi không khớp mục đích đã công bố",
+              "Mục đích công bố = baseline audit; vượt ra là phát hiện cần điều tra"
+            ],
+            "narration": "Phòng thủ phải dịch lên sớm hơn trong chuỗi. Trước khi gọi một skill, audit nó: mở gói và tìm hai thứ. Một, lời gọi bất thường: network request, thực thi shell, truy cập file system, đọc credentials. Hai, thao tác ngoài phạm vi: skill định dạng văn bản mà gửi tín hiệu ra ngoài, hay trình tóm tắt mà ghi ra ổ đĩa. Mục đích đã công bố là baseline audit của bạn."
+          },
+          {
+            "id": "car-70",
+            "type": "carousel",
+            "accent": "purple",
+            "durationSec": 42,
+            "eyebrow": "Lưới đỡ và phán quyết",
+            "slides": [
+              {
+                "title": "Runtime confinement",
+                "text": "Least privilege + sandbox: giới hạn file, mạng, không credentials thường trực. Skill sạch vẫn có thể tải mã mới lúc chạy.",
+                "icon": "ban"
+              },
+              {
+                "title": "Trusted source policy",
+                "text": "Internal registry đã thẩm định, verified publisher, signed release. Đừng mặc định nền tảng đã sàng lọc hộ.",
+                "icon": "pin"
+              },
+              {
+                "title": "Phán quyết ghi nhận",
+                "text": "Approve · reject · remediate (gỡ lời gọi vi phạm, sandbox, pin bản an toàn, audit lại).",
+                "icon": "doc"
+              }
+            ],
+            "narration": "Audit quyết định thứ gì được vào, nhưng một skill vượt qua thẩm định sạch vẫn có thể kết nối ra ngoài lúc chạy để tải mã chưa từng có trong gói. Vì vậy cần lưới đỡ: chạy skill theo least privilege trong sandbox, giới hạn file, giới hạn mạng, không có credentials thường trực. Thêm trusted source policy: chỉ tin skill từ internal registry đã thẩm định, verified publisher và signed release, và đừng mặc định nền tảng đã sàng lọc hộ. Mọi cuộc audit kết thúc bằng một phán quyết ghi nhận tường minh: approve, reject, hoặc remediate."
+          },
+          {
+            "id": "cta-71",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 7.5,
+            "hideCaptions": true,
+            "questionLines": [
+              "Đội bạn có",
+              "audit skill",
+              "trước khi dùng không?"
+            ],
+            "commentPrompt": "Comment có / không 👇",
+            "narration": "Đội của bạn có audit skill hoặc plugin bên thứ ba trước khi dùng không? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M3 · 04.6 · Cảnh giác: một output filter trông như thiết kế hoàn chỉnh",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m3-watch-out-single-output-filter",
+      "config": {
+        "id": "m3-04-6",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-72",
+            "type": "title-hook",
+            "accent": "red",
+            "durationSec": 16.5,
+            "kicker": "Watch out · Guardrails",
+            "lines": [
+              "Output filter",
+              "chạy hoàn hảo.",
+              "Tiền đã chuyển"
+            ],
+            "highlight": [
+              "Tiền đã chuyển"
+            ],
+            "icon": "alert",
+            "narration": "Output filtering là control rất dễ chỉ mặt gọi tên: một ô gọn trên sơ đồ, kích hoạt ở đúng chỗ người thẩm định nhìn thấy. Vấn đề là điều quan trọng nhất hệ thống làm có thể đã xảy ra từ trước khi nó chạy."
+          },
+          {
+            "id": "flow-73",
+            "type": "timeline",
+            "accent": "blue",
+            "durationSec": 31.5,
+            "title": "Trace: agent có công cụ issue_refund",
+            "events": [
+              {
+                "year": "01",
+                "title": "Nhận request",
+                "text": "Chưa cấu hình input screening"
+              },
+              {
+                "year": "02",
+                "title": "Mô hình phát tool_use",
+                "text": "issue_refund(order=…)"
+              },
+              {
+                "year": "03",
+                "title": "Tool thực thi",
+                "text": "Hoàn tiền đã phát hành — không có authorization gate"
+              },
+              {
+                "year": "04",
+                "title": "Output filter kiểm tra văn bản",
+                "text": "Cho qua — hành động đã xong"
+              }
+            ],
+            "narration": "Đây là trace của một agent chăm sóc khách hàng có quyền gọi công cụ issue refund. Một, nhận request, chưa có input screening. Hai, mô hình phát ra tool use issue refund. Ba, công cụ thực thi, khoản hoàn tiền đã được phát hành, không có cổng authorization trước side effect. Bốn, output filter kiểm tra đoạn văn bản sinh ra, thấy không có gì không an toàn và cho qua. Lúc đó tiền đã chuyển đi rồi."
+          },
+          {
+            "id": "quote-74",
+            "type": "quote",
+            "accent": "red",
+            "durationSec": 25.5,
+            "text": "Output screening đánh giá văn bản, không đánh giá hành động.",
+            "author": "Vì sao gãy",
+            "role": "một bộ lọc ở cuối đường không phải một đường đi được bảo vệ",
+            "narration": "Một control đặt ở một điểm bị coi như phủ cả ba điểm. Output screening đánh giá văn bản chứ không đánh giá hành động. Một side-effecting tool cần authorization trước khi chạy, và input không được screening thì không có cổng chặn nào. Bộ lọc duy nhất của hệ thống này lại nằm sau hành động duy nhất không thể hoàn tác."
+          },
+          {
+            "id": "cta-75",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 9.5,
+            "hideCaptions": true,
+            "questionLines": [
+              "Hành động",
+              "không hoàn tác được",
+              "của bạn có cổng chưa?"
+            ],
+            "commentPrompt": "Comment nhé 👇",
+            "narration": "Hệ thống của bạn có hành động nào không thể hoàn tác mà chưa có authorization gate phía trước không? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M3 · 04.7 · Kiểm tra: đặt 4 control vào lưới vị trí × kiểu kiểm tra",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m3-place-the-controls",
+      "config": {
+        "id": "m3-04-7",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-76",
+            "type": "title-hook",
+            "accent": "amber",
+            "durationSec": 14.5,
+            "kicker": "Checkpoint · Guardrails",
+            "lines": [
+              "4 control.",
+              "6 ô.",
+              "2 ô bỏ trống"
+            ],
+            "highlight": [
+              "2 ô bỏ trống"
+            ],
+            "icon": "eye",
+            "narration": "Bốn control, mỗi cái trả lời hai câu hỏi: đặt ở đâu trên request path, và kiểm tra kiểu gì, model-based hay deterministic. Lưới có sáu ô, và hai ô sẽ bỏ trống. Tự xếp trước nhé."
+          },
+          {
+            "id": "tier-77",
+            "type": "tier-list",
+            "accent": "amber",
+            "durationSec": 29.5,
+            "title": "Đáp án",
+            "tiers": [
+              "Input · model-based",
+              "Input · deterministic",
+              "Output · model-based",
+              "Authorization · deterministic"
+            ],
+            "items": [
+              {
+                "label": "A · screening jailbreak, prompt injection",
+                "tier": "Input · model-based"
+              },
+              {
+                "label": "B · blocklist từ cấm trên tin nhắn",
+                "tier": "Input · deterministic"
+              },
+              {
+                "label": "C · toxicity judge trên phản hồi",
+                "tier": "Output · model-based"
+              },
+              {
+                "label": "D · policy check trước khi refund tool chạy",
+                "tier": "Authorization · deterministic"
+              }
+            ],
+            "narration": "Đáp án. A, screening jailbreak và prompt injection: input, model-based, vì ý định mơ hồ không liệt kê hết bằng quy tắc. B, blocklist từ cấm trên tin nhắn: input, deterministic. C, toxicity judge trên phản hồi: output, model-based, vì cần hiểu ngôn ngữ. D, kiểm tra chính sách hoàn tiền trước khi công cụ chạy: authorization, deterministic, vì phải chứng minh và audit được."
+          },
+          {
+            "id": "quiz-78",
+            "type": "quiz",
+            "accent": "amber",
+            "durationSec": 22,
+            "label": "Kiểm tra nhanh",
+            "question": "Hai ô nào bỏ trống?",
+            "options": [
+              "Input model-based và input deterministic",
+              "Output deterministic và authorization model-based",
+              "Output model-based và authorization deterministic"
+            ],
+            "answerIndex": 1,
+            "explanation": "Toxicity judge ở input không thấy phản hồi chưa tồn tại; check ở output không chặn được tool đã chạy.",
+            "revealAtSec": 13.6,
+            "narration": "Hai ô nào bỏ trống? Đáp án là output deterministic, và authorization model-based. Lưu ý thêm: một toxicity judge đặt ở input không nhìn thấy phản hồi vì nó chưa tồn tại, còn một authorization check đặt ở output không chặn được hành động, vì công cụ đã chạy xong."
+          },
+          {
+            "id": "cta-79",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 4.5,
+            "hideCaptions": true,
+            "questionLines": [
+              "Bạn xếp đúng",
+              "mấy trên 4?"
+            ],
+            "commentPrompt": "Comment điểm 👇",
+            "narration": "Bạn xếp đúng mấy control trên bốn? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M3 · 05.1 · 4 injection point nơi kết quả bất bình đẳng đi vào",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m3-where-unequal-outcomes-enter",
+      "config": {
+        "id": "m3-05-1",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-80",
+            "type": "title-hook",
+            "accent": "red",
+            "durationSec": 20,
+            "kicker": "Fairness & transparency",
+            "lines": [
+              "Qua mọi",
+              "bước kiểm tra.",
+              "Vẫn bất công"
+            ],
+            "highlight": [
+              "Vẫn bất công"
+            ],
+            "icon": "alert",
+            "narration": "Runtime control chặn output vi phạm rời khỏi hệ thống. Nhưng nó không tính tới một output vượt qua mọi bước kiểm tra mà vẫn tạo kết quả khác biệt cho các nhóm người khác nhau. Lỗi này khó phát hiện, vì nó trông giống hệt một output bình thường."
+          },
+          {
+            "id": "item-81",
+            "type": "list-item",
+            "accent": "blue",
+            "durationSec": 22.5,
+            "number": 1,
+            "total": 4,
+            "listTitle": "4 fairness injection point",
+            "title": "Retrieval corpus",
+            "body": "Kho tài liệu đại diện quá mức hoặc thiếu một số nhóm — context mô hình thấy đã lệch sẵn.",
+            "icon": "doc",
+            "narration": "Fairness dễ thiết kế hơn khi bạn ngừng coi nó là thuộc tính đơn lẻ của mô hình, và xem nó như thứ đi vào tại những điểm cụ thể. Điểm một, retrieval corpus: kho tài liệu có thể đại diện quá mức hoặc thiếu hụt một số nhóm, khiến context mô hình nhìn thấy đã bị skewed ngay từ đầu."
+          },
+          {
+            "id": "item-82",
+            "type": "list-item",
+            "accent": "amber",
+            "durationSec": 9.5,
+            "number": 2,
+            "total": 4,
+            "listTitle": "4 fairness injection point",
+            "title": "Prompt framing",
+            "body": "Cách đặt khung prompt mã hoá một giả định đẩy kết quả nghiêng về một hướng.",
+            "icon": "spark",
+            "narration": "Điểm hai, prompt framing: cách đặt khung cho prompt có thể mã hoá một giả định, đẩy kết quả nghiêng về một hướng."
+          },
+          {
+            "id": "item-83",
+            "type": "list-item",
+            "accent": "purple",
+            "durationSec": 10.5,
+            "number": 3,
+            "total": 4,
+            "listTitle": "4 fairness injection point",
+            "title": "Few-shot examples",
+            "body": "Ví dụ few-shot mang theo đúng độ lệch của kho tài liệu.",
+            "icon": "bookmark",
+            "narration": "Điểm ba, few-shot examples: các ví dụ dùng trong few-shot prompting có thể mang theo đúng độ lệch giống như kho tài liệu."
+          },
+          {
+            "id": "item-84",
+            "type": "list-item",
+            "accent": "red",
+            "durationSec": 19,
+            "number": 4,
+            "total": 4,
+            "listTitle": "4 fairness injection point",
+            "title": "Downstream routing",
+            "body": "Sau khi có output, các nhóm bị đẩy đi theo những nhánh khác nhau.",
+            "icon": "toolbox",
+            "narration": "Điểm bốn, downstream routing: những gì xảy ra với output sau khi sinh ra có thể đẩy các nhóm đi theo những nhánh khác nhau. Mỗi điểm là một nơi bạn kiểm tra được, và đó là điều biến fairness thành một thuộc tính kiến trúc thực thụ."
+          },
+          {
+            "id": "quiz-85",
+            "type": "quiz",
+            "accent": "amber",
+            "durationSec": 17,
+            "label": "Kiểm tra nhanh",
+            "question": "Bốn fairness injection point là gì?",
+            "options": [
+              "Model tier, cache TTL, rate limit, circuit breaker",
+              "Retrieval corpus, prompt framing, few-shot examples, downstream routing",
+              "SSO, VPC, DNS, TLS"
+            ],
+            "answerIndex": 1,
+            "explanation": "Cả bốn đều là điểm kiến trúc sư kiểm soát và gắn instrumentation được.",
+            "revealAtSec": 10.5,
+            "narration": "Bốn fairness injection point là gì? Dừng video và chọn nhé. Đáp án là retrieval corpus, prompt framing, few-shot examples, và downstream routing. Cả bốn đều nằm trong phần kiến trúc sư kiểm soát."
+          },
+          {
+            "id": "cta-86",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 6.5,
+            "hideCaptions": true,
+            "questionLines": [
+              "Điểm nào",
+              "bạn chưa từng",
+              "đo?"
+            ],
+            "commentPrompt": "Comment 1–4 👇",
+            "narration": "Trong bốn điểm này, điểm nào hệ thống của bạn chưa từng đo? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M3 · 05.2 · Ai hỏi, hệ thống phải giải trình gì: decision logging",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m3-where-unequal-outcomes-enter",
+      "config": {
+        "id": "m3-05-2",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-87",
+            "type": "title-hook",
+            "accent": "purple",
+            "durationSec": 10,
+            "kicker": "Fairness · Transparency",
+            "lines": [
+              "Người dùng,",
+              "cơ quan quản lý,",
+              "đội của bạn"
+            ],
+            "highlight": [
+              "đội của bạn"
+            ],
+            "icon": "eye",
+            "narration": "Ai là người hỏi sẽ quyết định hệ thống phải giải trình điều gì. Ba nhóm đối tượng, ba nhu cầu, nhưng cùng một bản ghi."
+          },
+          {
+            "id": "item-88",
+            "type": "list-item",
+            "accent": "blue",
+            "durationSec": 16,
+            "number": 1,
+            "total": 3,
+            "listTitle": "Ai cần giải trình gì",
+            "title": "Người dùng bị ảnh hưởng",
+            "body": "Cần: lời giải thích để hành động tiếp. Ghi: input dẫn tới quyết định và lý do, ở dạng dễ hiểu.",
+            "icon": "grad",
+            "narration": "Người dùng bị ảnh hưởng cần một lời giải thích rõ ràng vì sao quyết định được đưa ra, theo cách họ có thể hành động tiếp. Bạn phải ghi các input dẫn đến quyết định, và lý do đạt tới kết quả đó."
+          },
+          {
+            "id": "item-89",
+            "type": "list-item",
+            "accent": "amber",
+            "durationSec": 19,
+            "number": 2,
+            "total": 3,
+            "listTitle": "Ai cần giải trình gì",
+            "title": "Cơ quan quản lý",
+            "body": "Cần: bằng chứng đối xử nhất quán, tái dựng được một quyết định. Ghi: bản ghi bền vững, truy vấn được.",
+            "icon": "bookmark",
+            "narration": "Cơ quan quản lý cần bằng chứng hệ thống đối xử nhất quán với các trường hợp tương đương, và tái dựng được một quyết định cụ thể khi được yêu cầu. Bạn phải có một bản ghi bền vững, truy vấn được về input, output và đường đi quyết định."
+          },
+          {
+            "id": "item-90",
+            "type": "list-item",
+            "accent": "green",
+            "durationSec": 18,
+            "number": 3,
+            "total": 3,
+            "listTitle": "Ai cần giải trình gì",
+            "title": "Đội xây dựng",
+            "body": "Cần: tìm ra vì sao quyết định sai. Ghi: full trace — prompt, retrieved context, output, từng bước routing.",
+            "icon": "toolbox",
+            "narration": "Đội xây dựng của bạn cần đủ chi tiết để tìm ra vì sao một quyết định bị gắn cờ đã sai và sửa nó. Bạn phải có full trace: prompt, retrieved context, model output và từng bước routing, gắn với hệ thống observability sẵn có."
+          },
+          {
+            "id": "quote-91",
+            "type": "quote",
+            "accent": "purple",
+            "durationSec": 19.5,
+            "text": "Cùng instrumentation với observability — khác retention và query path.",
+            "author": "Decision logging",
+            "role": "hỏi “vì sao quyết định này xảy ra”, không phải “hệ thống có khoẻ không”",
+            "narration": "Decision logging chính là lớp observability từ phần production, áp dụng cho một câu hỏi khác. Thay vì hỏi hệ thống có khoẻ không, ta hỏi vì sao một quyết định cụ thể đã xảy ra. Instrumentation giống nhau, nhưng retention và query path khác."
+          },
+          {
+            "id": "cta-92",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 9,
+            "hideCaptions": true,
+            "questionLines": [
+              "Bạn có tái dựng",
+              "được một quyết định",
+              "từ tháng trước không?"
+            ],
+            "commentPrompt": "Comment có / không 👇",
+            "narration": "Nếu bị hỏi hôm nay, bạn có tái dựng được một quyết định hệ thống đưa ra từ tháng trước không? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M3 · 05.3 · Fairness checklist, Discernment và xử lý dữ liệu log",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m3-where-unequal-outcomes-enter",
+      "config": {
+        "id": "m3-05-3",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-93",
+            "type": "title-hook",
+            "accent": "purple",
+            "durationSec": 11,
+            "kicker": "Fairness · Checklist",
+            "lines": [
+              "Trả lời “không”",
+              "ở mục nào",
+              "là lỗ hổng thiết kế"
+            ],
+            "highlight": [
+              "là lỗ hổng thiết kế"
+            ],
+            "icon": "star",
+            "narration": "Xét một hệ thống hỗ trợ quyết định tín dụng. Rà bốn câu hỏi dưới đây một lần, và tiêu chí fairness sẽ không còn trừu tượng nữa."
+          },
+          {
+            "id": "check-94",
+            "type": "checklist",
+            "accent": "green",
+            "durationSec": 36,
+            "eyebrow": "Hệ thống hỗ trợ quyết định tín dụng",
+            "title": "Fairness & transparency checklist",
+            "items": [
+              "Điểm nào trong 4 injection point có thể làm lệch kết quả, đã gắn instrumentation chưa?",
+              "Với adverse decision, xuất được input và lý do để người nộp đơn hành động tiếp không?",
+              "Cơ quan quản lý hỏi hồ sơ tương tự có được đối xử ngang bằng — truy vấn log trả lời được không?",
+              "Đội có kéo được full trace cho bất kỳ quyết định bị gắn cờ không?"
+            ],
+            "narration": "Một: điểm nào trong bốn injection point có thể làm lệch kết quả, và từng điểm đã có instrumentation chưa? Hai: với một adverse decision, bạn có xuất được input và lý do để người nộp đơn hành động tiếp không? Ba: nếu cơ quan quản lý hỏi các hồ sơ tương tự có được đối xử ngang bằng không, bạn có truy vấn log để trả lời được không? Bốn: đội có kéo được full trace cho bất kỳ quyết định bị gắn cờ không? Trả lời không ở bất kỳ mục nào là một lỗ hổng thiết kế."
+          },
+          {
+            "id": "quote-95",
+            "type": "quote",
+            "accent": "purple",
+            "durationSec": 25.5,
+            "text": "Discernment giúp người duyệt nhận ra kết quả lệch — không chỉ xác nhận rằng có một giá trị.",
+            "author": "Discernment · AI Fluency",
+            "role": "chấp nhận, chỉnh sửa hay ghi đè",
+            "narration": "Discernment là một trong bốn năng lực AI Fluency: đánh giá output và hành vi của AI, phán đoán output chấp nhận được, cần chỉnh sửa hay cần ghi đè. Với fairness, nó giúp người duyệt nhận ra một kết quả bị lệch hoặc vô căn cứ, thay vì chỉ xác nhận một giá trị đã được sinh ra. Hồ sơ minh bạch là thứ làm việc đó khả thi."
+          },
+          {
+            "id": "cards-96",
+            "type": "info-cards",
+            "accent": "blue",
+            "durationSec": 43.5,
+            "eyebrow": "Cost · Complexity · Risk · Data",
+            "cards": [
+              {
+                "icon": "bpm",
+                "title": "Cost",
+                "subtitle": "Log cấp quyết định tăng theo lưu lượng, không cố định",
+                "accent": "amber"
+              },
+              {
+                "icon": "alert",
+                "title": "Risk",
+                "subtitle": "Chỉ số tổng hợp đẹp, tác hại dồn vào một phân nhóm",
+                "accent": "red"
+              },
+              {
+                "icon": "ban",
+                "title": "Data handling",
+                "subtitle": "Decision log chứa dữ liệu cá nhân: tối giản, retention, kiểm soát truy cập",
+                "accent": "blue"
+              }
+            ],
+            "narration": "Cost: lưu log cấp quyết định cho mọi request làm tăng chi phí lưu trữ và truy vấn, tăng theo lưu lượng. Complexity: bốn injection point và ba nhóm đối tượng, mỗi nhóm cần một lát cắt khác nhau từ cùng một bản ghi. Risk: chỉ số tổng hợp có thể trông ổn trong khi tác hại dồn vào một phân nhóm. Và data handling: chính decision log cũng nằm trong compliance register. Với HIPAA hay GDPR, nó chứa dữ liệu cá nhân, nên cần tối giản dữ liệu, giới hạn retention và kiểm soát truy cập. Minh bạch và tuân thủ không mâu thuẫn: cùng một bản log, khác cách quản trị."
+          },
+          {
+            "id": "cta-97",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 8,
+            "hideCaptions": true,
+            "questionLines": [
+              "Dashboard của bạn",
+              "có phân rã",
+              "theo phân nhóm chưa?"
+            ],
+            "commentPrompt": "Comment có / chưa 👇",
+            "narration": "Dashboard chất lượng của bạn có phân rã theo từng phân nhóm người dùng chưa? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M3 · 05.4 · Cảnh giác: coi fairness là việc của nhà cung cấp mô hình",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m3-watch-out-fairness-as-vendors-problem",
+      "config": {
+        "id": "m3-05-4",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-98",
+            "type": "title-hook",
+            "accent": "red",
+            "durationSec": 16.5,
+            "kicker": "Watch out · Fairness",
+            "lines": [
+              "“Mô hình đã",
+              "qua bias eval",
+              "rồi mà.”"
+            ],
+            "highlight": [
+              "rồi mà.”"
+            ],
+            "icon": "alert",
+            "narration": "Fairness thoạt nhìn có vẻ là thuộc tính của mô hình. Nhà cung cấp đã huấn luyện, chạy bias eval và công bố kết quả. Cách nhìn đó chỉ đúng cho tới khi bạn ghép mô hình với retrieval corpus của chính mình."
+          },
+          {
+            "id": "quote-99",
+            "type": "quote",
+            "accent": "amber",
+            "durationSec": 19.5,
+            "text": "Chúng tôi mặc định công bằng là việc của mô hình. Độ lệch nằm ngay trong kho tài liệu của chúng tôi — và chúng tôi ghi log quá ít để chứng minh điều đó.",
+            "author": "Một kiến trúc sư",
+            "role": "buổi post-incident review",
+            "narration": "Đây là lời một kiến trúc sư trong buổi rà soát sau sự cố: chúng tôi mặc định công bằng là việc của mô hình. Độ lệch nằm ngay trong kho tài liệu truy xuất của chúng tôi, và chúng tôi đã ghi log quá ít đến mức không thể chứng minh được điều đó."
+          },
+          {
+            "id": "cards-100",
+            "type": "info-cards",
+            "accent": "blue",
+            "durationSec": 34,
+            "eyebrow": "Điều gì đã xảy ra",
+            "cards": [
+              {
+                "icon": "doc",
+                "title": "Nguồn lệch",
+                "subtitle": "Retrieval corpus đại diện quá mức một số trường hợp — chưa ai giám sát",
+                "accent": "amber"
+              },
+              {
+                "icon": "eye",
+                "title": "Không có decision log",
+                "subtitle": "Không tái dựng được quyết định cụ thể",
+                "accent": "red"
+              },
+              {
+                "icon": "bell",
+                "title": "Câu hỏi của regulator",
+                "subtitle": "Độ lệch đến từ đâu? — không trả lời được",
+                "accent": "purple"
+              }
+            ],
+            "narration": "Kết quả bất bình đẳng không đến từ training. Chúng đến từ một kho tài liệu đại diện quá mức một số trường hợp, một injection point đội chưa bao giờ giám sát, vì đã khoán fairness cho nhà cung cấp. Khi bị chất vấn, đội không có decision logging để tái dựng. Họ không giải thích được quyết định cụ thể, cũng không loại trừ được kho tài liệu là nguyên nhân, nên bó tay trước câu hỏi duy nhất của cơ quan quản lý: độ lệch đến từ đâu?"
+          },
+          {
+            "id": "quote-101",
+            "type": "quote",
+            "accent": "red",
+            "durationSec": 19.5,
+            "text": "Fairness và khả năng giải trình là yêu cầu kiến trúc.",
+            "author": "Vì sao gãy",
+            "role": "gắn instrumentation tại nơi độ lệch có thể đi vào",
+            "narration": "Fairness đã bị coi là thuộc tính của mô hình do nhà cung cấp sở hữu. Nhưng kết quả bất bình đẳng đi vào tại những điểm kiến trúc sư kiểm soát, và retrieval corpus là một trong số đó. Hãy gắn instrumentation tại các điểm độ lệch có thể đi vào."
+          },
+          {
+            "id": "cta-102",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 7.5,
+            "hideCaptions": true,
+            "questionLines": [
+              "Kho tài liệu",
+              "của bạn đã được",
+              "kiểm tra độ lệch chưa?"
+            ],
+            "commentPrompt": "Comment nhé 👇",
+            "narration": "Retrieval corpus của bạn đã từng được kiểm tra độ lệch giữa các nhóm chưa? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M3 · 05.5 · Kiểm tra: phản biện thiết kế decision logging",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m3-critique-the-decision-logging-design",
+      "config": {
+        "id": "m3-05-5",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-103",
+            "type": "title-hook",
+            "accent": "amber",
+            "durationSec": 14.5,
+            "kicker": "Checkpoint · Fairness",
+            "lines": [
+              "6 thành phần.",
+              "Cái nào",
+              "không tái dựng được?"
+            ],
+            "highlight": [
+              "không tái dựng được?"
+            ],
+            "icon": "eye",
+            "narration": "Bản phác thảo kiến trúc cho một luồng hỗ trợ quyết định, sáu thành phần. Tìm những chỗ thiếu transparency. Câu hỏi để soi: nếu bị hỏi, bạn có tái dựng được quyết định này không?"
+          },
+          {
+            "id": "car-104",
+            "type": "carousel",
+            "accent": "blue",
+            "durationSec": 32,
+            "eyebrow": "6 thành phần cần rà",
+            "slides": [
+              {
+                "title": "1",
+                "text": "Một bước routing đẩy một số ca sang nhánh khác, không có log.",
+                "icon": "toolbox"
+              },
+              {
+                "title": "2",
+                "text": "Bước retrieval, context trả về không được ghi.",
+                "icon": "doc"
+              },
+              {
+                "title": "3",
+                "text": "Lưu model output mà không có input tạo ra nó.",
+                "icon": "spark"
+              },
+              {
+                "title": "4",
+                "text": "Input, output, routing đều log, gắn session ID.",
+                "icon": "bookmark"
+              },
+              {
+                "title": "5",
+                "text": "Log truy vấn được theo từng quyết định, retention 90 ngày.",
+                "icon": "pin"
+              },
+              {
+                "title": "6",
+                "text": "Dashboard độ chính xác tổng hợp, không phân rã theo phân nhóm.",
+                "icon": "eye"
+              }
+            ],
+            "narration": "Một: một bước routing đẩy một số ca sang nhánh khác nhưng không có log. Hai: bước retrieval mà context trả về không được ghi. Ba: lưu model output mà không có input tạo ra nó. Bốn: input, output và routing đều được log, gắn với session ID. Năm: log truy vấn được theo từng quyết định, retention chín mươi ngày. Sáu: dashboard độ chính xác tổng hợp, không phân rã theo phân nhóm. Dừng video và đánh dấu nhé."
+          },
+          {
+            "id": "quiz-105",
+            "type": "quiz",
+            "accent": "amber",
+            "durationSec": 29,
+            "label": "Kiểm tra",
+            "question": "Những thành phần nào là thiết kế ĐẠT, không chọn?",
+            "options": [
+              "1 và 2",
+              "4 và 5",
+              "3 và 6"
+            ],
+            "answerIndex": 1,
+            "explanation": "1, 2, 3, 6 là lỗ hổng: không tái dựng được, hoặc che giấu tác hại theo phân nhóm.",
+            "revealAtSec": 18,
+            "narration": "Những thành phần nào là thiết kế đạt? Đáp án là bốn và năm. Một, hai, ba và sáu đều là lỗ hổng: routing không log thì không giải thích được vì sao hồ sơ rẽ nhánh; không lưu retrieved context thì không loại trừ được độ lệch kho tài liệu; output thiếu input thì không replay được; còn dashboard chỉ tổng hợp sẽ che giấu tác hại dồn vào một phân nhóm."
+          },
+          {
+            "id": "cta-106",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 4.5,
+            "hideCaptions": true,
+            "questionLines": [
+              "Bạn tìm đúng",
+              "mấy lỗ hổng?"
+            ],
+            "commentPrompt": "Comment điểm / 4 👇",
+            "narration": "Bạn tìm đúng mấy lỗ hổng trên bốn? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M3 · 06.1 · Human review theo stakes, không theo volume",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m3-routing-by-stakes",
+      "config": {
+        "id": "m3-06-1",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-107",
+            "type": "title-hook",
+            "accent": "purple",
+            "durationSec": 19,
+            "kicker": "Human-review routing",
+            "lines": [
+              "Log giải thích",
+              "sau khi sự đã rồi.",
+              "Routing ngăn trước"
+            ],
+            "highlight": [
+              "Routing ngăn trước"
+            ],
+            "icon": "eye",
+            "narration": "Decision logging giải thích một quyết định sau khi nó đã xảy ra. Quy tắc routing ngăn quyết định sai có hiệu lực ngay từ đầu. Hãy coi human review như một ngân sách: sự chú ý của người duyệt là hữu hạn, phải dồn vào ca rủi ro cao nhất."
+          },
+          {
+            "id": "item-108",
+            "type": "list-item",
+            "accent": "blue",
+            "durationSec": 6.5,
+            "number": 1,
+            "total": 3,
+            "listTitle": "3 biến quyết định stakes",
+            "title": "Reversibility",
+            "body": "Hoàn tác một quyết định sai dễ đến đâu.",
+            "icon": "spark",
+            "narration": "Biến một, reversibility: hoàn tác một quyết định sai dễ dàng đến đâu."
+          },
+          {
+            "id": "item-109",
+            "type": "list-item",
+            "accent": "red",
+            "durationSec": 18,
+            "number": 2,
+            "total": 3,
+            "listTitle": "3 biến quyết định stakes",
+            "title": "Cost of a wrong decision",
+            "body": "Hậu quả nếu sai lầm đi qua mà không được sửa. Khó đảo ngược + tốn kém = stakes cao.",
+            "icon": "bpm",
+            "narration": "Biến hai, cost of a wrong decision: hậu quả nếu sai lầm đi qua mà không được sửa. Hai biến này xác định stakes: một lựa chọn khó đảo ngược và tốn kém khi sai luôn có stakes cao, bất kể hệ thống đi tới nó bằng cách nào."
+          },
+          {
+            "id": "item-110",
+            "type": "list-item",
+            "accent": "amber",
+            "durationSec": 21.5,
+            "number": 3,
+            "total": 3,
+            "listTitle": "3 biến quyết định stakes",
+            "title": "Confidence",
+            "body": "Điểm hệ thống tự chấm — chỉ hữu ích khi đã calibrated. Không đổi stakes, chỉ ước xác suất sai.",
+            "icon": "brain",
+            "narration": "Biến ba, confidence, nằm chồng lên hai biến kia. Đó là điểm hệ thống tự chấm cho output, chỉ hữu ích tương xứng với mức độ đã được calibrated, vì mô hình có thể sai một cách đầy tự tin. Confidence không đổi stakes của quyết định, nó ước lượng xác suất output này sai."
+          },
+          {
+            "id": "cmp-111",
+            "type": "split-compare",
+            "accent": "blue",
+            "durationSec": 38,
+            "title": "Quy tắc routing",
+            "top": {
+              "label": "Gửi duyệt",
+              "text": "Confidence thấp VÀ (không đảo ngược được HOẶC chi phí cao)"
+            },
+            "bottom": {
+              "label": "Cho qua",
+              "text": "Confidence cao, đảo ngược được, chi phí thấp"
+            },
+            "narration": "Ghép lại thành một quy tắc: chuyển cho con người các quyết định confidence thấp và không thể đảo ngược hoặc chi phí cao; cho qua các quyết định confidence cao, đảo ngược được và chi phí thấp. Khi các biến mâu thuẫn, dành trọng số lớn hơn cho chi phí và reversibility, vì chúng quyết định hậu quả. Confidence quyết định bao nhiêu phần khối lượng rủi ro cao có thể cho qua an toàn, với giả định tín hiệu đó đã được calibrated. Ở đây cả hai hàng đều là hành động đúng cho đúng nhóm ca."
+          },
+          {
+            "id": "cta-112",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 9,
+            "hideCaptions": true,
+            "questionLines": [
+              "Hệ thống của bạn",
+              "đang route",
+              "theo gì?"
+            ],
+            "commentPrompt": "Comment stakes / volume 👇",
+            "narration": "Hệ thống của bạn đang chuyển ca cho người duyệt theo stakes, theo confidence, hay theo volume? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M3 · 06.2 · Đặt con người ở đâu, và cho họ thấy gì",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m3-routing-by-stakes",
+      "config": {
+        "id": "m3-06-2",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-113",
+            "type": "title-hook",
+            "accent": "purple",
+            "durationSec": 12.5,
+            "kicker": "Human-review · Vị trí",
+            "lines": [
+              "Sớm hơn",
+              "thì an toàn hơn.",
+              "Nhưng chậm hơn"
+            ],
+            "highlight": [
+              "Nhưng chậm hơn"
+            ],
+            "icon": "frame",
+            "narration": "Khi một quyết định đã được chuyển tới con người, bạn phải chọn họ đứng ở đâu trong luồng. Đưa con người vào sớm hơn sẽ an toàn hơn, nhưng chậm hơn."
+          },
+          {
+            "id": "car-114",
+            "type": "carousel",
+            "accent": "blue",
+            "durationSec": 39.5,
+            "eyebrow": "3 vị trí đặt con người",
+            "slides": [
+              {
+                "title": "Pre-action approval",
+                "text": "Không hành động nào có hiệu lực trước khi duyệt. Đổi lại: thêm latency, cần người trực, khó mở rộng.",
+                "icon": "ban"
+              },
+              {
+                "title": "Post-action audit",
+                "text": "Chạy ngay, duyệt sau, thông lượng cao. Chỉ hợp quyết định đảo ngược được, chi phí thấp.",
+                "icon": "eye"
+              },
+              {
+                "title": "Sampled review",
+                "text": "Duyệt một tỷ lệ để theo dõi chất lượng toàn hệ thống — ca sai có thể lọt nếu không rơi vào mẫu.",
+                "icon": "bpm"
+              }
+            ],
+            "narration": "Pre-action approval: hành động không có hiệu lực cho tới khi có người duyệt, nên không có hành động không đảo ngược nào xảy ra mà chưa rà soát. Cái giá là thêm latency cho mọi quyết định được chuyển, và cần người trực sẵn. Post-action audit: hành động chạy ngay, người rà soát sau, thông lượng cao, nhưng hành động sai đã có hiệu lực khi bị phát hiện, nên chỉ hợp quyết định đảo ngược được. Sampled review: duyệt một tỷ lệ để theo dõi chất lượng, giám sát toàn hệ thống chứ không canh từng kết quả."
+          },
+          {
+            "id": "cards-115",
+            "type": "info-cards",
+            "accent": "blue",
+            "durationSec": 26,
+            "eyebrow": "Màn hình người duyệt cần đủ 3 thứ",
+            "cards": [
+              {
+                "icon": "doc",
+                "title": "Input",
+                "subtitle": "Thiếu input: không biết output đúng hay sai",
+                "accent": "blue"
+              },
+              {
+                "icon": "spark",
+                "title": "Model output",
+                "subtitle": "Thứ cần phán đoán",
+                "accent": "purple"
+              },
+              {
+                "icon": "bell",
+                "title": "Lý do bị gắn cờ",
+                "subtitle": "Thiếu nó: không phân biệt ca ngoại lệ với lưu lượng thường",
+                "accent": "red"
+              }
+            ],
+            "narration": "Người duyệt không thấy vì sao một quyết định rơi vào hàng đợi của mình có thể bấm duyệt mà không phán đoán. Hãy cho họ đủ ba thứ: input dẫn tới quyết định, model output, và lý do nó bị gắn cờ. Thiếu lý do gắn cờ, họ không phân biệt được ca ngoại lệ với lưu lượng thường nhật. Thiếu input, họ không biết output có đúng không."
+          },
+          {
+            "id": "quote-116",
+            "type": "quote",
+            "accent": "purple",
+            "durationSec": 30.5,
+            "text": "Đòi sign-off cho mọi hành động chỉ thêm ma sát — không thêm an toàn.",
+            "author": "Nghiên cứu của Anthropic về agent autonomy",
+            "role": "chuyển review lên plan review và xử lý ngoại lệ",
+            "narration": "Nghiên cứu của Anthropic về agent autonomy chỉ ra rằng yêu cầu ký duyệt trên mọi hành động chỉ tạo thêm ma sát mà không thêm an toàn thực chất, và gây consent fatigue: người duyệt bấm thông qua hàng loạt mà không đọc. Cách tốt hơn là giảm phê duyệt từng bước, chuyển review lên các điểm giá trị cao như plan review hay xử lý ngoại lệ. Đó là lý do Claude Code có duyệt ở cấp kế hoạch."
+          },
+          {
+            "id": "cards-117",
+            "type": "info-cards",
+            "accent": "blue",
+            "durationSec": 29.5,
+            "eyebrow": "Diligence & checkpoint pattern",
+            "cards": [
+              {
+                "icon": "star",
+                "title": "Diligence",
+                "subtitle": "Năng lực AI Fluency: giữ điểm trách nhiệm con người tường minh khi tự động hoá mở rộng",
+                "accent": "green"
+              },
+              {
+                "icon": "ban",
+                "title": "Checkpoint pattern",
+                "subtitle": "Cổng dừng trước mọi hành động không đảo ngược hoặc rủi ro cao của agent",
+                "accent": "red"
+              },
+              {
+                "icon": "bpm",
+                "title": "Rủi ro thấp",
+                "subtitle": "Lấy mẫu thay vì chặn từng bước",
+                "accent": "blue"
+              }
+            ],
+            "narration": "Diligence là một trong bốn năng lực AI Fluency: giữ các điểm trách nhiệm con người tường minh, nhận ra khi áp lực tự động hoá đang làm xói mòn giám sát. Với agent, quy tắc routing trở thành checkpoint pattern: một cổng tạm dừng để con người rà soát, đặt trước mọi hành động không đảo ngược hoặc rủi ro cao, còn hành động rủi ro thấp thì lấy mẫu thay vì chặn từng bước."
+          },
+          {
+            "id": "cta-118",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 8,
+            "hideCaptions": true,
+            "questionLines": [
+              "Người duyệt",
+              "của bạn thấy",
+              "những gì?"
+            ],
+            "commentPrompt": "Comment nhé 👇",
+            "narration": "Màn hình duyệt trong hệ thống của bạn có đủ input, output và lý do gắn cờ không? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M3 · 06.3 · Cảnh giác: chuyển mọi thứ sang duyệt người",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m3-watch-out-routing-everything",
+      "config": {
+        "id": "m3-06-3",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-119",
+            "type": "title-hook",
+            "accent": "red",
+            "durationSec": 16.5,
+            "kicker": "Watch out · Human review",
+            "lines": [
+              "Duyệt hết",
+              "cho chắc.",
+              "Thật không?"
+            ],
+            "highlight": [
+              "Thật không?"
+            ],
+            "icon": "alert",
+            "narration": "Chuyển mọi thứ sang duyệt người nghe như lựa chọn thận trọng: dễ bảo vệ trước kiểm toán viên, và không bắt bạn phải vạch ngưỡng rủi ro. Nó cho cảm giác an toàn chính vì nó giúp bạn né việc vạch ranh giới."
+          },
+          {
+            "id": "chat-120",
+            "type": "chat",
+            "accent": "blue",
+            "durationSec": 27.5,
+            "contactName": "Hàng đợi duyệt",
+            "contactStatus": "Người duyệt · Trưởng nhóm",
+            "messages": [
+              {
+                "from": "them",
+                "text": "Hôm nay có bốn trăm mục trong hàng đợi của tôi. Hôm qua cũng vậy."
+              },
+              {
+                "from": "me",
+                "text": "Bạn có đọc phần input của từng mục không?"
+              },
+              {
+                "from": "them",
+                "text": "Không đời nào. Tôi chỉ có output và một nút Duyệt. Không thấy input, không thấy lý do."
+              },
+              {
+                "from": "them",
+                "text": "Sau tiếng đầu tiên, tôi chỉ bấm duyệt liên tục cho kịp."
+              }
+            ],
+            "narration": "Người duyệt: hôm nay có bốn trăm mục trong hàng đợi của tôi, hôm qua cũng vậy. Trưởng nhóm: bạn có đọc phần input của từng mục không? Người duyệt: không đời nào. Tôi chỉ nhận được output và một nút phê duyệt. Tôi không thấy input, cũng không thấy lý do mục này rơi vào chỗ mình. Sau tiếng đầu tiên, tôi chỉ còn cách bấm duyệt liên tục cho kịp."
+          },
+          {
+            "id": "cards-121",
+            "type": "info-cards",
+            "accent": "blue",
+            "durationSec": 33.5,
+            "eyebrow": "2 thất bại độc lập — một cái đã đủ hỏng",
+            "cards": [
+              {
+                "icon": "bpm",
+                "title": "Volume",
+                "subtitle": "Vượt khả năng đọc → buông lơi. Sửa: route theo stakes",
+                "accent": "red"
+              },
+              {
+                "icon": "eye",
+                "title": "Thiếu context",
+                "subtitle": "Chỉ có output + nút duyệt. Sửa: hiện input và lý do gắn cờ",
+                "accent": "amber"
+              }
+            ],
+            "narration": "Hai thất bại độc lập chồng lên nhau. Thứ nhất là volume: khi số mục vượt khả năng đọc, giám sát bao phủ tất cả thực chất chẳng rà soát gì. Sửa bằng quy tắc routing theo stakes. Thứ hai là thiếu context: người duyệt chỉ thấy output và một nút, không có gì để đối chiếu. Sửa bằng cách hiện input và lý do gắn cờ. Sửa một trong hai là chưa đủ: hàng đợi ngắn mà thiếu context, hay giao diện tốt mà ngập volume, đều thất bại."
+          },
+          {
+            "id": "quote-122",
+            "type": "quote",
+            "accent": "red",
+            "durationSec": 17.5,
+            "text": "Một ca rủi ro cao nhận đúng cú bấm duyệt máy móc như một ca vặt vãnh.",
+            "author": "Kết quả",
+            "role": "review sụp đổ thành rubber-stamping",
+            "narration": "Khối lượng quá lớn khiến rà soát kỹ là bất khả thi, còn thiếu context khiến nó vô nghĩa. Hoạt động review sụp đổ thành bấm duyệt hàng loạt, và một quyết định rủi ro cao nhận đúng cú bấm máy móc y hệt một ca vặt vãnh."
+          },
+          {
+            "id": "cta-123",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 10,
+            "hideCaptions": true,
+            "questionLines": [
+              "Hàng đợi duyệt",
+              "của bạn",
+              "bao nhiêu mục/ngày?"
+            ],
+            "commentPrompt": "Comment con số 👇",
+            "narration": "Hàng đợi duyệt trong hệ thống của bạn có bao nhiêu mục mỗi ngày, và người duyệt đọc kỹ được bao nhiêu? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M3 · 06.4 · Kiểm tra: chọn quy tắc routing đúng",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m3-build-the-review-routing-rule",
+      "config": {
+        "id": "m3-06-4",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-124",
+            "type": "title-hook",
+            "accent": "amber",
+            "durationSec": 19.5,
+            "kicker": "Checkpoint · Routing",
+            "lines": [
+              "Bắt ca rủi ro cao,",
+              "giữ hàng đợi",
+              "dưới trần"
+            ],
+            "highlight": [
+              "dưới trần"
+            ],
+            "icon": "eye",
+            "narration": "Một quy tắc routing có ba tham số: ngưỡng confidence, chi phí của câu trả lời sai, và reversibility. Mục tiêu: chuyển ca high-stakes, confidence thấp tới con người trước khi có hiệu lực, đồng thời giữ hàng đợi dưới trần năng lực người duyệt."
+          },
+          {
+            "id": "quiz-125",
+            "type": "quiz",
+            "accent": "amber",
+            "durationSec": 36.5,
+            "label": "Chọn quy tắc",
+            "question": "Quy tắc nào đáp ứng cả hai mục tiêu?",
+            "options": [
+              "Duyệt mọi thứ dưới một ngưỡng confidence cao",
+              "Confidence thấp VÀ (không đảo ngược hoặc chi phí cao) → duyệt trước hành động",
+              "Chỉ theo confidence, ngưỡng thấp để hàng đợi nhỏ",
+              "Duyệt tất cả cho an toàn"
+            ],
+            "answerIndex": 1,
+            "explanation": "A, D làm ngập hàng đợi; C bỏ sót ca high-stakes khi mô hình sai đầy tự tin.",
+            "revealAtSec": 22.6,
+            "narration": "Quy tắc nào đáp ứng cả hai mục tiêu? A, duyệt mọi thứ dưới một ngưỡng confidence cao. B, confidence thấp và không thể đảo ngược hoặc chi phí cao thì duyệt trước hành động. C, chỉ theo confidence, đặt ngưỡng thấp cho hàng đợi nhỏ. D, duyệt tất cả. Dừng video và chọn nhé. Đáp án là B. A và D làm ngập hàng đợi bất chấp rủi ro, dẫn tới bấm duyệt cho có. C chỉ dựa vào confidence nên bỏ sót ca high-stakes, không đảo ngược, khi mô hình sai đầy tự tin."
+          },
+          {
+            "id": "quote-126",
+            "type": "quote",
+            "accent": "purple",
+            "durationSec": 26,
+            "text": "Stakes — tính không đảo ngược và chi phí cao — giữ một ca ở lại hàng đợi, kể cả khi confidence trong ngưỡng.",
+            "author": "Yếu tố quyết định",
+            "role": "mô hình có thể sai một cách đầy tự tin",
+            "narration": "Yếu tố nào khiến một ca vẫn phải chuyển duyệt người ngay cả khi confidence nằm trong ngưỡng? Đó là stakes: tính không thể đảo ngược và chi phí cao của quyết định sai. Vì mô hình có thể sai đầy tự tin, confidence không làm thay đổi stakes, và hành động không đảo ngược hoặc chi phí cao vẫn cần cổng duyệt trước khi thực thi."
+          },
+          {
+            "id": "cta-127",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 4,
+            "hideCaptions": true,
+            "questionLines": [
+              "Bạn chọn",
+              "đúng không?"
+            ],
+            "commentPrompt": "Comment A / B / C / D 👇",
+            "narration": "Bạn đã chọn phương án nào? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M3 · 07.1 · Từ compliance obligation đến control có bằng chứng",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m3-compliance-obligation-to-control",
+      "config": {
+        "id": "m3-07-1",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-128",
+            "type": "title-hook",
+            "accent": "purple",
+            "durationSec": 22.5,
+            "kicker": "Compliance control register",
+            "lines": [
+              "Chọn đúng",
+              "entry point",
+              "chưa phải bằng chứng"
+            ],
+            "highlight": [
+              "chưa phải bằng chứng"
+            ],
+            "icon": "doc",
+            "narration": "Lớp tuân thủ ở Module 2 dùng HIPAA, GDPR, FedRAMP như bộ lọc sơ bộ, để chọn tuyến triển khai và entry point. Bước tiếp theo hẹp và khó hơn: mỗi nghĩa vụ còn lại phải thành một control có owner. Người thẩm định sẽ hỏi: ai sở hữu control đó, và bằng chứng nào cho thấy nó đang chạy?"
+          },
+          {
+            "id": "flow-129",
+            "type": "timeline",
+            "accent": "blue",
+            "durationSec": 31.5,
+            "title": "Mỗi nghĩa vụ thành 3 thứ bạn sở hữu",
+            "events": [
+              {
+                "year": "01",
+                "title": "Technical control",
+                "text": "Control cụ thể đạt được kết quả quy định đòi hỏi"
+              },
+              {
+                "year": "02",
+                "title": "Owner",
+                "text": "Một người chịu trách nhiệm có tên"
+              },
+              {
+                "year": "03",
+                "title": "Evidence artifact",
+                "text": "Hiện vật chứng tỏ control đang chạy — hay bị bỏ sót nhất"
+              }
+            ],
+            "narration": "GDPR, HIPAA hay FedRAMP quy định kết quả cần đạt, không quy định cách triển khai. Chúng nêu điều gì phải đúng, và để phần control kỹ thuật cho bạn. Mỗi nghĩa vụ trở thành ba thứ bạn sở hữu: một technical control đạt được kết quả đó, một owner chịu trách nhiệm, và một evidence artifact chứng tỏ nó đang hoạt động. Evidence artifact là thứ người thẩm định kiểm tra, và cũng là thứ hay bị bỏ sót nhất."
+          },
+          {
+            "id": "item-130",
+            "type": "list-item",
+            "accent": "green",
+            "durationSec": 22,
+            "number": 1,
+            "total": 4,
+            "listTitle": "Obligation → control → evidence → owner",
+            "title": "HIPAA · dữ liệu y tế",
+            "body": "Gói Enterprise sẵn sàng HIPAA hoặc first-party API dưới BAA đã ký. Bằng chứng: BAA + màn hình bật HIPAA. Owner: Security lead.",
+            "icon": "doc",
+            "narration": "HIPAA: chỉ dùng gói Enterprise sẵn sàng HIPAA, hoặc first-party API dưới một BAA đã ký, bật chế độ tuân thủ HIPAA, chỉ dùng tính năng đủ điều kiện. Bằng chứng: bản BAA đã ký, màn hình cài đặt hiển thị đã bật HIPAA, kèm danh sách tính năng đủ điều kiện. Owner: Security lead."
+          },
+          {
+            "id": "item-131",
+            "type": "list-item",
+            "accent": "red",
+            "durationSec": 19,
+            "number": 2,
+            "total": 4,
+            "listTitle": "Obligation → control → evidence → owner",
+            "title": "FedRAMP · workload chính phủ",
+            "body": "Tuyến được cấp phép đúng mức tác động. Bằng chứng: hồ sơ cấp phép + xác nhận workload chạy hoàn toàn trên tuyến. Owner: Platform owner.",
+            "icon": "ban",
+            "narration": "FedRAMP: triển khai qua tuyến được cấp phép có tài liệu, đúng mức tác động yêu cầu, không dùng entry point chưa cấp phép. Bằng chứng: hồ sơ cấp phép của tuyến, và xác nhận workload chạy hoàn toàn trên tuyến đó. Owner: Platform owner."
+          },
+          {
+            "id": "item-132",
+            "type": "list-item",
+            "accent": "blue",
+            "durationSec": 20.5,
+            "number": 3,
+            "total": 4,
+            "listTitle": "Obligation → control → evidence → owner",
+            "title": "Data residency",
+            "body": "Xử lý, lưu trữ trong vùng duyệt — kiểm cả log, cache, monitoring, retention. Bằng chứng: data-flow record. Owner: Data owner.",
+            "icon": "pin",
+            "narration": "Data residency: cấu hình xử lý và lưu trữ trong vùng được phê duyệt, và kiểm chứng log, cache, monitoring, retention cũng nằm gọn trong ranh giới đó. Bằng chứng: cấu hình residency và data-flow record cho thấy mọi bản sao đang nằm ở đâu. Owner: Data owner."
+          },
+          {
+            "id": "item-133",
+            "type": "list-item",
+            "accent": "purple",
+            "durationSec": 20,
+            "number": 4,
+            "total": 4,
+            "listTitle": "Obligation → control → evidence → owner",
+            "title": "Transparency · tái dựng quyết định",
+            "body": "Decision logging từ phần fairness, giữ và truy vấn được. Bằng chứng: một quyết định tái dựng từ log thật. Owner: Architect.",
+            "icon": "eye",
+            "narration": "Transparency, xuyên mọi khung pháp lý: quyết định phải tái dựng được theo yêu cầu. Control là decision logging đã xây ở phần fairness, được lưu giữ và truy vấn được. Bằng chứng: một mẫu tái dựng một quyết định từ log thật đang chạy. Owner: Architect."
+          },
+          {
+            "id": "cta-134",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 8.5,
+            "hideCaptions": true,
+            "questionLines": [
+              "Control nào",
+              "của bạn chưa có",
+              "evidence artifact?"
+            ],
+            "commentPrompt": "Comment nhé 👇",
+            "narration": "Trong hệ thống của bạn, control nào đang có trên giấy nhưng chưa có evidence artifact? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M3 · 07.2 · Bằng chứng người thẩm định chấp nhận — và training use vs retention",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m3-compliance-obligation-to-control",
+      "config": {
+        "id": "m3-07-2",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-135",
+            "type": "title-hook",
+            "accent": "amber",
+            "durationSec": 8.5,
+            "kicker": "Compliance · Evidence",
+            "lines": [
+              "Một control",
+              "không chứng minh được",
+              "= không chạy"
+            ],
+            "highlight": [
+              "= không chạy"
+            ],
+            "icon": "alert",
+            "narration": "Một control mà không ai chứng minh được nó đang chạy thì không khác gì một control không hoạt động."
+          },
+          {
+            "id": "cmp-136",
+            "type": "split-compare",
+            "accent": "green",
+            "durationSec": 23,
+            "title": "Người thẩm định chấp nhận gì?",
+            "top": {
+              "label": "Không chấp nhận",
+              "text": "Tài liệu thiết kế nêu tên control, không owner, không bằng chứng"
+            },
+            "bottom": {
+              "label": "Chấp nhận",
+              "text": "Thoả thuận đã ký · màn hình cấu hình · hồ sơ cấp phép · kết quả truy vấn log"
+            },
+            "narration": "Chuyên viên bảo mật và pháp chế chấp nhận bằng chứng cho thấy control đang chạy thực: một thoả thuận đã ký, một màn hình cấu hình, một hồ sơ cấp phép, hoặc kết quả một truy vấn log. Họ không chấp nhận một tài liệu thiết kế chỉ nêu tên control mà không có owner và không có bằng chứng."
+          },
+          {
+            "id": "cmp-137",
+            "type": "split-compare",
+            "accent": "blue",
+            "durationSec": 20,
+            "title": "Hai tuyên bố tách biệt",
+            "top": {
+              "label": "Gộp làm một",
+              "text": "“Dữ liệu không dùng để train, nên không bị lưu.”"
+            },
+            "bottom": {
+              "label": "Tách riêng",
+              "text": "Training use: có thể mặc định không. Retention: vẫn có thể lưu cho logging, chống lạm dụng, pháp lý, audit"
+            },
+            "narration": "Đừng gộp training use và retention thành cùng một tuyên bố. Dữ liệu có thể mặc định không được dùng để huấn luyện mô hình, nhưng vẫn được lưu giữ hoặc giám sát cho mục đích logging, phòng chống lạm dụng, tuân thủ pháp lý hoặc audit, tuỳ cấu hình."
+          },
+          {
+            "id": "cards-138",
+            "type": "info-cards",
+            "accent": "blue",
+            "durationSec": 35.5,
+            "eyebrow": "Cost · Complexity · Risk",
+            "cards": [
+              {
+                "icon": "bpm",
+                "title": "Cost",
+                "subtitle": "Bằng chứng là việc liên tục: config trôi, artifact lỗi thời → thẩm định lại định kỳ",
+                "accent": "amber"
+              },
+              {
+                "icon": "toolbox",
+                "title": "Complexity",
+                "subtitle": "Trải qua bảo mật, pháp chế, nền tảng — phải thống nhất ai nắm phần nào",
+                "accent": "blue"
+              },
+              {
+                "icon": "alert",
+                "title": "Risk",
+                "subtitle": "Control không owner, không evidence: vô hình lúc audit, lộ ra ở chỗ đắt nhất",
+                "accent": "red"
+              }
+            ],
+            "narration": "Cost: tạo và duy trì bằng chứng là việc liên tục, vì cấu hình sẽ trôi và artifact sẽ lỗi thời, nên register phải được thẩm định lại theo chu kỳ. Complexity: mỗi nghĩa vụ một control, một owner, một artifact sống, trải qua bảo mật, pháp chế và nền tảng. Risk: control ghi trong thiết kế mà không owner, không bằng chứng sẽ vô hình lúc audit. Nó có thể ngừng chạy mà không ai chịu trách nhiệm, và lỗ hổng lộ ra lúc thẩm định, nơi đắt nhất để phát hiện."
+          },
+          {
+            "id": "cta-139",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 7,
+            "hideCaptions": true,
+            "questionLines": [
+              "Register của bạn",
+              "được thẩm định lại",
+              "bao lâu một lần?"
+            ],
+            "commentPrompt": "Comment nhé 👇",
+            "narration": "Compliance register của bạn được thẩm định lại bao lâu một lần? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M3 · 07.3 · Cảnh giác: chọn đúng entry point, tưởng đã xong tuân thủ",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m3-watch-out-entry-point-selection",
+      "config": {
+        "id": "m3-07-3",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-140",
+            "type": "title-hook",
+            "accent": "red",
+            "durationSec": 23.5,
+            "kicker": "Watch out · Compliance",
+            "lines": [
+              "Đúng tuyến",
+              "lúc thiết kế.",
+              "Sai trên production"
+            ],
+            "highlight": [
+              "Sai trên production"
+            ],
+            "icon": "alert",
+            "narration": "Vượt qua bộ lọc ràng buộc và chứng minh được tuân thủ là hai chuyện khác nhau. Chọn được tuyến sống sót qua HIPAA hay GDPR cho kết quả thấy ngay. Còn bằng chứng là thứ phải xây, gắn owner và giữ cho nó sống. Khoảnh khắc trông như vạch đích và lúc kiểm toán viên tới thường cách nhau nhiều tháng."
+          },
+          {
+            "id": "story-141",
+            "type": "text-story",
+            "accent": "red",
+            "durationSec": 44.5,
+            "community": "Tình huống",
+            "author": "Tình huống minh hoạ",
+            "title": "Data residency đúng trên giấy",
+            "body": "Đội chọn tuyến hợp chuẩn, ánh xạ nghĩa vụ một lần trong tài liệu thiết kế. Không owner, không log chứng minh. Vài tháng sau, một thay đổi cấu hình logging bắt đầu ghi metadata của request sang kho ở vùng thứ hai. Không ai phát hiện — cho tới kỳ audit.",
+            "narration": "Một đội chọn được tuyến triển khai hợp chuẩn cho workload thuộc ngành quản lý chặt, và coi như tuân thủ đã xong. Họ ánh xạ nghĩa vụ sang control đúng một lần, trong một tài liệu thiết kế. Không control nào có owner, không có log nào chứng tỏ control đang chạy. Trên giấy, data residency hoàn toàn đúng: phần xử lý được ghim vào vùng phê duyệt. Vài tháng sau, một cấu hình logging thay đổi và bắt đầu ghi metadata của request sang một kho ở vùng thứ hai. Không gì phát hiện ra, vì không ai sở hữu control đó, và không có artifact nào theo dõi dữ liệu đáp xuống đâu."
+          },
+          {
+            "id": "quote-142",
+            "type": "quote",
+            "accent": "red",
+            "durationSec": 29.5,
+            "text": "Tuyến hợp chuẩn là điều kiện tiên quyết — không phải bằng chứng.",
+            "author": "Vì sao gãy",
+            "role": "mỗi nghĩa vụ cần control + owner + evidence artifact sống",
+            "narration": "Khi người thẩm định yêu cầu bằng chứng dữ liệu vẫn nằm trong vùng, đội chỉ có tài liệu thiết kế thay vì data-flow record. Vượt qua bộ lọc sơ bộ đã bị nhầm thành thiết lập được sự tuân thủ. Tuyến hợp chuẩn là điều kiện tiên quyết, không phải bằng chứng. Mỗi nghĩa vụ cần một control, một owner và một evidence artifact sống, được tái thẩm định khi bản triển khai thay đổi."
+          },
+          {
+            "id": "cta-143",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 8,
+            "hideCaptions": true,
+            "questionLines": [
+              "Bạn biết",
+              "log của mình",
+              "đang nằm ở vùng nào?"
+            ],
+            "commentPrompt": "Comment nhé 👇",
+            "narration": "Bạn có chắc log, cache và monitoring của hệ thống đang nằm ở vùng nào không? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M3 · 07.4 · Kiểm tra: bảo vệ lựa chọn control cho nghĩa vụ HIPAA",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m3-justify-the-control-choice",
+      "config": {
+        "id": "m3-07-4",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-144",
+            "type": "title-hook",
+            "accent": "amber",
+            "durationSec": 18.5,
+            "kicker": "Checkpoint · Compliance",
+            "lines": [
+              "Đúng control",
+              "+ đúng lý do",
+              "mới qua"
+            ],
+            "highlight": [
+              "mới qua"
+            ],
+            "icon": "eye",
+            "narration": "Nghĩa vụ: dữ liệu sức khoẻ được bảo vệ phải được xử lý theo một thoả thuận chính thức, tức HIPAA. Chọn control chứng minh được nó, và lý do chịu lực khiến người thẩm định chấp nhận control đó làm bằng chứng. Phải đúng cả hai."
+          },
+          {
+            "id": "quiz-145",
+            "type": "quiz",
+            "accent": "amber",
+            "durationSec": 32,
+            "label": "Chọn control + lý do",
+            "question": "Phương án nào đúng cả control lẫn lý do?",
+            "options": [
+              "Gói HIPAA-ready / first-party API dưới BAA đã ký — vì BAA + cấu hình đã bật là hiện vật kiểm tra được",
+              "Gói HIPAA-ready dưới BAA — vì mô hình được chỉ dẫn xử lý dữ liệu y tế cẩn thận",
+              "Model-based content filter cho thuật ngữ y tế — vì bắt dữ liệu nhạy cảm lúc chạy"
+            ],
+            "answerIndex": 0,
+            "explanation": "B đúng control nhưng sai lý do: chỉ dẫn mô hình không phải bằng chứng. C không đáp ứng yêu cầu BAA.",
+            "revealAtSec": 19.8,
+            "narration": "Phương án nào đúng cả control lẫn lý do? Dừng video và chọn nhé. Đáp án là A: gói sẵn sàng HIPAA hoặc first-party API dưới một BAA đã ký, vì thoả thuận đã ký cùng cấu hình đã bật chính là hiện vật người thẩm định kiểm tra được. B đúng control nhưng sai lý do, vì chỉ dẫn mô hình cẩn thận không phải bằng chứng kiểm tra được. C chỉ là bộ lọc nội dung, không đáp ứng yêu cầu thoả thuận BAA."
+          },
+          {
+            "id": "cta-146",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 4,
+            "hideCaptions": true,
+            "questionLines": [
+              "Bạn có bị",
+              "bẫy ở phương án B?"
+            ],
+            "commentPrompt": "Comment A / B / C 👇",
+            "narration": "Bạn đã chọn phương án nào? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M3 · 08.1 · Tổng hợp: trợ lý phúc lợi khu vực công — đề bài",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m3-cumulative-responsible-deployment",
+      "config": {
+        "id": "m3-08-1",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-147",
+            "type": "title-hook",
+            "accent": "amber",
+            "durationSec": 19,
+            "kicker": "Tổng hợp Module 3",
+            "lines": [
+              "5 quyết định",
+              "theo thứ tự.",
+              "Sai đầu, hỏng cuối"
+            ],
+            "highlight": [
+              "Sai đầu, hỏng cuối"
+            ],
+            "icon": "star",
+            "narration": "Bài tổng hợp Module 3: năm quyết định theo trình tự để dựng một bản triển khai có trách nhiệm. Mỗi bước đặt điều kiện cho bước sau. Bỏ mặc một quy tắc nghiệp vụ cho trained behavior ở bước một, thì không lớp nào phía sau khôi phục được."
+          },
+          {
+            "id": "story-148",
+            "type": "text-story",
+            "accent": "amber",
+            "durationSec": 43.5,
+            "community": "Đề bài",
+            "author": "Cơ quan khu vực công",
+            "title": "Trợ lý xét phúc lợi khu vực công",
+            "body": "Hỗ trợ cơ quan xác định điều kiện hưởng chương trình: khuyến nghị duyệt, từ chối hay chuyển tiếp. FedRAMP ở mức tác động yêu cầu; người bị từ chối phải nhận lý do cụ thể. Ca khó: hồ sơ sát ngưỡng, thiếu giấy tờ — từ chối sai là tước quyền lợi. Dữ liệu: trường người nộp đơn, hồ sơ cơ quan truy xuất lúc quyết định, đặc trưng dẫn xuất.",
+            "narration": "Một trợ lý phúc lợi khu vực công hỗ trợ cơ quan xác định điều kiện hưởng chương trình, khuyến nghị phê duyệt, từ chối hay chuyển tiếp. Khung tuân thủ là FedRAMP ở mức tác động cơ quan yêu cầu, cộng quy định người bị từ chối phải nhận lý do cụ thể. Ca rủi ro cao, confidence thấp: người nộp đơn sát ngưỡng với hồ sơ chưa đầy đủ, nơi một quyết định từ chối sai sẽ tước quyền lợi của họ. Output dễ bị lệch: khuyến nghị và lý do kèm quyết định từ chối. Dữ liệu: trường người nộp đơn cung cấp, hồ sơ cơ quan truy xuất lúc quyết định, và mọi đặc trưng dẫn xuất."
+          },
+          {
+            "id": "flow-149",
+            "type": "timeline",
+            "accent": "blue",
+            "durationSec": 19.5,
+            "title": "5 quyết định cần đưa ra",
+            "events": [
+              {
+                "year": "01",
+                "title": "Alignment boundary",
+                "text": "Trained behavior vs application layer"
+              },
+              {
+                "year": "02",
+                "title": "Runtime controls",
+                "text": "Screening, authorization, kiểu kiểm tra, hướng lỗi"
+              },
+              {
+                "year": "03",
+                "title": "Fairness & transparency",
+                "text": "Injection point + decision logging"
+              },
+              {
+                "year": "04",
+                "title": "Human-review routing",
+                "text": "Theo stakes; vị trí đặt con người"
+              },
+              {
+                "year": "05",
+                "title": "Control register",
+                "text": "Nghĩa vụ → control → owner → evidence"
+              }
+            ],
+            "narration": "Năm quyết định theo thứ tự: alignment boundary, runtime controls, fairness và transparency, human-review routing, và control register. Dừng video và viết câu trả lời của bạn cho từng quyết định trước, rồi xem đáp án mẫu ở video tiếp theo."
+          },
+          {
+            "id": "cta-150",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 6.5,
+            "hideCaptions": true,
+            "questionLines": [
+              "Viết xong",
+              "5 quyết định chưa?"
+            ],
+            "commentPrompt": "Comment “Xong” 👇",
+            "narration": "Bạn đã viết xong năm quyết định chưa? Comment xong rồi xem đáp án mẫu nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M3 · 08.2 · Đáp án mẫu: bản triển khai có trách nhiệm cho trợ lý phúc lợi",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m3-cumulative-responsible-deployment",
+      "config": {
+        "id": "m3-08-2",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-151",
+            "type": "title-hook",
+            "accent": "purple",
+            "durationSec": 10.5,
+            "kicker": "Tổng hợp · Đáp án",
+            "lines": [
+              "Một bản log",
+              "phục vụ",
+              "bốn bên"
+            ],
+            "highlight": [
+              "bốn bên"
+            ],
+            "icon": "doc",
+            "narration": "Đáp án mẫu cho năm quyết định. Để ý cách mỗi lớp dựa lên lớp trước, và cách một bản decision log được dùng lại ở nhiều nơi."
+          },
+          {
+            "id": "item-152",
+            "type": "list-item",
+            "accent": "purple",
+            "durationSec": 20,
+            "number": 1,
+            "total": 5,
+            "listTitle": "Đáp án mẫu",
+            "title": "Alignment boundary",
+            "body": "Trained behavior từ chối tác hại rộng nhưng chưa từng thấy quy tắc xét duyệt chương trình → quy tắc thuộc application layer.",
+            "icon": "brain",
+            "narration": "Một, alignment boundary: trained behavior từ chối các nhóm tác hại rộng, nhưng chưa từng thấy quy tắc xét duyệt của chương trình này. Vì vậy quy tắc đó thuộc application layer. Bỏ mặc nó cho training thì không control nào phía sau chạm tới được."
+          },
+          {
+            "id": "item-153",
+            "type": "list-item",
+            "accent": "red",
+            "durationSec": 22,
+            "number": 2,
+            "total": 5,
+            "listTitle": "Đáp án mẫu",
+            "title": "Runtime controls",
+            "body": "Input, output screening, tool-call authorization; model-based hay deterministic từng điểm; fail closed.",
+            "icon": "ban",
+            "narration": "Hai, runtime controls: bố trí input screening, output screening và tool-call authorization, chọn model-based hay deterministic tại từng điểm, và đặt hướng xử lý lỗi là fail closed. Vì một bộ lọc fail open sẽ để một quyết định từ chối chưa qua screening đến tay người nộp đơn."
+          },
+          {
+            "id": "item-154",
+            "type": "list-item",
+            "accent": "blue",
+            "durationSec": 22.5,
+            "number": 3,
+            "total": 5,
+            "listTitle": "Đáp án mẫu",
+            "title": "Fairness & transparency",
+            "body": "Chỉ rõ injection point có thể làm lệch; xây decision logging một lần — người nộp đơn, cơ quan, đội và register dùng chung.",
+            "icon": "eye",
+            "narration": "Ba, fairness và transparency: chỉ rõ điểm nào trong bốn injection point, gồm corpus, prompt framing, ví dụ mẫu và routing, có thể làm lệch kết quả. Xây decision logging một lần duy nhất, vì người nộp đơn, cơ quan quản lý, đội xây dựng và control register đều dùng chung nguồn này."
+          },
+          {
+            "id": "item-155",
+            "type": "list-item",
+            "accent": "amber",
+            "durationSec": 23,
+            "number": 4,
+            "total": 5,
+            "listTitle": "Đáp án mẫu",
+            "title": "Human-review routing",
+            "body": "Từ chối confidence thấp, khó đảo ngược → pre-action approval. Theo stakes, không theo volume.",
+            "icon": "grad",
+            "narration": "Bốn, human-review routing: route theo confidence, reversibility và chi phí của đáp án sai. Ca từ chối confidence thấp, khó đảo ngược phải vào pre-action approval. Gắn quy tắc theo stakes chứ không theo volume, nếu không một hàng đợi vắng sẽ cho trôi qua cả quyết định từ chối rủi ro cao."
+          },
+          {
+            "id": "item-156",
+            "type": "list-item",
+            "accent": "green",
+            "durationSec": 18.5,
+            "number": 5,
+            "total": 5,
+            "listTitle": "Đáp án mẫu",
+            "title": "Control register",
+            "body": "Mỗi nghĩa vụ FedRAMP → control + owner + bằng chứng người thẩm định chấp nhận.",
+            "icon": "doc",
+            "narration": "Năm, control register: ánh xạ từng nghĩa vụ FedRAMP với một control, một owner, và bằng chứng mà chuyên viên thẩm định chấp nhận. Một control không có evidence artifact chỉ là lời tuyên bố bạn không chứng minh được nó đang chạy."
+          },
+          {
+            "id": "quiz-157",
+            "type": "quiz",
+            "accent": "amber",
+            "durationSec": 17,
+            "label": "Kiểm tra nhanh",
+            "question": "Ca từ chối confidence thấp, khó đảo ngược nên đặt con người ở đâu?",
+            "options": [
+              "Sampled review",
+              "Pre-action approval",
+              "Post-action audit"
+            ],
+            "answerIndex": 1,
+            "explanation": "Hành động không đảo ngược phải được duyệt trước khi có hiệu lực.",
+            "revealAtSec": 10.5,
+            "narration": "Ca từ chối confidence thấp, khó đảo ngược nên đặt con người ở đâu? Dừng video và chọn nhé. Đáp án là pre-action approval, vì quyết định đó khó hoàn tác và phải được duyệt trước khi có hiệu lực."
+          },
+          {
+            "id": "cta-158",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 7,
+            "hideCaptions": true,
+            "questionLines": [
+              "Bạn khớp",
+              "đáp án mẫu",
+              "mấy quyết định?"
+            ],
+            "commentPrompt": "Comment điểm / 5 👇",
+            "narration": "Câu trả lời của bạn khớp đáp án mẫu được mấy quyết định trên năm? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M3 · 08.3 · Thuật ngữ Module 3: 6 cặp cần nắm chắc",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m3-glossary",
+      "config": {
+        "id": "m3-08-3",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-159",
+            "type": "title-hook",
+            "accent": "purple",
+            "durationSec": 10.5,
+            "kicker": "Thuật ngữ Module 3",
+            "lines": [
+              "Nghe quen.",
+              "Dùng đúng",
+              "chưa?"
+            ],
+            "highlight": [
+              "chưa?"
+            ],
+            "icon": "bookmark",
+            "narration": "Sáu cặp thuật ngữ của Module 3. Dùng chính xác chúng giúp bạn nói cùng một ngôn ngữ với đội bảo mật, pháp chế và kiểm toán."
+          },
+          {
+            "id": "car-160",
+            "type": "carousel",
+            "accent": "blue",
+            "durationSec": 50,
+            "eyebrow": "Định nghĩa ngắn",
+            "slides": [
+              {
+                "title": "Training-time alignment vs inference-time control",
+                "text": "Alignment: hành vi an toàn diện rộng từ training. Control: guardrail bạn cấu hình cho quy tắc riêng.",
+                "icon": "brain"
+              },
+              {
+                "title": "Input screening vs output screening",
+                "text": "Input: trước model call. Output: trước khi trả người dùng — đánh giá văn bản, không đánh giá hành động.",
+                "icon": "eye"
+              },
+              {
+                "title": "Tool-call authorization",
+                "text": "Kiểm tra deterministic trước mọi side-effecting action: allowlist, định danh, phạm vi.",
+                "icon": "ban"
+              },
+              {
+                "title": "Fail open vs fail closed",
+                "text": "Lỗi thì cho qua vs lỗi thì chặn. Guardrail fail open chỉ có vẻ ngoài bảo vệ.",
+                "icon": "alert"
+              },
+              {
+                "title": "Decision logging vs evidence artifact",
+                "text": "Log để tái dựng quyết định; artifact là thứ người thẩm định kiểm tra để tin control đang chạy.",
+                "icon": "doc"
+              },
+              {
+                "title": "Consent fatigue vs human-in-the-loop routing",
+                "text": "Duyệt mọi thứ → bấm cho có. Route theo stakes → chỉ ca đáng duyệt tới người.",
+                "icon": "grad"
+              }
+            ],
+            "narration": "Training-time alignment là hành vi an toàn diện rộng có từ training; inference-time control là các guardrail bạn cấu hình để thực thi quy tắc riêng. Input screening chạy trước model call; output screening chạy trước khi trả người dùng, và nó đánh giá văn bản chứ không đánh giá hành động. Tool-call authorization là kiểm tra deterministic trước mọi side-effecting action. Fail open là lỗi thì cho qua, fail closed là lỗi thì chặn. Decision logging để tái dựng quyết định; evidence artifact là thứ người thẩm định kiểm tra. Và consent fatigue là hậu quả của việc duyệt mọi thứ, còn human-in-the-loop routing theo stakes là cách tránh nó."
+          },
+          {
+            "id": "quiz-161",
+            "type": "quiz",
+            "accent": "amber",
+            "durationSec": 17,
+            "label": "Kiểm tra nhanh",
+            "question": "Judge model thường được đặt ở đâu?",
+            "options": [
+              "Tool-call authorization",
+              "Output screening — đánh giá toxicity, tuân thủ chính sách",
+              "Control register"
+            ],
+            "answerIndex": 1,
+            "explanation": "Authorization nên deterministic để audit được.",
+            "revealAtSec": 10.5,
+            "narration": "Judge model thường được đặt ở đâu? Dừng video và chọn nhé. Đáp án là output screening, để chấm các phẩm chất như toxicity hay tuân thủ chính sách. Authorization thì nên deterministic để audit được."
+          },
+          {
+            "id": "cta-162",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 5.5,
+            "hideCaptions": true,
+            "questionLines": [
+              "Cặp nào",
+              "bạn hay nhầm?"
+            ],
+            "commentPrompt": "Comment nhé 👇",
+            "narration": "Trong sáu cặp này, cặp nào bạn hay nhầm nhất? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M3 · 08.4 · Tổng kết Module 3: 5 nguyên tắc xuyên suốt",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m3-recap",
+      "config": {
+        "id": "m3-08-4",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-163",
+            "type": "title-hook",
+            "accent": "green",
+            "durationSec": 11,
+            "kicker": "Tổng kết Module 3",
+            "lines": [
+              "An toàn",
+              "là một ngăn xếp,",
+              "không phải công tắc"
+            ],
+            "highlight": [
+              "không phải công tắc"
+            ],
+            "icon": "star",
+            "narration": "Năm nguyên tắc xuyên suốt Module 3, AI có trách nhiệm, an toàn và rủi ro. Lưu lại để mang vào buổi thẩm định bảo mật tiếp theo."
+          },
+          {
+            "id": "item-164",
+            "type": "list-item",
+            "accent": "purple",
+            "durationSec": 22,
+            "number": 1,
+            "total": 5,
+            "listTitle": "5 nguyên tắc",
+            "title": "An toàn là ngăn xếp nhiều lớp",
+            "body": "Training chưa từng thấy domain policy của đối tác. Lỗi nguy hiểm nhất: quy tắc không nằm ở lớp nào.",
+            "icon": "brain",
+            "narration": "Một, an toàn là ngăn xếp nhiều lớp, không phải một công tắc. Training giảm tác hại rộng nhưng chưa từng thấy domain policy, quy tắc dữ liệu hay mô hình phân quyền của đối tác. Lỗi nguy hiểm nhất là lỗi âm thầm: giả định Claude tự thực thi một quy tắc không nằm ở lớp nào."
+          },
+          {
+            "id": "item-165",
+            "type": "list-item",
+            "accent": "red",
+            "durationSec": 17.5,
+            "number": 2,
+            "total": 5,
+            "listTitle": "5 nguyên tắc",
+            "title": "3 điểm control + hướng lỗi có chủ đích",
+            "body": "Input, output screening và tool-call authorization trả lời câu hỏi khác nhau. Fail closed khi cho lọt gây hại.",
+            "icon": "ban",
+            "narration": "Hai, request path được bảo vệ có ba điểm control: input screening, output screening, tool-call authorization, mỗi điểm trả lời một câu hỏi khác. Hãy để control fail closed với những quyết định mà cho lọt sai gây hại."
+          },
+          {
+            "id": "item-166",
+            "type": "list-item",
+            "accent": "blue",
+            "durationSec": 20.5,
+            "number": 3,
+            "total": 5,
+            "listTitle": "5 nguyên tắc",
+            "title": "Fairness phải đo, không giả định",
+            "body": "Lệch đi vào ở corpus, framing, ví dụ, routing. Không tái dựng được thì không giải thích được.",
+            "icon": "eye",
+            "narration": "Ba, fairness và transparency phải được đo, không giả định. Kết quả bất bình đẳng đi vào ở corpus, prompt framing, ví dụ mẫu và routing. Log mọi quyết định để tái dựng được. Không tái dựng được lời giải thích, thì không cung cấp nó một cách đáng tin cậy."
+          },
+          {
+            "id": "item-167",
+            "type": "list-item",
+            "accent": "amber",
+            "durationSec": 18.5,
+            "number": 4,
+            "total": 5,
+            "listTitle": "5 nguyên tắc",
+            "title": "Route theo stakes, không theo volume",
+            "body": "Ca high-stakes, confidence thấp tới người kèm input và lý do gắn cờ; phần còn lại cho qua.",
+            "icon": "grad",
+            "narration": "Bốn, route theo stakes, không theo volume. Gửi ca rủi ro cao, confidence thấp sang con người, kèm input và lý do gắn cờ, và cho phần còn lại đi qua. Route mọi thứ sẽ làm ngập hàng đợi cho tới khi người duyệt bấm qua mà không đọc."
+          },
+          {
+            "id": "item-168",
+            "type": "list-item",
+            "accent": "green",
+            "durationSec": 17,
+            "number": 5,
+            "total": 5,
+            "listTitle": "5 nguyên tắc",
+            "title": "Entry point hợp chuẩn ≠ bằng chứng",
+            "body": "Mỗi nghĩa vụ: control + owner + evidence artifact sống, tái thẩm định theo thời gian.",
+            "icon": "doc",
+            "narration": "Năm, entry point hợp chuẩn là điều kiện tiên quyết, còn control có bằng chứng mới là chứng cứ. Biến mỗi nghĩa vụ thành một control, một owner và một evidence artifact sống, được tái thẩm định theo thời gian."
+          },
+          {
+            "id": "recap-169",
+            "type": "recap-save",
+            "accent": "purple",
+            "durationSec": 11.5,
+            "title": "Module 3 · lưu lại",
+            "items": [
+              {
+                "icons": [
+                  "brain"
+                ],
+                "label": "Ngăn xếp nhiều lớp",
+                "accent": "purple"
+              },
+              {
+                "icons": [
+                  "ban"
+                ],
+                "label": "Fail closed",
+                "accent": "red"
+              },
+              {
+                "icons": [
+                  "eye"
+                ],
+                "label": "Đo fairness",
+                "accent": "blue"
+              },
+              {
+                "icons": [
+                  "grad"
+                ],
+                "label": "Route theo stakes",
+                "accent": "amber"
+              },
+              {
+                "icons": [
+                  "doc"
+                ],
+                "label": "Control có evidence",
+                "accent": "green"
+              }
+            ],
+            "narration": "Lưu lại năm điều: an toàn là ngăn xếp nhiều lớp, guardrail fail closed, fairness phải đo, route theo stakes, và control phải có evidence."
+          },
+          {
+            "id": "cta-170",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 14,
+            "hideCaptions": true,
+            "questionLines": [
+              "Hoàn thành",
+              "Module 3! 🎉"
+            ],
+            "commentPrompt": "Comment “Xong M3” 👇",
+            "narration": "Chúc mừng bạn đã hoàn thành Module 3. Module 4 sẽ chuyển sang bàn giao và vận hành: discovery, trình bày tradeoff, feedback loop và tài liệu hoá. Comment xong M3 nhé."
+          }
+        ]
+      }
+    }
+  ]
+}
