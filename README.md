@@ -95,3 +95,16 @@ node content/stills.mjs module1 05.3 /tmp/x carousel   # render ảnh tĩnh từ
 - `content/lib.mjs`: hàm tạo cảnh (`hook`, `cards` ≤3 thẻ, `item`, `compare` — dòng trên luôn bị gạch nên chỉ dùng cho cặp sai/đúng, `check`, `quiz`, `slides`, `flow` (timeline đánh số), `tier` (xếp nhóm, nhãn tầng dài được), `bars`, `stat`, `chat`, `story`, `quote`, `recap`, `outro`) và `video(part, title, scenes)`.
 - Mỗi tệp `content/module1/sNN.mjs` là một mục của khoá học, mỗi mục tách thành nhiều video ~1–2 phút; tên video `M1 · <phần> · <tiêu đề>` để xếp đúng thứ tự.
 - Từ viết tắt đọc sai thì thêm quy tắc vào `prepare_tts_text` trong `scripts/generate_audio.py`.
+
+### Làm video cho dự án khác (brief)
+
+1. Mở phiên AI trong source code dự án cần làm video, dán [`prompts/VIDEO_BRIEF_PROMPT.md`](prompts/VIDEO_BRIEF_PROMPT.md) và nói “làm theo prompt này”. Agent sẽ hỏi bạn về người xem, phạm vi, độ dài, tốc độ…, trình dàn ý để duyệt, rồi xuất `video-brief.md`.
+2. Ở repo này:
+   ```bash
+   node content/import-brief.mjs /duong/dan/video-brief.md ten-bo-video   # kiểm tra + nhập (lỗi sẽ được liệt kê)
+   node content/build.mjs ten-bo-video --times --speed=1                   # ước tính thời lượng
+   node content/build.mjs ten-bo-video --sync                              # đưa vào Video Studio
+   ```
+3. Trong Studio: đặt tốc độ đọc theo brief, rồi bấm “Chạy tất cả” ở thư mục của bộ video.
+
+Bộ nhập lưu brief tại `content/<ten-bo-video>/brief.json`; sửa file đó rồi chạy lại `build.mjs --sync` để cập nhật kịch bản.

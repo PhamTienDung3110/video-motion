@@ -17,7 +17,7 @@ console.log(`${items.length} videos → ${out}`);
 // Real-length estimate, calibrated on a VieNeu render (≈22.6 chars/s of speech at speed 1, plus pauses
 // that the pipeline scales with speed: lead-in .30, sentence gap .45, scene tail .80; 10-frame transitions).
 const speedArg = flags.find((f) => f.startsWith("--speed="));
-const SPEED = speedArg ? Number(speedArg.split("=")[1]) : 1.4;
+const SPEED = speedArg ? Number(speedArg.split("=")[1]) : 1;
 const sceneSec = (sc) => {
   const text = sc.narration ?? "";
   const sentences = Math.max(1, text.split(/(?<=[.!?])\s+/).filter(Boolean).length);
@@ -36,7 +36,9 @@ if (flags.includes("--sync")) {
     if (!r.ok) throw new Error(`${method} ${url}: ${j.error}`);
     return j;
   };
-  const folderName = { module1: "Claude Architect · Module 1" }[mod] ?? mod;
+  const briefFile = path.join(dir, "brief.json");
+  const series = fs.existsSync(briefFile) ? JSON.parse(fs.readFileSync(briefFile, "utf8")).series : null;
+  const folderName = { module1: "Claude Architect · Module 1" }[mod] ?? series?.folder ?? series?.name ?? mod;
   let state = await call("GET", "/api/state");
   let folder = state.folders.find((f) => f.name === folderName) ?? (await call("POST", "/api/folders", { name: folderName }));
   state = await call("GET", "/api/state");
