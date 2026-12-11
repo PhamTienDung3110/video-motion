@@ -14,14 +14,14 @@ const out = path.join(import.meta.dirname, `${mod}.json`);
 fs.writeFileSync(out, JSON.stringify({ items }, null, 2));
 console.log(`${items.length} videos → ${out}`);
 
-// Real-length estimate, calibrated on a VieNeu render (≈22.6 chars/s of speech at speed 1, plus pauses
+// Real-length estimate, calibrated on the 64 Module 1 renders (83.0 min real ≈ 19.5 chars/s of speech at speed 1, plus pauses
 // that the pipeline scales with speed: lead-in .30, sentence gap .45, scene tail .80; 10-frame transitions).
 const speedArg = flags.find((f) => f.startsWith("--speed="));
 const SPEED = speedArg ? Number(speedArg.split("=")[1]) : 1;
 const sceneSec = (sc) => {
   const text = sc.narration ?? "";
   const sentences = Math.max(1, text.split(/(?<=[.!?])\s+/).filter(Boolean).length);
-  return (0.3 + 0.8 + 0.45 * (sentences - 1)) / SPEED + text.length / (22.6 * SPEED);
+  return (0.3 + 0.8 + 0.45 * (sentences - 1)) / SPEED + text.length / (19.5 * SPEED);
 };
 const videoSec = (v) => v.config.scenes.reduce((a, sc) => a + sceneSec(sc), 0) - (v.config.scenes.length - 1) * (10 / 30);
 const total = items.reduce((a, v) => a + videoSec(v), 0);
