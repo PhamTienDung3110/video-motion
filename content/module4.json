@@ -1,0 +1,3473 @@
+{
+  "items": [
+    {
+      "title": "M4 · 01.1 · Module 4: từ discovery tới iteration",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m4-orientation",
+      "config": {
+        "id": "m4-01-1",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-01",
+            "type": "title-hook",
+            "accent": "blue",
+            "durationSec": 15,
+            "kicker": "Module 4 · Delivery",
+            "lines": [
+              "Thiết kế đúng",
+              "chưa đủ.",
+              "Phải giao được"
+            ],
+            "highlight": [
+              "Phải giao được"
+            ],
+            "icon": "spark",
+            "narration": "Module 4 nói về việc đưa một giải pháp Claude từ buổi họp đầu tiên tới production, rồi giữ nó tốt dần lên. Thiết kế đúng thôi chưa đủ, bạn phải giao được và chứng minh được giá trị."
+          },
+          {
+            "id": "flow-02",
+            "type": "timeline",
+            "accent": "blue",
+            "durationSec": 30,
+            "title": "Vòng đời một engagement",
+            "events": [
+              {
+                "year": "01",
+                "title": "Discovery",
+                "text": "Biến preference của stakeholder thành constraint có ghi chép"
+              },
+              {
+                "year": "02",
+                "title": "Design",
+                "text": "Trình bày tradeoff để stakeholder thật sự lựa chọn"
+              },
+              {
+                "year": "03",
+                "title": "Handoff",
+                "text": "Documentation đủ để người khác sửa hệ thống an toàn"
+              },
+              {
+                "year": "04",
+                "title": "Monitoring",
+                "text": "Feedback loop: signal, trigger, owner, action"
+              },
+              {
+                "year": "05",
+                "title": "Iteration",
+                "text": "Outcome document đo đúng business metric"
+              }
+            ],
+            "narration": "Năm chủ đề của module đi theo đúng vòng đời một engagement. Discovery: biến preference của stakeholder thành constraint có ghi chép. Design: trình bày tradeoff để stakeholder thật sự lựa chọn. Handoff: documentation đủ để người khác sửa hệ thống an toàn. Monitoring: một feedback loop có signal, trigger, owner và action. Iteration: một outcome document đo đúng business metric."
+          },
+          {
+            "id": "cmp-03",
+            "type": "split-compare",
+            "accent": "green",
+            "durationSec": 17,
+            "title": "Discovery kết thúc khi nào?",
+            "top": {
+              "label": "Khi đã có design sketch",
+              "text": "Phác xong kiến trúc là coi như hiểu bài toán"
+            },
+            "bottom": {
+              "label": "Khi requirement đã testable và bounded",
+              "text": "Mỗi preference đã được dịch thành constraint kiểm thử được"
+            },
+            "narration": "Lỗi hay gặp nhất là buổi discovery kết thúc bằng một bản design sketch trước khi việc chuyển dịch hoàn tất. Discovery chỉ xong khi mỗi requirement đã testable và bounded, tức kiểm thử được và có biên rõ ràng."
+          },
+          {
+            "id": "cta-04",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 7.5,
+            "hideCaptions": true,
+            "questionLines": [
+              "Dự án gần nhất",
+              "của bạn hụt",
+              "ở giai đoạn nào?"
+            ],
+            "commentPrompt": "Comment giai đoạn 👇",
+            "narration": "Dự án AI gần nhất của bạn hụt hơi ở giai đoạn nào trong năm giai đoạn này? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M4 · 01.2 · 5 quyết định của Module 4",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m4-orientation",
+      "config": {
+        "id": "m4-01-2",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-05",
+            "type": "title-hook",
+            "accent": "purple",
+            "durationSec": 9.5,
+            "kicker": "Module 4 · Lộ trình",
+            "lines": [
+              "Mỗi giai đoạn",
+              "để lại",
+              "một artifact"
+            ],
+            "highlight": [
+              "một artifact"
+            ],
+            "icon": "frame",
+            "narration": "Mỗi giai đoạn trong module này để lại một artifact cụ thể. Giai đoạn sau dựa vào artifact của giai đoạn trước."
+          },
+          {
+            "id": "car-06",
+            "type": "carousel",
+            "accent": "blue",
+            "durationSec": 36.5,
+            "eyebrow": "Ba artifact đầu tiên",
+            "slides": [
+              {
+                "title": "Translation table",
+                "text": "Phát biểu stakeholder → implied constraint → architectural decision → assumption.",
+                "icon": "doc"
+              },
+              {
+                "title": "Tradeoff presentation",
+                "text": "Được gì, mất gì, và chi phí đảo ngược (reversal cost) — vế thứ ba hay bị thiếu.",
+                "icon": "bulb"
+              },
+              {
+                "title": "Governance table",
+                "text": "Signal → trigger → owner → action; có cả review chạy theo lịch, không chỉ theo ngưỡng.",
+                "icon": "bell"
+              }
+            ],
+            "narration": "Ba artifact đầu tiên. Translation table từ discovery: phát biểu của stakeholder, implied constraint, architectural decision và assumption. Tradeoff presentation: mỗi lựa chọn được gì, mất gì, và tốn bao nhiêu để đảo ngược. Vế thứ ba, reversal cost, gần như luôn bị thiếu. Governance table của feedback loop: signal, trigger, owner, action. Trong ngành bị quản lý chặt, một số review chạy theo lịch chứ không chờ ngưỡng, và các dòng đó phải có trước ngày launch."
+          },
+          {
+            "id": "car-07",
+            "type": "carousel",
+            "accent": "purple",
+            "durationSec": 35,
+            "eyebrow": "Hai artifact cuối",
+            "slides": [
+              {
+                "title": "Decision record",
+                "text": "Quyết định + phương án bị loại + lý do. Sơ đồ chỉ nói hệ thống LÀ gì.",
+                "icon": "bookmark"
+              },
+              {
+                "title": "Outcome document",
+                "text": "Before/after trên business metric mục tiêu, có auditable control. Volume, latency chỉ chứng minh hệ thống chạy.",
+                "icon": "star"
+              }
+            ],
+            "narration": "Hai artifact cuối. Decision record ghi quyết định, phương án đã bị loại và lý do. Phép thử: một architect giỏi nhưng không có mặt trong phòng, đọc xong có sửa hệ thống an toàn được không? Một sơ đồ chỉ nói hệ thống là gì, không nói vì sao. Và outcome document: so sánh before và after trên business metric mục tiêu, có auditable control đi kèm. Volume, latency hay error rate chỉ chứng minh hệ thống đang chạy, chưa chứng minh nó tạo ra giá trị."
+          },
+          {
+            "id": "quiz-08",
+            "type": "quiz",
+            "accent": "amber",
+            "durationSec": 19.5,
+            "label": "Kiểm tra nhanh",
+            "question": "Vế nào thường bị thiếu nhất khi trình bày một tradeoff cho stakeholder?",
+            "options": [
+              "Lựa chọn đó được gì",
+              "Lựa chọn đó mất gì",
+              "Chi phí đảo ngược lựa chọn (reversal cost)"
+            ],
+            "answerIndex": 2,
+            "explanation": "Được gì và mất gì thường có; reversal cost hầu như luôn vắng.",
+            "revealAtSec": 12.1,
+            "narration": "Vế nào thường bị thiếu nhất khi trình bày một tradeoff? Dừng video và chọn nhé. Đáp án là chi phí đảo ngược, reversal cost. Được gì, mất gì thì ai cũng nói, nhưng stakeholder ít khi được biết nếu sau này đổi ý thì tốn bao nhiêu."
+          },
+          {
+            "id": "cta-09",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 6.5,
+            "hideCaptions": true,
+            "questionLines": [
+              "Artifact nào",
+              "team bạn",
+              "hay bỏ qua?"
+            ],
+            "commentPrompt": "Comment nhé 👇",
+            "narration": "Trong năm artifact này, team bạn hay bỏ qua cái nào nhất? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M4 · 02.1 · Discovery là structured elicitation",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m4-discovery-call-structured-elicitation",
+      "config": {
+        "id": "m4-02-1",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-10",
+            "type": "title-hook",
+            "accent": "blue",
+            "durationSec": 11,
+            "kicker": "Discovery",
+            "lines": [
+              "Không phải",
+              "một cuộc",
+              "trò chuyện tự do"
+            ],
+            "highlight": [
+              "trò chuyện tự do"
+            ],
+            "icon": "mic",
+            "narration": "Một buổi discovery là hoạt động structured elicitation, khai thác yêu cầu có cấu trúc. Nó không phải một cuộc trò chuyện tự do."
+          },
+          {
+            "id": "flow-11",
+            "type": "timeline",
+            "accent": "blue",
+            "durationSec": 34,
+            "title": "Bộ lọc ba bước",
+            "events": [
+              {
+                "year": "01",
+                "title": "Listen",
+                "text": "Nghe mục tiêu kinh doanh và hàm ý sau từng từ"
+              },
+              {
+                "year": "02",
+                "title": "Translate",
+                "text": "Dịch thành requirements, assumptions, unresolved constraints"
+              },
+              {
+                "year": "03",
+                "title": "Write down",
+                "text": "Ghi lại trước khi cuộc họp chuyển chủ đề"
+              }
+            ],
+            "narration": "Buổi discovery vận hành như bộ lọc ba bước. Listen: nghe mục tiêu kinh doanh bằng ngôn ngữ đời thường, và chú ý hàm ý phía sau. Stakeholder thường mô tả outcome mong muốn, không nêu constraint. Translate: dịch điều đó thành requirements, assumptions và unresolved constraints, để thấy thiết kế phải hỗ trợ gì, gì còn cần xác nhận, gì có thể chặn giải pháp về sau. Write down: ghi lại trước khi cuộc trao đổi chuyển sang chủ đề khác."
+          },
+          {
+            "id": "cmp-12",
+            "type": "split-compare",
+            "accent": "green",
+            "durationSec": 14,
+            "title": "Thiếu bộ lọc thì sao?",
+            "top": {
+              "label": "Thiết kế theo trí nhớ",
+              "text": "Design thừa hưởng assumption của riêng architect"
+            },
+            "bottom": {
+              "label": "Thiết kế theo bản ghi",
+              "text": "Mỗi assumption hiện rõ và có người xác nhận"
+            },
+            "narration": "Thiếu bộ lọc này, thiết kế sẽ mặc nhiên thừa hưởng assumption của riêng bạn. Sự lệch pha chỉ lộ ra rất lâu sau, khi đổi hướng đã chậm hơn, khó hơn và tốn kém hơn nhiều."
+          },
+          {
+            "id": "cta-13",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 7,
+            "hideCaptions": true,
+            "questionLines": [
+              "Bạn có ghi lại",
+              "ngay trong",
+              "buổi họp không?"
+            ],
+            "commentPrompt": "Comment có / không 👇",
+            "narration": "Bạn có ghi translation ngay trong buổi họp, hay để về nhà mới viết? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M4 · 02.2 · Dịch chữ 'seamless' thành constraint",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m4-discovery-call-structured-elicitation",
+      "config": {
+        "id": "m4-02-2",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-14",
+            "type": "title-hook",
+            "accent": "amber",
+            "durationSec": 11.5,
+            "kicker": "Translation",
+            "lines": [
+              "Preference",
+              "nằm trên bề mặt.",
+              "Constraint ở bên dưới"
+            ],
+            "highlight": [
+              "Constraint ở bên dưới"
+            ],
+            "icon": "bulb",
+            "narration": "Kỹ năng quan trọng nhất trong discovery là translation. Stakeholder nói bằng preference, nhưng quyết định thiết kế dựa trên constraint."
+          },
+          {
+            "id": "chat-15",
+            "type": "chat",
+            "accent": "amber",
+            "durationSec": 32,
+            "contactName": "Stakeholder",
+            "messages": [
+              {
+                "from": "them",
+                "text": "Chúng tôi muốn trải nghiệm này thật seamless."
+              },
+              {
+                "from": "me",
+                "text": "Điều gì sẽ khiến nó KHÔNG seamless?"
+              },
+              {
+                "from": "them",
+                "text": "Chờ quá 2 giây. Phải nhập lại thông tin đã có. Thấy thông báo lỗi kỹ thuật."
+              }
+            ],
+            "narration": "Stakeholder nói: chúng tôi muốn trải nghiệm thật seamless. Nếu bạn ghi nguyên chữ seamless làm requirement, bạn chưa thiết kế được gì. Câu hỏi tiếp theo mới là công việc thật: điều gì sẽ khiến nó không seamless? Câu trả lời lộ ra constraint ẩn: không được chờ quá một hai giây, không phải nhập lại thông tin có sẵn ở upstream, ngoại lệ phải âm thầm chuyển sang human reviewer thay vì hiện lỗi kỹ thuật."
+          },
+          {
+            "id": "cards-16",
+            "type": "info-cards",
+            "accent": "blue",
+            "durationSec": 21,
+            "eyebrow": "'Seamless' thành 4 requirement",
+            "cards": [
+              {
+                "icon": "bell",
+                "title": "Latency target",
+                "subtitle": "Ví dụ p95 dưới hai giây",
+                "accent": "blue"
+              },
+              {
+                "icon": "wrench",
+                "title": "Integration requirement",
+                "subtitle": "Không nhập lại dữ liệu upstream",
+                "accent": "purple"
+              },
+              {
+                "icon": "alert",
+                "title": "Handoff rule + safe failure path",
+                "subtitle": "Ngoại lệ sang người, không lộ system internals",
+                "accent": "red"
+              }
+            ],
+            "narration": "Cuộc trao đổi đó biến seamless thành requirement mà kiến trúc phải hỗ trợ: latency target, integration requirement, handoff rule và safe failure path. Stakeholder gọi tên outcome bằng ngôn ngữ kinh doanh, bạn biến nó thành thứ hệ thống có thể xây và đo được."
+          },
+          {
+            "id": "check-17",
+            "type": "checklist",
+            "accent": "amber",
+            "durationSec": 27,
+            "eyebrow": "Từ khoá cần đào sâu",
+            "title": "Khi nghe những từ này, hãy hỏi tiếp",
+            "items": [
+              "Seamless, easy, fast, simple, intuitive",
+              "Điều gì phá vỡ trải nghiệm này?",
+              "Người dùng không bao giờ được nhận thấy điều gì?",
+              "Điều gì vẫn phải đúng khi có sự cố?"
+            ],
+            "narration": "Mỗi khi stakeholder dùng từ cảm nhận như seamless, easy, fast, simple hay intuitive, hãy coi đó là tín hiệu cần đào sâu. Hỏi điều gì phá vỡ trải nghiệm, điều gì người dùng không bao giờ được thấy, điều gì diễn ra sau hậu trường, và điều gì vẫn phải đúng khi có sự cố. Chỉ một constraint testable và bounded mới là thứ thiết kế dựa vào được."
+          },
+          {
+            "id": "cta-18",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 8,
+            "hideCaptions": true,
+            "questionLines": [
+              "Từ cảm nhận nào",
+              "stakeholder của bạn",
+              "hay dùng nhất?"
+            ],
+            "commentPrompt": "Comment từ đó 👇",
+            "narration": "Stakeholder của bạn hay dùng từ cảm nhận nào nhất? Seamless, fast hay simple? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M4 · 02.3 · 4 câu hỏi biến discovery thành requirements",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m4-discovery-call-structured-elicitation",
+      "config": {
+        "id": "m4-02-3",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-19",
+            "type": "title-hook",
+            "accent": "purple",
+            "durationSec": 8,
+            "kicker": "4 nhóm câu hỏi",
+            "lines": [
+              "Ép phát biểu mơ hồ",
+              "vào",
+              "4 cái khuôn"
+            ],
+            "highlight": [
+              "4 cái khuôn"
+            ],
+            "icon": "comment",
+            "narration": "Discovery hiệu quả nhất khi bạn ép mỗi phát biểu mơ hồ của stakeholder vào bốn nhóm câu hỏi."
+          },
+          {
+            "id": "item-20",
+            "type": "list-item",
+            "accent": "blue",
+            "durationSec": 16.5,
+            "number": 1,
+            "total": 4,
+            "listTitle": "4 nhóm câu hỏi",
+            "title": "What the system must do",
+            "body": "Năng lực diễn đạt bằng business outcome, không phải feature. Tách phần Claude làm khỏi phần của hệ thống cũ hoặc con người.",
+            "icon": "toolbox",
+            "narration": "Nhóm một: hệ thống phải làm gì. Đây là năng lực, diễn đạt bằng business outcome thay vì feature. Cũng là nơi bạn tách phần việc Claude đảm nhiệm khỏi phần việc ở lại với hệ thống hiện có hoặc con người."
+          },
+          {
+            "id": "item-21",
+            "type": "list-item",
+            "accent": "red",
+            "durationSec": 14,
+            "number": 2,
+            "total": 4,
+            "listTitle": "4 nhóm câu hỏi",
+            "title": "What the system must not do",
+            "body": "Boundary, hành động bị cấm, ca bắt buộc route to a human. Stakeholder hiếm khi tự nói — phải hỏi.",
+            "icon": "ban",
+            "narration": "Nhóm hai: hệ thống không được làm gì. Đây là boundary, hành động bị cấm, và các ca bắt buộc route to a human. Stakeholder hiếm khi tự nêu, nên bạn phải chủ động hỏi thẳng."
+          },
+          {
+            "id": "item-22",
+            "type": "list-item",
+            "accent": "amber",
+            "durationSec": 18,
+            "number": 3,
+            "total": 4,
+            "listTitle": "4 nhóm câu hỏi",
+            "title": "What must the system cost",
+            "body": "Latency target, per-interaction cost ceiling, volume forecast — theo đại lượng stakeholder kiểm soát.",
+            "icon": "bpm",
+            "narration": "Nhóm ba: chi phí phải ở mức nào. Đây là ràng buộc ngân sách, theo các đại lượng stakeholder kiểm soát: latency target, trần chi phí mỗi lượt tương tác, và volume forecast. Chúng trở thành design constraint tối quan trọng."
+          },
+          {
+            "id": "item-23",
+            "type": "list-item",
+            "accent": "green",
+            "durationSec": 22.5,
+            "number": 4,
+            "total": 4,
+            "listTitle": "4 nhóm câu hỏi",
+            "title": "What the system must prove",
+            "body": "Evidence rằng hệ thống tạo giá trị. Ở regulated workflow, proof obligation là một phần requirement.",
+            "icon": "grad",
+            "narration": "Nhóm bốn: hệ thống phải chứng minh điều gì. Đây là evidence cho thấy bản triển khai tạo ra giá trị thực. Trong regulated workflow, proof obligation là một phần của bộ requirement. Phát hiện chúng ngay trong discovery rẻ hơn rất nhiều so với khi vào legal review nhiều tuần sau."
+          },
+          {
+            "id": "quiz-24",
+            "type": "quiz",
+            "accent": "amber",
+            "durationSec": 21,
+            "label": "Kiểm tra nhanh",
+            "question": "Nhóm câu hỏi nào stakeholder hiếm khi tự nêu, nên architect phải chủ động hỏi?",
+            "options": [
+              "Màu sắc giao diện stakeholder yêu thích",
+              "What the system must not do — boundary, hành động cấm, ca phải chuyển người",
+              "Điểm benchmark LLM nào đang cao nhất"
+            ],
+            "answerIndex": 1,
+            "explanation": "Boundary và ca route to a human hiếm khi được nói ra nếu không hỏi.",
+            "revealAtSec": 13,
+            "narration": "Nhóm câu hỏi nào stakeholder hiếm khi tự nêu? Dừng video và chọn nhé. Đáp án là what the system must not do: boundary, hành động bị cấm và các ca phải chuyển cho người. Nếu bạn không hỏi thẳng, chúng thường chỉ xuất hiện ở vòng compliance review."
+          },
+          {
+            "id": "cta-25",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 6,
+            "hideCaptions": true,
+            "questionLines": [
+              "Nhóm nào",
+              "bạn hay",
+              "quên hỏi?"
+            ],
+            "commentPrompt": "Comment 1–4 👇",
+            "narration": "Trong bốn nhóm này, bạn hay quên hỏi nhóm nào nhất? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M4 · 02.4 · Translation table: đầu ra của discovery",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m4-discovery-call-structured-elicitation",
+      "config": {
+        "id": "m4-02-4",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-26",
+            "type": "title-hook",
+            "accent": "purple",
+            "durationSec": 7,
+            "kicker": "Translation table",
+            "lines": [
+              "Một dòng",
+              "cho mỗi",
+              "phát hiện"
+            ],
+            "highlight": [
+              "phát hiện"
+            ],
+            "icon": "doc",
+            "narration": "Đầu ra của discovery là một translation table. Mỗi phát hiện trở thành một dòng."
+          },
+          {
+            "id": "flow-27",
+            "type": "timeline",
+            "accent": "blue",
+            "durationSec": 30,
+            "title": "4 cột của một dòng",
+            "events": [
+              {
+                "year": "01",
+                "title": "Stakeholder statement",
+                "text": "Nguyên văn điều họ đã nói"
+              },
+              {
+                "year": "02",
+                "title": "Implied constraint",
+                "text": "Ràng buộc ẩn bên dưới"
+              },
+              {
+                "year": "03",
+                "title": "Required architectural decision",
+                "text": "Quyết định kiến trúc mà ràng buộc đó đặt ra"
+              },
+              {
+                "year": "04",
+                "title": "Assumption to document",
+                "text": "Điều còn phải xác nhận, và ai xác nhận"
+              }
+            ],
+            "narration": "Mỗi dòng có bốn cột. Stakeholder statement, nguyên văn điều họ nói. Implied constraint, ràng buộc ẩn. Required architectural decision, quyết định kiến trúc mà ràng buộc đó đặt ra. Và assumption, điều bạn ghi lại khi ràng buộc chưa được xác nhận. Một dòng cho mỗi phát hiện giữ nguyên mạch lập luận khi chuyển từ discovery sang design, và luôn giữ assumption ở chỗ dễ thấy nhất."
+          },
+          {
+            "id": "cmp-28",
+            "type": "split-compare",
+            "accent": "green",
+            "durationSec": 22.5,
+            "title": "\"Nó chỉ cần đọc form rồi route đi thôi\"",
+            "top": {
+              "label": "Claude vừa extract vừa route",
+              "text": "Gộp logic routing vào cùng một prompt"
+            },
+            "bottom": {
+              "label": "Claude extracts, the system routes",
+              "text": "Routing là deterministic business rule, nằm trong rule engine; xác nhận ai sở hữu"
+            },
+            "narration": "Ví dụ: nó chỉ cần đọc form rồi route đi thôi. Implied constraint: routing có thể là một deterministic business rule. Quyết định: giữ routing trong rule engine. Claude extracts, the system routes. Assumption cần ghi: logic routing do bên ngoài mô hình sở hữu, và phải xác nhận owner."
+          },
+          {
+            "id": "car-29",
+            "type": "carousel",
+            "accent": "purple",
+            "durationSec": 38.5,
+            "eyebrow": "Hai dòng nữa",
+            "slides": [
+              {
+                "title": "\"Bác sĩ sẽ xem lại đầu ra mà\"",
+                "text": "Licensed clinician phải duyệt → human-in-the-loop authorization là mandatory checkpoint. Xác nhận thẩm quyền và thời điểm.",
+                "icon": "eye"
+              },
+              {
+                "title": "\"Chúng tôi ở ngành y, cẩn thận dữ liệu\"",
+                "text": "Có proof obligation theo health-privacy regime → audit trail và data-handling evidence từ ngày đầu.",
+                "icon": "alert"
+              }
+            ],
+            "narration": "Hai dòng nữa. Câu: dù sao bác sĩ cũng sẽ xem lại đầu ra. Constraint: một licensed clinician phải duyệt trước khi đầu ra vào hồ sơ. Quyết định: human-in-the-loop authorization là mandatory checkpoint. Assumption: cần xác nhận thẩm quyền và thời điểm duyệt. Câu: chúng tôi ở ngành y, hãy cẩn thận với dữ liệu. Constraint: proof obligation theo health-privacy regime. Quyết định: audit trail và data-handling evidence là yêu cầu cốt lõi ngay từ ngày đầu, và xác nhận phạm vi với compliance."
+          },
+          {
+            "id": "quote-30",
+            "type": "quote",
+            "accent": "red",
+            "durationSec": 23,
+            "text": "Thất bại đắt giá là unstated constraint sống sót qua pilot rồi thành production review blocker.",
+            "author": "Cost · Complexity · Risk",
+            "role": "đúng lúc đổi thiết kế đắt nhất",
+            "narration": "Một buổi discovery đủ dài để tìm đúng constraint luôn rẻ hơn thiết kế lại sau khi constraint ẩn trồi lên ở legal hay compliance review. Thất bại đắt giá nhất là một unstated constraint sống sót qua pilot, rồi trở thành production review blocker, đúng lúc thay đổi thiết kế tốn kém nhất."
+          },
+          {
+            "id": "cta-31",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 8.5,
+            "hideCaptions": true,
+            "questionLines": [
+              "Bạn có",
+              "translation table",
+              "chưa?"
+            ],
+            "commentPrompt": "Comment nhé 👇",
+            "narration": "Dự án hiện tại của bạn có translation table chưa, hay assumption vẫn nằm trong đầu? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M4 · 02.5 · Watch-out: discovery biến thành design session",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m4-watch-out-turned-into-design-session",
+      "config": {
+        "id": "m4-02-5",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-32",
+            "type": "title-hook",
+            "accent": "red",
+            "durationSec": 13.5,
+            "kicker": "Watch-out",
+            "lines": [
+              "Phác thảo",
+              "càng hay,",
+              "câu hỏi càng dừng"
+            ],
+            "highlight": [
+              "câu hỏi càng dừng"
+            ],
+            "icon": "alert",
+            "narration": "Một architect giỏi bắt đầu hình thành giải pháp ngay giữa buổi gọi. Phác thảo tạo cảm giác năng suất, stakeholder thấy vui. Đó chính là lúc các câu hỏi dừng lại."
+          },
+          {
+            "id": "chat-33",
+            "type": "chat",
+            "accent": "red",
+            "durationSec": 24,
+            "contactName": "Bệnh viện khu vực",
+            "messages": [
+              {
+                "from": "them",
+                "text": "Điều dưỡng mất quá nhiều thời gian. Muốn Claude soạn clinical note từ dictation."
+              },
+              {
+                "from": "me",
+                "text": "Một clean augmented pattern. Tuần sau có prototype."
+              },
+              {
+                "from": "them",
+                "text": "Có bước xem lại đâu đó, nhưng chỉ là quick check thôi."
+              },
+              {
+                "from": "me",
+                "text": "Chắc chắn, thêm một bước review. Tôi bắt tay thiết kế luôn."
+              }
+            ],
+            "narration": "Một mạng lưới bệnh viện muốn Claude soạn clinical note từ dictation của điều dưỡng. Architect nghe hai câu đã đề xuất một clean augmented pattern, hứa tuần sau có prototype. Stakeholder nhắc có bước xem lại, chỉ là quick check. Architect đáp: chắc chắn, thêm một bước review, rồi bắt tay thiết kế luôn."
+          },
+          {
+            "id": "cards-34",
+            "type": "info-cards",
+            "accent": "blue",
+            "durationSec": 36,
+            "eyebrow": "3 constraint lộ ra ở compliance review",
+            "cards": [
+              {
+                "icon": "eye",
+                "title": "Quick check = cổng bắt buộc",
+                "subtitle": "Licensed clinician duyệt trước khi vào hồ sơ",
+                "accent": "red"
+              },
+              {
+                "icon": "alert",
+                "title": "PHI trong dictation",
+                "subtitle": "Đi qua context window thiếu cơ chế xử lý bắt buộc",
+                "accent": "amber"
+              },
+              {
+                "icon": "pin",
+                "title": "Hai bang, hai luật",
+                "subtitle": "Record-retention rules khác nhau; thiết kế single-region bỏ qua",
+                "accent": "purple"
+              }
+            ],
+            "narration": "Hai tuần sau, compliance review phát hiện ba constraint. Quick check thực ra là cổng bắt buộc: một licensed clinician phải duyệt mọi đầu ra trước khi vào hồ sơ bệnh nhân. Dictation chứa PHI, đã đi qua context window mà không có cơ chế xử lý quy trình yêu cầu. Và mạng lưới trải qua hai bang với record-retention rules khác nhau, trong khi thiết kế single-region chưa tính tới. Không cái nào khó tìm, mỗi cái đều lộ ra nếu hỏi nhóm must-prove và must-not-do."
+          },
+          {
+            "id": "check-35",
+            "type": "checklist",
+            "accent": "green",
+            "durationSec": 26.5,
+            "eyebrow": "Kỷ luật bảo vệ",
+            "title": "Trước khi đề xuất bất cứ điều gì",
+            "items": [
+              "Hoàn tất đủ four-category question set",
+              "Coi mỗi câu \"it's just a review\" là constraint cần truy tới cùng",
+              "Sketch tự tin khiến stakeholder ngừng cung cấp thông tin"
+            ],
+            "narration": "Bản phác thảo nghe có lý, và chính sự có lý đó làm nó nguy hiểm. Stakeholder nghe kiến trúc trình bày tự tin sẽ mặc định architect đã đủ thông tin. Nước đi bảo vệ bạn rất nhàm chán: hoàn tất trọn bộ four-category question set trước khi đề xuất bất cứ điều gì, và coi mỗi câu it's just a review là một constraint cần truy tới cùng."
+          },
+          {
+            "id": "cta-36",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 6.5,
+            "hideCaptions": true,
+            "questionLines": [
+              "Bạn từng",
+              "phác thảo",
+              "quá sớm chưa?"
+            ],
+            "commentPrompt": "Kể nhé 👇",
+            "narration": "Bạn đã bao giờ phác thảo giải pháp quá sớm rồi phải làm lại chưa? Kể nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M4 · 02.6 · Bài tập: tìm assumption chưa ghi nhận",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m4-find-the-undocumented-assumption",
+      "config": {
+        "id": "m4-02-6",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-37",
+            "type": "title-hook",
+            "accent": "amber",
+            "durationSec": 13.5,
+            "kicker": "Thử ngay",
+            "lines": [
+              "4 requirement.",
+              "1 cái",
+              "không ai nói ra"
+            ],
+            "highlight": [
+              "không ai nói ra"
+            ],
+            "icon": "eye",
+            "narration": "Thử ngay. Đây là bốn requirement một architect viết ra sau buổi discovery. Ba mục truy vết được về lời stakeholder, một mục là assumption architect tự thêm vào."
+          },
+          {
+            "id": "car-38",
+            "type": "carousel",
+            "accent": "blue",
+            "durationSec": 33,
+            "eyebrow": "Requirements document",
+            "slides": [
+              {
+                "title": "1",
+                "text": "Claude soạn email khách hàng, một người thật gửi đi.",
+                "icon": "doc"
+              },
+              {
+                "title": "2",
+                "text": "Phản hồi nằm trong two-second perceived budget.",
+                "icon": "bpm"
+              },
+              {
+                "title": "3",
+                "text": "Hoàn tiền vượt ngưỡng route tới human approver.",
+                "icon": "eye"
+              },
+              {
+                "title": "4",
+                "text": "Conversation transcripts được retain sáu mươi ngày cho analytics.",
+                "icon": "bookmark"
+              }
+            ],
+            "narration": "Requirement một: Claude soạn email khách hàng, nhưng một người thật gửi đi. Hai: phản hồi nằm trong two-second perceived budget. Ba: hoàn tiền vượt ngưỡng được route tới human approver. Bốn: conversation transcripts được retain sáu mươi ngày cho analytics. Còn stakeholder đã nói ba câu: bất cứ thứ gì lớn đều cần người sign off; soạn thảo câu trả lời nhưng chúng tôi tự gửi; và nó phải mang lại cảm giác instant."
+          },
+          {
+            "id": "quiz-39",
+            "type": "quiz",
+            "accent": "amber",
+            "durationSec": 36.5,
+            "label": "Bài tập",
+            "question": "Mục nào là undocumented assumption, không có phát biểu stakeholder nào hậu thuẫn?",
+            "options": [
+              "Mục 1 — soạn email, con người gửi",
+              "Mục 2 — two-second latency budget",
+              "Mục 4 — retain transcript sáu mươi ngày"
+            ],
+            "answerIndex": 2,
+            "explanation": "Không ai nói về retention; đây là must-prove constraint có hệ quả compliance.",
+            "revealAtSec": 22.6,
+            "narration": "Mục nào là undocumented assumption? Dừng video và chọn nhé. Đáp án là mục bốn. Mục một truy về câu chúng tôi tự gửi, mục hai về câu cảm giác instant, mục ba về câu cần người sign off. Không ai nói gì về thời hạn retention. Mà retention trong customer-data workflow là must-prove constraint có hệ quả compliance. Cách đúng: hỏi thẳng câu retention trong nhóm must-prove rồi ghi câu trả lời, hoặc gắn nhãn mục bốn là assumption, kèm owner để xác nhận."
+          },
+          {
+            "id": "cta-40",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 8.5,
+            "hideCaptions": true,
+            "questionLines": [
+              "Requirement nào",
+              "của bạn là",
+              "assumption trá hình?"
+            ],
+            "commentPrompt": "Comment nhé 👇",
+            "narration": "Trong tài liệu requirement của bạn, có mục nào thực ra là assumption trá hình không? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M4 · 03.1 · Trình bày tradeoff: 4 câu hỏi",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m4-present-tradeoff-stakeholders-act",
+      "config": {
+        "id": "m4-03-1",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-41",
+            "type": "title-hook",
+            "accent": "blue",
+            "durationSec": 13,
+            "kicker": "Tradeoff",
+            "lines": [
+              "Đừng tự giải",
+              "tradeoff trước.",
+              "Hãy giúp họ quyết"
+            ],
+            "highlight": [
+              "Hãy giúp họ quyết"
+            ],
+            "icon": "bulb",
+            "narration": "Nhiệm vụ của bạn không phải là tự giải quyết tradeoff trước cuộc họp, mà là giúp stakeholder đưa ra một informed choice, một lựa chọn có đầy đủ thông tin."
+          },
+          {
+            "id": "item-42",
+            "type": "list-item",
+            "accent": "green",
+            "durationSec": 12,
+            "number": 1,
+            "total": 4,
+            "listTitle": "4 câu hỏi cho mỗi phương án",
+            "title": "What do we gain?",
+            "body": "Chi phí, độ phức tạp, trải nghiệm hay khả năng scale được cải thiện ở đâu.",
+            "icon": "star",
+            "narration": "Mọi quyết định thiết kế có ý nghĩa đều kèm một tradeoff. Câu hỏi một: chúng ta được gì? Chi phí thấp hơn, đơn giản hơn, hay trải nghiệm tốt hơn."
+          },
+          {
+            "id": "item-43",
+            "type": "list-item",
+            "accent": "amber",
+            "durationSec": 9,
+            "number": 2,
+            "total": 4,
+            "listTitle": "4 câu hỏi cho mỗi phương án",
+            "title": "What do we give up?",
+            "body": "Latency, risk, compliance burden hay công sức ban đầu tăng lên.",
+            "icon": "ban",
+            "narration": "Câu hỏi hai: chúng ta mất gì? Có thể là latency, risk, compliance burden, hoặc nhiều công sức ban đầu hơn."
+          },
+          {
+            "id": "item-44",
+            "type": "list-item",
+            "accent": "red",
+            "durationSec": 19.5,
+            "number": 3,
+            "total": 4,
+            "listTitle": "4 câu hỏi cho mỗi phương án",
+            "title": "What if we reverse it later?",
+            "body": "Câu hầu hết mọi người bỏ qua — và thường là câu làm đổi cục diện cuộc họp.",
+            "icon": "alert",
+            "narration": "Câu hỏi ba: nếu chọn phương án này bây giờ rồi sau phải đảo ngược thì sao? Đây là câu hầu hết mọi người bỏ qua, và thường là câu làm đổi cục diện. Nó chuyển cuộc thảo luận từ đáp án kỹ thuật nào tốt hơn sang lựa chọn kinh doanh nào tốt hơn."
+          },
+          {
+            "id": "item-45",
+            "type": "list-item",
+            "accent": "purple",
+            "durationSec": 9.5,
+            "number": 4,
+            "total": 4,
+            "listTitle": "4 câu hỏi cho mỗi phương án",
+            "title": "Compliance posture?",
+            "body": "Trong regulated environment: lựa chọn này ảnh hưởng thế nào tới tư thế tuân thủ.",
+            "icon": "grad",
+            "narration": "Câu hỏi bốn, trong regulated environment: lựa chọn này tác động thế nào tới compliance posture của chúng ta."
+          },
+          {
+            "id": "cmp-46",
+            "type": "split-compare",
+            "accent": "green",
+            "durationSec": 26,
+            "title": "Đóng khung quyết định",
+            "top": {
+              "label": "Verdict",
+              "text": "Chỉ đưa kết luận: trông rõ ràng nhưng mong manh"
+            },
+            "bottom": {
+              "label": "Package",
+              "text": "Options đã cân nhắc + criteria + recommendation + risks còn lại"
+            },
+            "narration": "Nếu chỉ trình bày kết luận, quyết định trông rõ ràng nhưng rất mong manh. Hãy trình bày một package: các option bạn đã cân nhắc, criteria dùng để so, recommendation của bạn, và các risk vẫn còn. Stakeholder không tiếp nhận kiến trúc của bạn, họ chấp nhận một quyết định mà họ phải bảo vệ trước ban lãnh đạo của chính mình."
+          },
+          {
+            "id": "cta-47",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 7,
+            "hideCaptions": true,
+            "questionLines": [
+              "Lần gần nhất",
+              "bạn có nói",
+              "reversal cost không?"
+            ],
+            "commentPrompt": "Comment có / không 👇",
+            "narration": "Lần trình bày tradeoff gần nhất, bạn có nói về reversal cost không? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M4 · 03.2 · Tradeoff translation map",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m4-present-tradeoff-stakeholders-act",
+      "config": {
+        "id": "m4-03-2",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-48",
+            "type": "title-hook",
+            "accent": "purple",
+            "durationSec": 16,
+            "kicker": "Translation map",
+            "lines": [
+              "Từ ngôn ngữ",
+              "kiến trúc",
+              "sang ngôn ngữ quyết định"
+            ],
+            "highlight": [
+              "ngôn ngữ quyết định"
+            ],
+            "icon": "palette",
+            "narration": "Technical precision là điều kiện cần, nhưng chưa đủ. Lãnh đạo không ra quyết định bằng từ vựng như logging depth hay retrieval pattern. Tradeoff translation map giúp chuyển sang ngôn ngữ họ dùng."
+          },
+          {
+            "id": "car-49",
+            "type": "carousel",
+            "accent": "purple",
+            "durationSec": 37.5,
+            "eyebrow": "Larger context window vs retrieval over chunks",
+            "slides": [
+              {
+                "title": "Gain",
+                "text": "Thiết kế ban đầu đơn giản, toàn bộ tài liệu trong tầm nhìn.",
+                "icon": "star"
+              },
+              {
+                "title": "Give up",
+                "text": "Chi phí mỗi call cao, phản hồi chậm hơn khi volume tăng — đánh giá prompt caching trước.",
+                "icon": "bpm"
+              },
+              {
+                "title": "Reversal cost",
+                "text": "Làm lại kiến trúc sau khi chi phí tăng vọt, cộng tổn hại uy tín.",
+                "icon": "alert"
+              }
+            ],
+            "narration": "Dòng một: larger context window mỗi call, so với retrieval over chunks. Được: thiết kế ban đầu đơn giản, toàn bộ tài liệu nằm trong tầm nhìn. Mất: chi phí mỗi call cao hơn và chậm hơn khi production volume tăng. Prompt caching có thể thu hồi phần lớn chi phí input cho nội dung tĩnh như tài liệu chính sách, nên hãy đánh giá caching trước khi coi chi phí mỗi call là cố định. Reversal cost: làm lại kiến trúc sau khi chi phí tăng vọt, cộng tổn hại uy tín khi phải giải trình."
+          },
+          {
+            "id": "car-50",
+            "type": "carousel",
+            "accent": "blue",
+            "durationSec": 39,
+            "eyebrow": "Hai dòng nữa",
+            "slides": [
+              {
+                "title": "Bớt logging lấy latency",
+                "text": "Nhanh hơn, nhưng giảm visibility; với regulated workload là compliance gap cần remediation.",
+                "icon": "eye"
+              },
+              {
+                "title": "Single route vs multi-platform",
+                "text": "Đơn giản, một authentication và logging profile; nhưng có thể chặn production cutover khi phát sinh data residency.",
+                "icon": "pin"
+              }
+            ],
+            "narration": "Dòng hai: đánh đổi logging detail lấy latency thấp hơn. Được phản hồi nhanh hơn, mất visibility về từng lượt tương tác. Với regulated workload, đó là compliance gap tiềm tàng phải remediation. Dòng ba: một single delivery route so với multi-platform. Được độ phức tạp thấp và một authentication cùng logging profile nhất quán. Mất sự linh hoạt cho nhu cầu regional, compliance hay procurement. Reversal cost: production cutover bị trì hoãn hoặc chặn nếu một yêu cầu data residency phát sinh muộn."
+          },
+          {
+            "id": "check-51",
+            "type": "checklist",
+            "accent": "green",
+            "durationSec": 21,
+            "eyebrow": "Description khi nói với stakeholder",
+            "title": "3 quy tắc",
+            "items": [
+              "Mở đầu bằng business outcome",
+              "Nêu limit một cách trung thực",
+              "Dự liệu nhu cầu peer-proof"
+            ],
+            "narration": "Description là một trong bốn năng lực AI Fluency: cho người nghe đúng thứ họ cần, bằng thuật ngữ họ hiểu. Với stakeholder, nghĩa là: mở đầu bằng business outcome, nêu limit một cách trung thực, và dự liệu nhu cầu peer-proof, tức bằng chứng từ tổ chức tương tự."
+          },
+          {
+            "id": "cta-52",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 8,
+            "hideCaptions": true,
+            "questionLines": [
+              "Dòng nào",
+              "trong map",
+              "bạn hay gặp?"
+            ],
+            "commentPrompt": "Comment nhé 👇",
+            "narration": "Trong ba dòng của translation map, dòng nào bạn hay gặp trong dự án thật nhất? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M4 · 03.3 · Demo design: capability vs scenario",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m4-present-tradeoff-stakeholders-act",
+      "config": {
+        "id": "m4-03-3",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-53",
+            "type": "title-hook",
+            "accent": "amber",
+            "durationSec": 21.5,
+            "kicker": "Partner Track",
+            "lines": [
+              "Discovery tốt.",
+              "Demo yếu.",
+              "Mất niềm tin"
+            ],
+            "highlight": [
+              "Mất niềm tin"
+            ],
+            "icon": "monitor",
+            "narration": "Phần này thuộc Partner Track, không nằm trong phạm vi thi Architect, nhưng rất hữu ích. Hình dung buổi discovery rất tốt, rồi phần demo trình diễn một loạt tính năng bóng bẩy nhưng chung chung. Người mua lịch sự nói: khá thú vị, nhưng chưa phải thứ chúng tôi hình dung."
+          },
+          {
+            "id": "cmp-54",
+            "type": "split-compare",
+            "accent": "green",
+            "durationSec": 21,
+            "title": "Hai loại demo",
+            "top": {
+              "label": "Capabilities demo",
+              "text": "Hệ thống làm được gì? — tạo hứng thú"
+            },
+            "bottom": {
+              "label": "Scenario-specific demo",
+              "text": "Làm được gì với bài toán, workflow và constraint của TÔI? — tạo tin tưởng"
+            },
+            "narration": "Capabilities demo trả lời: hệ thống này làm được gì. Scenario-specific demo trả lời: nó làm được gì với bài toán, workflow và constraint của tôi. The first creates interest, only the second creates confidence. Loại đầu tạo hứng thú, chỉ loại thứ hai tạo niềm tin."
+          },
+          {
+            "id": "item-55",
+            "type": "list-item",
+            "accent": "blue",
+            "durationSec": 20,
+            "number": 1,
+            "total": 4,
+            "listTitle": "4 quyết định trước khi dựng demo",
+            "title": "Scenario selection",
+            "body": "Một workflow người mua nhận ra ngay: data shape quen thuộc, bước phê duyệt, edge case.",
+            "icon": "pin",
+            "narration": "Bốn quyết định trước khi dựng bất kỳ màn hình nào. Một, scenario selection: chọn một workflow người mua nhận ra ngay từ vận hành của họ, có data shape quen thuộc, bước phê duyệt và edge case. Sự quen thuộc thuyết phục hơn màn trình diễn bóng bẩy."
+          },
+          {
+            "id": "item-56",
+            "type": "list-item",
+            "accent": "red",
+            "durationSec": 19,
+            "number": 2,
+            "total": 4,
+            "listTitle": "4 quyết định trước khi dựng demo",
+            "title": "Limit placement",
+            "body": "Chủ động gọi tên một hai limit như scope boundary có chủ đích.",
+            "icon": "ban",
+            "narration": "Hai, limit placement: quyết định trước một hai giới hạn sẽ chỉ rõ, và đóng khung chúng như scope boundary có chủ đích. Người mua tự phát hiện giới hạn giữa buổi thì niềm tin sụt; bạn chủ động gọi tên thì đó là kỷ luật và trung thực."
+          },
+          {
+            "id": "item-57",
+            "type": "list-item",
+            "accent": "purple",
+            "durationSec": 18,
+            "number": 3,
+            "total": 4,
+            "listTitle": "4 quyết định trước khi dựng demo",
+            "title": "Sales team collaboration",
+            "body": "Cùng sales định hình narrative trước khi xây.",
+            "icon": "comment",
+            "narration": "Ba, phối hợp với sales team để định hình narrative. Họ biết người mua đã nói gì, bạn biết hệ thống làm được gì trong điều kiện production. Thiếu sales, demo trả lời câu không ai hỏi. Thiếu architect, demo dễ overpromise."
+          },
+          {
+            "id": "item-58",
+            "type": "list-item",
+            "accent": "green",
+            "durationSec": 19,
+            "number": 4,
+            "total": 4,
+            "listTitle": "4 quyết định trước khi dựng demo",
+            "title": "Data preparation",
+            "body": "Dữ liệu giống của người mua về cấu trúc và volume; regulated thì anonymized.",
+            "icon": "doc",
+            "narration": "Bốn, data preparation: dùng dữ liệu giống của người mua về cấu trúc và volume. Với người mua thuộc ngành quản lý chặt, dùng anonymized data nhưng giữ đúng constraint cấu trúc. Khi dữ liệu trông giống hệt của họ, demo tự thuyết phục."
+          },
+          {
+            "id": "cta-59",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 7.5,
+            "hideCaptions": true,
+            "questionLines": [
+              "Demo gần nhất",
+              "của bạn là",
+              "loại nào?"
+            ],
+            "commentPrompt": "Comment nhé 👇",
+            "narration": "Demo gần nhất của bạn là capabilities demo hay scenario-specific demo? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M4 · 03.4 · Limit placement, joint scoping & objections",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m4-present-tradeoff-stakeholders-act",
+      "config": {
+        "id": "m4-03-4",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-60",
+            "type": "title-hook",
+            "accent": "red",
+            "durationSec": 14.5,
+            "kicker": "Gọi tên điểm yếu",
+            "lines": [
+              "\"Hệ thống này",
+              "kém ở",
+              "điểm nào?\""
+            ],
+            "highlight": [
+              "điểm nào?\""
+            ],
+            "icon": "alert",
+            "narration": "Hãy tưởng tượng người mua hỏi: hệ thống này xử lý kém ở điểm nào? Trả lời mơ hồ thì niềm tin tụt ngay. Trả lời rõ và có phạm vi, người mua thấy kỷ luật chứ không thấy phòng thủ."
+          },
+          {
+            "id": "check-61",
+            "type": "checklist",
+            "accent": "amber",
+            "durationSec": 19,
+            "eyebrow": "Chuẩn bị một limit",
+            "title": "Tự hỏi trước buổi demo",
+            "items": [
+              "What is the limit?",
+              "Why does it exist?",
+              "Điều gì xảy ra nếu use case cần vượt qua nó?"
+            ],
+            "narration": "Chuẩn bị bằng ba câu: giới hạn đó là gì, vì sao nó tồn tại, và chuyện gì xảy ra nếu use case cần vượt qua nó. Trong healthcare, financial services và public sector, a clear boundary often signals rigor, while a deflection signals risk."
+          },
+          {
+            "id": "cards-62",
+            "type": "info-cards",
+            "accent": "blue",
+            "durationSec": 26,
+            "eyebrow": "Mang gì vào joint scoping",
+            "cards": [
+              {
+                "icon": "doc",
+                "title": "Requirements & constraints",
+                "subtitle": "Kết quả discovery: use case, workflow, data condition",
+                "accent": "blue"
+              },
+              {
+                "icon": "frame",
+                "title": "Candidate architecture",
+                "subtitle": "Pattern ứng viên kèm tradeoff",
+                "accent": "purple"
+              },
+              {
+                "icon": "comment",
+                "title": "Open questions",
+                "subtitle": "Danh sách ngắn câu cần chuyên gia sâu",
+                "accent": "green"
+              }
+            ],
+            "narration": "Joint scoping với đội Applied AI cũng thuộc Partner Track. Buổi scoping tốt không phải nơi tìm hiểu điều cơ bản lần đầu, mà để tinh chỉnh lựa chọn và kiểm chứng assumption. Hãy mang ba thứ: tài liệu requirement và constraint từ discovery, candidate architecture kèm tradeoff, và danh sách ngắn các câu hỏi mở cần chuyên gia."
+          },
+          {
+            "id": "car-63",
+            "type": "carousel",
+            "accent": "blue",
+            "durationSec": 26.5,
+            "eyebrow": "3 nhóm technical objection",
+            "slides": [
+              {
+                "title": "Capability",
+                "text": "Hệ thống có làm được việc đó không?",
+                "icon": "robot"
+              },
+              {
+                "title": "Governance & compliance",
+                "text": "Có đáng tin, kiểm soát và audit được không?",
+                "icon": "grad"
+              },
+              {
+                "title": "Design-choice",
+                "text": "Sao chọn cách này? — giải thích tradeoff + cái giá của phương án thay thế.",
+                "icon": "bulb"
+              }
+            ],
+            "narration": "Technical objection thường rơi vào ba nhóm. Capability: hệ thống có làm được không. Governance và compliance: có đáng tin, kiểm soát và audit được không. Design-choice: vì sao chọn cách này. Với nhóm cuối, hãy giải thích tradeoff và cái giá của phương án thay thế, dùng đúng translation structure như lúc trình bày tradeoff ban đầu."
+          },
+          {
+            "id": "cta-64",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 6,
+            "hideCaptions": true,
+            "questionLines": [
+              "Objection nào",
+              "bạn hay",
+              "gặp nhất?"
+            ],
+            "commentPrompt": "Comment nhé 👇",
+            "narration": "Trong ba nhóm objection, bạn hay gặp nhóm nào nhất? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M4 · 03.5 · Watch-out: duyệt nhưng không phải informed choice",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m4-watch-out-approval-not-informed-choice",
+      "config": {
+        "id": "m4-03-5",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-65",
+            "type": "title-hook",
+            "accent": "red",
+            "durationSec": 14,
+            "kicker": "Watch-out",
+            "lines": [
+              "Cả phòng",
+              "gật đầu.",
+              "Đó là cái bẫy"
+            ],
+            "highlight": [
+              "Đó là cái bẫy"
+            ],
+            "icon": "alert",
+            "narration": "Stakeholder gật đầu cuối buổi trình bày tradeoff, trông như đã hiểu trọn vẹn. Bài trình bày đầy đủ, chính xác, cả phòng thấy đồng thuận. Chính cảm giác đó là cái bẫy."
+          },
+          {
+            "id": "chat-66",
+            "type": "chat",
+            "accent": "red",
+            "durationSec": 23.5,
+            "contactName": "Pre-production review",
+            "messages": [
+              {
+                "from": "me",
+                "text": "Đề xuất larger context window, giữ toàn bộ tài liệu chính sách trong mọi call."
+              },
+              {
+                "from": "them",
+                "text": "Cost per call thế nào?"
+              },
+              {
+                "from": "me",
+                "text": "Khoảng 4 cent mỗi lượt. Prompt caching có thể kéo phần input tĩnh xuống."
+              },
+              {
+                "from": "them",
+                "text": "Ổn, duyệt. Giữ cho đơn giản."
+              }
+            ],
+            "narration": "Architect đề xuất larger context window để tài liệu chính sách luôn nằm trong mọi call, tránh dựng retrieval layer. CTO hỏi: cost per call thế nào? Architect trả lời chính xác: khoảng bốn cent mỗi lượt, và prompt caching có thể kéo phần input tĩnh xuống. CTO: ổn, duyệt, cứ giữ cho đơn giản."
+          },
+          {
+            "id": "quote-67",
+            "type": "quote",
+            "accent": "amber",
+            "durationSec": 23,
+            "text": "Tôi phê duyệt một hướng đi, chứ không phải một con số.",
+            "author": "CTO",
+            "role": "sáu tuần sau, nhìn hoá đơn production",
+            "narration": "Sáu tuần sau, hoá đơn production về. CTO viết: I approved a direction, not a number. Không ai nói bốn cent nhân với volume của chúng ta là một khoản chi hàng tháng năm chữ số. Nếu tài liệu là tĩnh, sao không bật caching? Và nếu đã xây quanh full-context, chi phí unwinding là bao nhiêu?"
+          },
+          {
+            "id": "cmp-68",
+            "type": "split-compare",
+            "accent": "green",
+            "durationSec": 33,
+            "title": "Vấn đề cốt lõi",
+            "top": {
+              "label": "Gain + per-call cost",
+              "text": "Trả lời đúng câu được hỏi"
+            },
+            "bottom": {
+              "label": "Gain + give up + reversal cost",
+              "text": "Nói rõ chuyện gì xảy ra khi gặp production volume và phải đảo ngược"
+            },
+            "narration": "Bài trình bày đã nói gain là sự đơn giản, và trả lời đúng chi phí mỗi call. Cái nó chưa bao giờ nói là reversal cost: chuyện gì xảy ra khi lựa chọn này gặp production volume, và phải đảo ngược sau khi hệ thống đã xây quanh nó. Thêm nữa, caching chỉ được nhắc, không thực sự bật. Stakeholder duyệt mà không hiểu reversal cost thì chưa phải informed choice. Luôn gọi tên đủ ba yếu tố, nhất là khi thiết kế trông đơn giản."
+          },
+          {
+            "id": "cta-69",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 8,
+            "hideCaptions": true,
+            "questionLines": [
+              "Bạn từng gặp",
+              "false alignment",
+              "chưa?"
+            ],
+            "commentPrompt": "Kể nhé 👇",
+            "narration": "Bạn đã từng gặp false alignment, tức duyệt trong phòng họp rồi rút lại sau, chưa? Kể nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M4 · 03.6 · Bài tập: đề xuất phương án",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m4-recommend-the-option",
+      "config": {
+        "id": "m4-03-6",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-70",
+            "type": "title-hook",
+            "accent": "amber",
+            "durationSec": 16,
+            "kicker": "Thử ngay",
+            "lines": [
+              "3 phương án.",
+              "1 đúng,",
+              "1 thiếu một vế"
+            ],
+            "highlight": [
+              "1 thiếu một vế"
+            ],
+            "icon": "eye",
+            "narration": "Thử ngay. Một công ty bảo hiểm cỡ trung muốn Claude soạn adjuster response cho câu hỏi của người mua bảo hiểm. Quy trình chịu quy định cấp bang kèm audit-trail obligation. Volume cao và ổn định."
+          },
+          {
+            "id": "car-71",
+            "type": "carousel",
+            "accent": "blue",
+            "durationSec": 34,
+            "eyebrow": "Ba phương án",
+            "slides": [
+              {
+                "title": "A",
+                "text": "Workflow pattern + per-interaction logging. Gain: full audit trail, quality gate. Give up: chút latency. Reversal: nhỏ.",
+                "icon": "doc"
+              },
+              {
+                "title": "B",
+                "text": "Workflow pattern bỏ logging lấy lower latency. Gain: nhanh hơn. Give up: per-interaction audit detail.",
+                "icon": "bpm"
+              },
+              {
+                "title": "C",
+                "text": "Single augmented call, không logging, không human gate — rẻ nhất.",
+                "icon": "ban"
+              }
+            ],
+            "narration": "Phương án A: workflow pattern có per-interaction logging. Gain: full audit trail và quality gate trước khi gửi. Give up: một chút latency do logging. Reversal: nhỏ, logging tinh chỉnh được mà không thiết kế lại. Phương án B: workflow pattern bỏ logging để lấy latency thấp hơn. Gain: phản hồi nhanh hơn. Give up: audit detail theo từng lượt. Phương án C: một single augmented call, không logging, không human gate, chọn vì rẻ nhất."
+          },
+          {
+            "id": "quiz-72",
+            "type": "quiz",
+            "accent": "amber",
+            "durationSec": 19,
+            "label": "Phần 1",
+            "question": "Nên đề xuất phương án nào cho quy trình bảo hiểm có audit-trail obligation?",
+            "options": [
+              "A — per-interaction logging, full audit trail",
+              "B — bỏ logging lấy lower latency",
+              "C — không logging, không human gate"
+            ],
+            "answerIndex": 0,
+            "explanation": "C vi phạm trực tiếp audit-trail; B mất audit detail.",
+            "revealAtSec": 11.8,
+            "narration": "Nên đề xuất phương án nào? Dừng video và chọn nhé. Đáp án là A. Phương án C vi phạm trực tiếp constraint audit trail và chất lượng. Phương án B làm mất audit detail theo từng lượt, mà đó là thứ quy trình bắt buộc phải có."
+          },
+          {
+            "id": "quiz-73",
+            "type": "quiz",
+            "accent": "amber",
+            "durationSec": 23.5,
+            "label": "Phần 2",
+            "question": "Phần trình bày phương án B thiếu yếu tố nào?",
+            "options": [
+              "Điều B đạt được",
+              "Điều B từ bỏ",
+              "Reversal cost — cái giá khôi phục logging khi thiết kế đã dựa vào latency thấp"
+            ],
+            "answerIndex": 2,
+            "explanation": "B chỉ nêu gain và give up; vế đảo ngược vắng mặt.",
+            "revealAtSec": 14.6,
+            "narration": "Phần trình bày phương án B thiếu yếu tố nào? Dừng video và chọn nhé. Đáp án là reversal cost: cái giá để khôi phục logging sau khi thiết kế đã phụ thuộc vào mức latency thấp đó. B chỉ nêu gain và give up. Trong audit-trail workflow, đây chính là thứ người thẩm định sẽ hỏi đầu tiên."
+          },
+          {
+            "id": "cta-74",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 6,
+            "hideCaptions": true,
+            "questionLines": [
+              "Bạn có",
+              "chọn đúng",
+              "cả hai phần?"
+            ],
+            "commentPrompt": "Comment A–C 👇",
+            "narration": "Bạn có chọn đúng cả hai phần không? Comment đáp án của bạn nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M4 · 04.1 · Feedback loop: lớp quyết định trên observability",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m4-feedback-loop-and-sla",
+      "config": {
+        "id": "m4-04-1",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-75",
+            "type": "title-hook",
+            "accent": "amber",
+            "durationSec": 20.5,
+            "kicker": "Drift",
+            "lines": [
+              "Không gì sập.",
+              "Chất lượng",
+              "mòn dần"
+            ],
+            "highlight": [
+              "mòn dần"
+            ],
+            "icon": "bpm",
+            "narration": "Một trợ lý chăm sóc khách hàng ra mắt rất tốt. Theo thời gian, hành vi sử dụng đổi, prompt kiểu mới xuất hiện, câu hỏi phức tạp hơn. Không có gì sập đổ đột ngột, và chính điều đó làm drift khó phát hiện. Quality erodes gradually rather than all at once."
+          },
+          {
+            "id": "cmp-76",
+            "type": "split-compare",
+            "accent": "green",
+            "durationSec": 21,
+            "title": "Observability vs feedback loop",
+            "top": {
+              "label": "Observability là đủ",
+              "text": "Có latency, error rate, eval score, usage pattern trên dashboard"
+            },
+            "bottom": {
+              "label": "Feedback loop ở trên observability",
+              "text": "Lớp phán đoán: tín hiệu nào quan trọng, ai làm gì"
+            },
+            "narration": "Observability cho bạn nguyên liệu thô: latency, error rate, eval score, usage pattern. Nhưng một tín hiệu chưa phải quyết định. Một spike có thể chỉ là noise, một tín hiệu khác lại chỉ ra vấn đề thật. Feedback loop là decision layer nằm phía trên observability."
+          },
+          {
+            "id": "flow-77",
+            "type": "timeline",
+            "accent": "blue",
+            "durationSec": 24,
+            "title": "5 bước của feedback loop",
+            "events": [
+              {
+                "year": "01",
+                "title": "Signals",
+                "text": "Hệ thống đang cho thấy điều gì?"
+              },
+              {
+                "year": "02",
+                "title": "Triage",
+                "text": "Gì cần xử lý ngay, gì chờ được?"
+              },
+              {
+                "year": "03",
+                "title": "Decide",
+                "text": "Engineering sửa, stakeholder review, hay không làm gì?"
+              },
+              {
+                "year": "04",
+                "title": "Act",
+                "text": "Remediation, guardrail update hay escalation?"
+              },
+              {
+                "year": "05",
+                "title": "Review",
+                "text": "Phản ứng có hiệu quả không, có cần chỉnh rule?"
+              }
+            ],
+            "narration": "Feedback loop trả lời năm câu. Signals: hệ thống đang cho thấy gì. Triage: gì cần xử lý ngay, gì có thể chờ. Decide: cần đội kỹ thuật sửa, cần stakeholder review, hay không cần làm gì. Act: remediation, guardrail update hay escalation. Review: phản ứng đó có hiệu quả không, và rule có cần chỉnh không."
+          },
+          {
+            "id": "quote-78",
+            "type": "quote",
+            "accent": "blue",
+            "durationSec": 18.5,
+            "text": "Cảm biến báo tàu nào trễ. Vẫn phải có người quyết định làm gì.",
+            "author": "Phòng điều độ nhà ga",
+            "role": "measurable khác manageable",
+            "narration": "Hình dung phòng điều độ nhà ga. Cảm biến báo đoàn tàu nào trễ, nhưng vẫn phải có người quyết định trễ đó nhỏ hay lớn, có báo hành khách không, có đổi lịch không. Chính lớp phán đoán đó biến hệ thống từ measurable thành manageable."
+          },
+          {
+            "id": "cta-79",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 8.5,
+            "hideCaptions": true,
+            "questionLines": [
+              "Ai trong team",
+              "quyết định",
+              "tín hiệu nào quan trọng?"
+            ],
+            "commentPrompt": "Comment nhé 👇",
+            "narration": "Trong team bạn, ai là người quyết định tín hiệu nào đáng quan tâm? Hay chưa ai cả? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M4 · 04.2 · SLA: 3 điều và ngưỡng có nguồn gốc",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m4-feedback-loop-and-sla",
+      "config": {
+        "id": "m4-04-2",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-80",
+            "type": "title-hook",
+            "accent": "blue",
+            "durationSec": 9,
+            "kicker": "SLA",
+            "lines": [
+              "Ngưỡng",
+              "không bao giờ",
+              "được tuỳ tiện"
+            ],
+            "highlight": [
+              "được tuỳ tiện"
+            ],
+            "icon": "bell",
+            "narration": "Khi feedback loop xác định một vấn đề là quan trọng, SLA định nghĩa điều gì xảy ra khi nó vượt ranh giới."
+          },
+          {
+            "id": "check-81",
+            "type": "checklist",
+            "accent": "blue",
+            "durationSec": 10.5,
+            "eyebrow": "Một SLA gọi tên",
+            "title": "3 điều",
+            "items": [
+              "What are we measuring?",
+              "What counts as a breach?",
+              "What happens when a breach occurs?"
+            ],
+            "narration": "SLA là một cam kết làm rõ ba điều: chúng ta đo cái gì, cái gì được tính là breach, và chuyện gì xảy ra khi breach xảy ra."
+          },
+          {
+            "id": "cards-82",
+            "type": "info-cards",
+            "accent": "blue",
+            "durationSec": 28,
+            "eyebrow": "Ngưỡng phải truy về nguồn hữu hình",
+            "cards": [
+              {
+                "icon": "bpm",
+                "title": "Latency",
+                "subtitle": "Kỳ vọng trải nghiệm người dùng đã xác định",
+                "accent": "blue"
+              },
+              {
+                "icon": "bell",
+                "title": "Availability",
+                "subtitle": "Mức độ sống còn với doanh nghiệp",
+                "accent": "purple"
+              },
+              {
+                "icon": "star",
+                "title": "Quality",
+                "subtitle": "Eval results và acceptance criteria",
+                "accent": "green"
+              }
+            ],
+            "narration": "Threshold không bao giờ được tuỳ tiện. Latency phản ánh kỳ vọng trải nghiệm người dùng đã xác định từ trước. Availability phản ánh mức độ sống còn của bản triển khai với doanh nghiệp. Quality phản ánh eval results và acceptance criteria. Nếu con số không gắn được với một trong ba nguồn này, rất có thể đó chỉ là mục tiêu ai đó chọn vì nghe hợp lý."
+          },
+          {
+            "id": "stat-83",
+            "type": "big-stat",
+            "accent": "red",
+            "durationSec": 19,
+            "eyebrow": "Kỳ vọng dễ vỡ nhất: Cost",
+            "value": "10–100",
+            "suffix": "×",
+            "label": "Production volume so với pilot",
+            "context": "Một hai bậc độ lớn",
+            "decimals": 0,
+            "narration": "Kỳ vọng hay bị phá vỡ nhất sau ra mắt là cost. Production volume thường lớn hơn pilot từ một tới hai bậc độ lớn, tức mười tới một trăm lần. Một mức chi phí trông không đáng kể lúc POC thành khoản chi hàng tháng năm chữ số ở quy mô thật."
+          },
+          {
+            "id": "check-84",
+            "type": "checklist",
+            "accent": "green",
+            "durationSec": 16.5,
+            "eyebrow": "Đón đầu trước hoá đơn đầu tiên",
+            "title": "Đưa cho stakeholder",
+            "items": [
+              "Consumption forecast ở production volume",
+              "Spend control: caching, model tiering, budget alerts",
+              "Câu chuyện model tiering"
+            ],
+            "narration": "Hãy đón đầu: đưa cho stakeholder consumption forecast ở production volume, định vị spend control như caching, model tiering và budget alerts, cùng câu chuyện model tiering, tất cả trước hoá đơn đầu tiên."
+          },
+          {
+            "id": "cta-85",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 7.5,
+            "hideCaptions": true,
+            "questionLines": [
+              "SLA của bạn",
+              "có truy được",
+              "về nguồn không?"
+            ],
+            "commentPrompt": "Comment nhé 👇",
+            "narration": "Các ngưỡng SLA hệ thống bạn đang dùng có truy được về nguồn nào không? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M4 · 04.3 · Governance table & review theo lịch",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m4-feedback-loop-and-sla",
+      "config": {
+        "id": "m4-04-3",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-86",
+            "type": "title-hook",
+            "accent": "purple",
+            "durationSec": 14,
+            "kicker": "Regulated",
+            "lines": [
+              "Có những review",
+              "phải chạy",
+              "dù không có sự cố"
+            ],
+            "highlight": [
+              "dù không có sự cố"
+            ],
+            "icon": "grad",
+            "narration": "Observability ghi lại chuyện đã xảy ra, feedback loop quyết định làm gì với nó. Nhưng trong regulated deployment, some reviews must happen even when nothing has gone wrong."
+          },
+          {
+            "id": "flow-87",
+            "type": "timeline",
+            "accent": "blue",
+            "durationSec": 27.5,
+            "title": "Một dòng governance table",
+            "events": [
+              {
+                "year": "01",
+                "title": "Signal",
+                "text": "Tín hiệu: eval drift, cost, data residency…"
+              },
+              {
+                "year": "02",
+                "title": "Trigger",
+                "text": "Ngưỡng hoặc lịch định kỳ"
+              },
+              {
+                "year": "03",
+                "title": "Owner",
+                "text": "Người chịu trách nhiệm phản hồi"
+              },
+              {
+                "year": "04",
+                "title": "Action",
+                "text": "Hành động bắt buộc + regulatory checkpoint"
+              }
+            ],
+            "narration": "Hãy xây một governance table ánh xạ mỗi signal tới trigger, owner, hành động của architect, và bất kỳ regulatory checkpoint nào. Một quy trình y tế có nghĩa vụ tài liệu hoá có thể yêu cầu audit đầu ra theo lịch, kể cả khi mọi chỉ số đều xanh. Những dòng đó phải tồn tại trước ngày launch. Đây là cơ chế biến chính sách thành vận hành thường nhật."
+          },
+          {
+            "id": "cmp-88",
+            "type": "split-compare",
+            "accent": "green",
+            "durationSec": 24,
+            "title": "Rủi ro lớn nhất",
+            "top": {
+              "label": "Checkpoint chưa nối trigger",
+              "text": "Vi phạm tiêu chuẩn kéo dài hàng tuần tới khi review định kỳ bắt được"
+            },
+            "bottom": {
+              "label": "Checkpoint có trigger, owner",
+              "text": "Review theo lịch và theo ngưỡng đều có dòng trong bảng trước launch"
+            },
+            "narration": "Kiểu thất bại lớn nhất là a compliance checkpoint that was never wired to a trigger. Một vi phạm tiêu chuẩn đã văn bản hoá kéo dài hàng tuần trước khi một đợt review định kỳ phát hiện. Feedback loop tốn công duy trì, nhưng vẫn rẻ hơn phát hiện suy giảm ở buổi review quý, khi mọi dashboard đều xanh."
+          },
+          {
+            "id": "quiz-89",
+            "type": "quiz",
+            "accent": "amber",
+            "durationSec": 23,
+            "label": "Kiểm tra nhanh",
+            "question": "Vì sao regulated deployment cần review chạy theo lịch, không chỉ theo ngưỡng?",
+            "options": [
+              "Vì review chỉ chạy sau khi hệ thống sập hoàn toàn",
+              "Vì một số review bắt buộc dù không có sự cố; checkpoint không nối trigger thì vi phạm kéo dài hàng tuần",
+              "Vì dashboard observability tự cấp phê duyệt pháp lý"
+            ],
+            "answerIndex": 1,
+            "explanation": "Review theo lịch là nghĩa vụ, không phụ thuộc chỉ số.",
+            "revealAtSec": 14.3,
+            "narration": "Vì sao regulated deployment cần review chạy theo lịch? Dừng video và chọn nhé. Đáp án là phương án hai. Một số review là nghĩa vụ bắt buộc kể cả khi không có sự cố. Nếu compliance checkpoint không được nối với trigger, vi phạm có thể kéo dài hàng tuần trước khi bị phát hiện."
+          },
+          {
+            "id": "cta-90",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 8,
+            "hideCaptions": true,
+            "questionLines": [
+              "Bảng của bạn",
+              "có dòng",
+              "chạy theo lịch chưa?"
+            ],
+            "commentPrompt": "Comment nhé 👇",
+            "narration": "Governance table của bạn đã có dòng nào chạy theo lịch, không chờ ngưỡng chưa? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M4 · 04.4 · Watch-out: observability thay luôn feedback loop",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m4-watch-out-observability-replaced-feedback-loop",
+      "config": {
+        "id": "m4-04-4",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-91",
+            "type": "title-hook",
+            "accent": "red",
+            "durationSec": 15.5,
+            "kicker": "Watch-out",
+            "lines": [
+              "Dashboard chạy.",
+              "Alert đủ.",
+              "Không ai quyết"
+            ],
+            "highlight": [
+              "Không ai quyết"
+            ],
+            "icon": "alert",
+            "narration": "Architect đã xây xong một observability stack bài bản: dashboard chạy thật, alert cấu hình xong, dữ liệu đổ về liên tục. Rất dễ kết luận phần phản hồi với stakeholder cũng đã được bao phủ."
+          },
+          {
+            "id": "flow-92",
+            "type": "timeline",
+            "accent": "blue",
+            "durationSec": 33,
+            "title": "90 ngày alert log",
+            "events": [
+              {
+                "year": "01",
+                "title": "Tuần 1–3",
+                "text": "Eval ở baseline, latency và cost nominal. Launch review tuần 1"
+              },
+              {
+                "year": "02",
+                "title": "Tuần 4–7",
+                "text": "Eval score giảm dần, error rate đi ngang → không hard alert nào. Không có review"
+              },
+              {
+                "year": "03",
+                "title": "Tuần 8–12",
+                "text": "Stakeholder: đầu ra \"less useful lately\". Quarterly review tuần 12 mới phát hiện"
+              }
+            ],
+            "narration": "Đặt alert log chín mươi ngày cạnh lịch review với stakeholder. Tuần một tới ba: eval score ở baseline, latency và cost bình thường, có launch review tuần một. Tuần bốn tới bảy: eval score trôi xuống từng tuần, nhưng error rate đi ngang nên không có hard alert nào. Không có buổi review nào. Tuần tám tới mười hai: stakeholder phàn nàn đầu ra less useful lately, và tới quarterly review tuần mười hai vấn đề mới lộ ra."
+          },
+          {
+            "id": "stat-93",
+            "type": "big-stat",
+            "accent": "red",
+            "durationSec": 17,
+            "eyebrow": "Phát hiện muộn",
+            "value": "7",
+            "suffix": "tuần",
+            "label": "Muộn hơn so với thiết kế",
+            "context": "Quality-drift trigger lẽ ra kích hoạt ở tuần 5",
+            "decimals": 0,
+            "narration": "Một quality-drift trigger lẽ ra đã escalate lên architect review ở tuần năm, rồi chuyển sang stakeholder review khi chẩn đoán xác nhận có drift. Feedback loop theo thiết kế đã bắt được vấn đề sớm hơn bảy tuần."
+          },
+          {
+            "id": "cmp-94",
+            "type": "split-compare",
+            "accent": "green",
+            "durationSec": 26,
+            "title": "Monitoring ≠ feedback loop",
+            "top": {
+              "label": "Dashboard",
+              "text": "Thu thập và hiển thị signal"
+            },
+            "bottom": {
+              "label": "Feedback loop",
+              "text": "Map mỗi signal tới trigger, owner và required action — cả slow drift lẫn hard failure"
+            },
+            "narration": "Mọi tín hiệu đều đã có sẵn. Thứ còn thiếu là decision layer: không có governance rule nào map một slow quality drift tới review trigger. A dashboard collects and displays signals. A feedback loop maps each signal to a trigger, an owner, and a required action. Cách sửa: governance table phủ cả slow drift lẫn hard failure."
+          },
+          {
+            "id": "cta-95",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 8.5,
+            "hideCaptions": true,
+            "questionLines": [
+              "Hệ thống của bạn",
+              "có trigger cho",
+              "slow drift không?"
+            ],
+            "commentPrompt": "Comment nhé 👇",
+            "narration": "Hệ thống của bạn có trigger nào bắt được slow drift, hay chỉ có alert cho hard failure? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M4 · 04.5 · Bài tập: triage production signals",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m4-triage-the-production-signals",
+      "config": {
+        "id": "m4-04-5",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-96",
+            "type": "title-hook",
+            "accent": "amber",
+            "durationSec": 16.5,
+            "kicker": "Thử ngay",
+            "lines": [
+              "9 tín hiệu.",
+              "4 thùng.",
+              "Bạn xếp sao?"
+            ],
+            "highlight": [
+              "Bạn xếp sao?"
+            ],
+            "icon": "eye",
+            "narration": "Thử ngay. Chín tín hiệu từ một bản triển khai production. Xếp mỗi tín hiệu vào một trong bốn nhóm: internal monitoring, architect review, stakeholder review, hoặc noise. Dừng video và tự xếp trước nhé."
+          },
+          {
+            "id": "tier-97",
+            "type": "tier-list",
+            "accent": "blue",
+            "durationSec": 23,
+            "title": "Monitoring & noise",
+            "tiers": [
+              "Internal monitoring",
+              "Noise"
+            ],
+            "items": [
+              {
+                "label": "p99 latency +40ms, vẫn trong budget",
+                "tier": "Internal monitoring"
+              },
+              {
+                "label": "Token tăng theo đợt traffic mùa vụ đã biết",
+                "tier": "Internal monitoring"
+              },
+              {
+                "label": "Malformed request từ client có lỗi đã biết",
+                "tier": "Noise"
+              },
+              {
+                "label": "Batch job 2 giờ sáng retry một lần rồi thành công",
+                "tier": "Noise"
+              }
+            ],
+            "narration": "Đáp án phần một. p99 latency nhích lên bốn mươi mili giây nhưng vẫn trong budget: internal monitoring. Token tăng cùng đợt traffic mùa vụ đã biết: internal monitoring. Một malformed request từ client có lỗi đã biết: noise. Batch job lúc hai giờ sáng retry một lần rồi thành công: noise."
+          },
+          {
+            "id": "tier-98",
+            "type": "tier-list",
+            "accent": "amber",
+            "durationSec": 29,
+            "title": "Cần review",
+            "tiers": [
+              "Architect review",
+              "Stakeholder review"
+            ],
+            "items": [
+              {
+                "label": "Eval score giảm ba tuần liên tiếp",
+                "tier": "Architect review"
+              },
+              {
+                "label": "Prompt template mới phát hành, error rate đi ngang",
+                "tier": "Architect review"
+              },
+              {
+                "label": "Cost mỗi lượt vượt budget threshold đã thống nhất",
+                "tier": "Stakeholder review"
+              },
+              {
+                "label": "Đến hạn xác nhận data residency theo lịch",
+                "tier": "Stakeholder review"
+              },
+              {
+                "label": "Đến hạn quarterly output audit",
+                "tier": "Stakeholder review"
+              }
+            ],
+            "narration": "Phần hai. Eval score giảm ba tuần liên tiếp: architect review. Prompt template mới vừa phát hành mà error rate đi ngang: architect review, vì error rate không nói gì về chất lượng. Cost mỗi lượt vượt budget threshold đã thống nhất: stakeholder review. Đến hạn xác nhận data residency theo lịch: stakeholder review. Đến hạn quarterly output audit: stakeholder review."
+          },
+          {
+            "id": "quote-99",
+            "type": "quote",
+            "accent": "green",
+            "durationSec": 17.5,
+            "text": "Tín hiệu có làm đổi một quyết định thuộc trách nhiệm của ai đó không?",
+            "author": "Phép thử ranh giới",
+            "role": "không thì là monitoring hoặc noise",
+            "narration": "Lỗi hay gặp nằm ở ranh giới giữa tín hiệu chỉ cần theo dõi và tín hiệu cần escalate. Hãy hỏi: tín hiệu này có làm thay đổi một quyết định thuộc trách nhiệm của ai đó không? Nếu không, nó thuộc monitoring hoặc noise."
+          },
+          {
+            "id": "cta-100",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 6,
+            "hideCaptions": true,
+            "questionLines": [
+              "Bạn xếp đúng",
+              "mấy trên",
+              "chín tín hiệu?"
+            ],
+            "commentPrompt": "Comment điểm 👇",
+            "narration": "Bạn xếp đúng mấy trên chín tín hiệu? Comment điểm của bạn nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M4 · 05.1 · Documentation phục vụ 3 người đọc",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m4-documentation-for-handoff-and-audit",
+      "config": {
+        "id": "m4-05-1",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-101",
+            "type": "title-hook",
+            "accent": "purple",
+            "durationSec": 11,
+            "kicker": "Documentation",
+            "lines": [
+              "Feedback loop",
+              "giữ hệ thống khoẻ.",
+              "Tài liệu giữ nó sau khi bạn đi"
+            ],
+            "highlight": [
+              "sau khi bạn đi"
+            ],
+            "icon": "doc",
+            "narration": "Feedback loop giữ hệ thống khoẻ trong lúc bạn vận hành nó. Documentation mới là thứ giữ hệ thống chạy trơn tru sau khi bạn rời đi."
+          },
+          {
+            "id": "cards-102",
+            "type": "info-cards",
+            "accent": "blue",
+            "durationSec": 27,
+            "eyebrow": "3 nhóm người đọc",
+            "cards": [
+              {
+                "icon": "wrench",
+                "title": "Handoff recipient",
+                "subtitle": "Kỹ sư tiếp quản thứ họ chưa từng xây",
+                "accent": "blue"
+              },
+              {
+                "icon": "grad",
+                "title": "Compliance reviewer",
+                "subtitle": "Tìm bằng chứng control đang chạy, có owner",
+                "accent": "amber"
+              },
+              {
+                "icon": "bookmark",
+                "title": "Returning architect",
+                "subtitle": "Chính bạn, nhiều tháng sau",
+                "accent": "green"
+              }
+            ],
+            "narration": "Tài liệu kiến trúc phục vụ ba nhóm người đọc. Handoff recipient, kỹ sư tiếp quản một bản triển khai họ chưa từng tham gia xây. Compliance reviewer, đến sau và tìm bằng chứng một control cụ thể đang chạy và có người chịu trách nhiệm. Và returning architect, có khi chính là bạn, quay lại nhiều tháng sau. Chỉ phục vụ một nhóm là chưa đầy đủ."
+          },
+          {
+            "id": "item-103",
+            "type": "list-item",
+            "accent": "blue",
+            "durationSec": 23,
+            "number": 1,
+            "total": 3,
+            "listTitle": "Mỗi người đọc cần gì",
+            "title": "Handoff recipient: rejected alternatives",
+            "body": "Quyết định + phương án bị loại + lý do loại. Thiếu chúng, người kế nhiệm đảo ngược quyết định đúng vì lý do sai.",
+            "icon": "wrench",
+            "narration": "Với handoff recipient, tài liệu phải ghi quyết định đã đưa ra, các rejected alternatives và lý do loại từng cái. Thiếu phương án bị loại, người không có mặt trong phòng sẽ đảo ngược một quyết định đúng vì lý do sai, hoặc bảo vệ một quyết định sai vì không biết nó giải quyết tradeoff nào."
+          },
+          {
+            "id": "item-104",
+            "type": "list-item",
+            "accent": "amber",
+            "durationSec": 20,
+            "number": 2,
+            "total": 3,
+            "listTitle": "Mỗi người đọc cần gì",
+            "title": "Compliance reviewer: evidence, không phải assertion",
+            "body": "Obligation → technical control → owner → evidence artifact.",
+            "icon": "grad",
+            "narration": "Với compliance reviewer, evidence quan trọng hơn assertion. Tài liệu phải chứa từng regulatory obligation, technical control đáp ứng nó, owner của control, và evidence artifact chứng minh control đang thật sự chạy. Đó chính là control register."
+          },
+          {
+            "id": "item-105",
+            "type": "list-item",
+            "accent": "green",
+            "durationSec": 17,
+            "number": 3,
+            "total": 3,
+            "listTitle": "Mỗi người đọc cần gì",
+            "title": "Returning architect: tự tra cứu được",
+            "body": "Quyết định có ngày; assumption gắn nhãn assumption; open item có owner.",
+            "icon": "bookmark",
+            "narration": "Với returning architect, tài liệu phải tự đứng vững, không cần họp tóm tắt lại. Quyết định có ghi ngày. Assumptions are explicitly labeled as assumptions rather than embedded as facts. Các open item có owner."
+          },
+          {
+            "id": "cta-106",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 8,
+            "hideCaptions": true,
+            "questionLines": [
+              "Tài liệu của bạn",
+              "đang phục vụ",
+              "mấy người đọc?"
+            ],
+            "commentPrompt": "Comment 1–3 👇",
+            "narration": "Tài liệu dự án hiện tại của bạn đang phục vụ được mấy trong ba nhóm người đọc? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M4 · 05.2 · Documentation completeness checklist",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m4-documentation-for-handoff-and-audit",
+      "config": {
+        "id": "m4-05-2",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-107",
+            "type": "title-hook",
+            "accent": "blue",
+            "durationSec": 12,
+            "kicker": "Phép thử",
+            "lines": [
+              "Người không",
+              "có mặt trong phòng",
+              "sửa an toàn được không?"
+            ],
+            "highlight": [
+              "sửa an toàn được không?"
+            ],
+            "icon": "eye",
+            "narration": "Phép thử độ đầy đủ: một architect có năng lực nhưng không có mặt trong phòng, đọc xong tài liệu, có thực hiện được một thay đổi an toàn không?"
+          },
+          {
+            "id": "tier-108",
+            "type": "tier-list",
+            "accent": "purple",
+            "durationSec": 35.5,
+            "title": "6 trường và người đọc chính",
+            "tiers": [
+              "Handoff",
+              "Handoff + returning",
+              "Compliance",
+              "Cả ba"
+            ],
+            "items": [
+              {
+                "label": "Decision, kèm ngày chốt",
+                "tier": "Cả ba"
+              },
+              {
+                "label": "Rejected alternatives",
+                "tier": "Handoff"
+              },
+              {
+                "label": "Tradeoff named: gains, costs, reversal",
+                "tier": "Handoff + returning"
+              },
+              {
+                "label": "Owner",
+                "tier": "Compliance"
+              },
+              {
+                "label": "Evidence artifact",
+                "tier": "Compliance"
+              },
+              {
+                "label": "Audit-ready status",
+                "tier": "Compliance"
+              }
+            ],
+            "narration": "Sáu trường trong completeness checklist. Decision, kèm ngày chốt: phục vụ cả ba người đọc. Rejected alternatives: handoff recipient. Tradeoff named, gồm gains, costs và reversal: handoff recipient và returning architect. Owner: compliance reviewer, và cả handoff recipient. Evidence artifact, thứ chứng minh control đang thật sự chạy: compliance reviewer. Audit-ready status, bằng chứng đã cập nhật và đủ điều kiện thẩm định chưa: compliance reviewer."
+          },
+          {
+            "id": "cmp-109",
+            "type": "split-compare",
+            "accent": "green",
+            "durationSec": 22.5,
+            "title": "Kỷ luật cốt lõi",
+            "top": {
+              "label": "Ghi CÁI GÌ",
+              "text": "Sơ đồ, danh sách component — đủ với người trong cuộc"
+            },
+            "bottom": {
+              "label": "Ghi TẠI SAO",
+              "text": "Rationale + assumption gắn nhãn assumption"
+            },
+            "narration": "Kỷ luật ở đây là ghi lại tại sao, không chỉ cái gì, và gắn nhãn assumption đúng là assumption. Điều này rất dễ bỏ qua vì mạch lập luận nghe hiển nhiên với chính người đã trải qua. Viết rationale lúc thiết kế tốn thời gian, nhưng tái dựng nó từ chuỗi email về sau thì đắt hơn nhiều."
+          },
+          {
+            "id": "quote-110",
+            "type": "quote",
+            "accent": "red",
+            "durationSec": 16,
+            "text": "Người kế nhiệm đảo ngược một load-bearing decision vì rationale chưa từng được viết ra.",
+            "author": "Thất bại đắt giá",
+            "role": "vô tình mở lại vi phạm đã được giải quyết",
+            "narration": "Thất bại đắt giá nhất là a successor who reverses a load-bearing decision because the rationale was never documented. Họ vô tình đưa trở lại một vi phạm constraint mà thiết kế ban đầu đã giải quyết."
+          },
+          {
+            "id": "cta-111",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 7,
+            "hideCaptions": true,
+            "questionLines": [
+              "Trường nào",
+              "bạn hay",
+              "bỏ trống?"
+            ],
+            "commentPrompt": "Comment nhé 👇",
+            "narration": "Trong sáu trường này, trường nào tài liệu của bạn hay bỏ trống nhất? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M4 · 05.3 · Watch-out: rationale chỉ nằm trong đầu architect",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m4-watch-out-rationale-lived-in-architects-head",
+      "config": {
+        "id": "m4-05-3",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-112",
+            "type": "title-hook",
+            "accent": "red",
+            "durationSec": 15,
+            "kicker": "Watch-out",
+            "lines": [
+              "Đã thuộc lòng",
+              "thì viết ra",
+              "làm gì?"
+            ],
+            "highlight": [
+              "làm gì?"
+            ],
+            "icon": "alert",
+            "narration": "Architect có mặt ở mọi quyết định nắm hết lập luận phía sau. Viết ra có vẻ thừa khi bạn đã thuộc lòng, và luôn có việc gấp hơn. That is exactly how the rationale leaves with the person."
+          },
+          {
+            "id": "flow-113",
+            "type": "timeline",
+            "accent": "blue",
+            "durationSec": 35,
+            "title": "Postmortem: dịch vụ tài chính",
+            "events": [
+              {
+                "year": "01",
+                "title": "Launch",
+                "text": "Context strategy có chủ đích giữ dữ liệu in-region. Tài liệu: một sơ đồ"
+              },
+              {
+                "year": "02",
+                "title": "Handoff",
+                "text": "Architect rời đi tuần 12. Chỉ có sơ đồ, không rejected alternative, không rationale"
+              },
+              {
+                "year": "03",
+                "title": "Change",
+                "text": "Người thay thế gặp vấn đề hiệu năng, đổi context strategy"
+              },
+              {
+                "year": "04",
+                "title": "Failure",
+                "text": "Mẫu xử lý dữ liệu mới phá vỡ data-residency rule"
+              }
+            ],
+            "narration": "Một dự án dịch vụ tài chính cỡ trung. Lúc launch, architect thiết kế một context strategy có chủ đích để giữ dữ liệu quản lý chặt ở in-region. Tài liệu chỉ có một sơ đồ kiến trúc. Tuần mười hai, architect rời đi, không buổi thiết kế nào được ghi lại. Người thay thế gặp sự cố hiệu năng và đổi context strategy để sửa. Kết quả: một mẫu xử lý dữ liệu phá vỡ data-residency rule. Lý do thiết kế cũ tránh mẫu đó chỉ tồn tại trong đầu người đã đi."
+          },
+          {
+            "id": "cmp-114",
+            "type": "split-compare",
+            "accent": "green",
+            "durationSec": 30.5,
+            "title": "Sơ đồ nói gì?",
+            "top": {
+              "label": "What the system is",
+              "text": "Hệ thống LÀ gì — người thay thế vẫn hành động hợp lý"
+            },
+            "bottom": {
+              "label": "Why it was that way",
+              "text": "Lựa chọn cũ là load-bearing cho compliance"
+            },
+            "narration": "Người thay thế hoàn toàn có năng lực và hành động hợp lý với thông tin họ có. The diagram told them what the system was, not why it was that way. Context strategy cũ là lựa chọn load-bearing cho data residency. Một thiết kế thiếu rationale là một thiết kế không thể thay đổi an toàn. Ghi lại quyết định, phương án bị loại và tradeoff đã giải quyết. Không viết ra, nó rời đi cùng bạn."
+          },
+          {
+            "id": "cta-115",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 8.5,
+            "hideCaptions": true,
+            "questionLines": [
+              "Quyết định nào",
+              "chỉ có trong đầu",
+              "bạn lúc này?"
+            ],
+            "commentPrompt": "Comment nhé 👇",
+            "narration": "Có quyết định quan trọng nào trong dự án hiện tại mà lý do chỉ nằm trong đầu bạn không? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M4 · 05.4 · Bài tập: đặt documentation artifact",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m4-place-the-documentation-artifacts",
+      "config": {
+        "id": "m4-05-4",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-116",
+            "type": "title-hook",
+            "accent": "amber",
+            "durationSec": 19,
+            "kicker": "Thử ngay",
+            "lines": [
+              "2 trục.",
+              "4 ô.",
+              "6 artifact"
+            ],
+            "highlight": [
+              "6 artifact"
+            ],
+            "icon": "frame",
+            "narration": "Thử ngay. Một trục chạy từ phục vụ handoff recipient tới phục vụ compliance reviewer. Trục kia chạy từ documents intention, ý định thiết kế, tới documents evidence, bằng chứng. Đặt sáu artifact vào bốn ô. Dừng video và tự đặt trước nhé."
+          },
+          {
+            "id": "check-117",
+            "type": "checklist",
+            "accent": "blue",
+            "durationSec": 15.5,
+            "eyebrow": "Hai câu hỏi cho mỗi thẻ",
+            "title": "Trước khi đặt",
+            "items": [
+              "Ai dựa vào nó nhiều nhất: handoff recipient hay compliance reviewer?",
+              "Nó thể hiện điều định xây (intention) hay chứng minh điều đã làm (evidence)?"
+            ],
+            "narration": "Với mỗi thẻ, hỏi hai câu. Ai dựa vào nó nhiều nhất, handoff recipient hay compliance reviewer? Và nó thể hiện điều bạn định xây, tức intention, hay chứng minh điều bạn đã làm, tức evidence?"
+          },
+          {
+            "id": "tier-118",
+            "type": "tier-list",
+            "accent": "amber",
+            "durationSec": 20,
+            "title": "Đáp án",
+            "tiers": [
+              "Handoff · Intention",
+              "Compliance · Intention",
+              "Handoff · Evidence",
+              "Compliance · Evidence"
+            ],
+            "items": [
+              {
+                "label": "Architecture diagram",
+                "tier": "Handoff · Intention"
+              },
+              {
+                "label": "Decision log with rationale",
+                "tier": "Handoff · Intention"
+              },
+              {
+                "label": "Assumption register",
+                "tier": "Compliance · Intention"
+              },
+              {
+                "label": "Deployment runbook",
+                "tier": "Handoff · Evidence"
+              },
+              {
+                "label": "Control register with evidence links",
+                "tier": "Compliance · Evidence"
+              },
+              {
+                "label": "Test-result summary",
+                "tier": "Compliance · Evidence"
+              }
+            ],
+            "narration": "Đáp án. Architecture diagram và decision log with rationale: handoff, intention. Assumption register: compliance, intention. Deployment runbook: handoff, evidence. Control register with evidence links và test-result summary: compliance, evidence."
+          },
+          {
+            "id": "quiz-119",
+            "type": "quiz",
+            "accent": "amber",
+            "durationSec": 24,
+            "label": "Kiểm tra nhanh",
+            "question": "Vì sao rejected alternatives quan trọng với người nhận bàn giao?",
+            "options": [
+              "Vì chúng làm tài liệu dày hơn cho auditor",
+              "Thiếu chúng, người kế nhiệm có thể đảo ngược quyết định đúng vì lý do sai",
+              "Vì chúng thay thế được control register"
+            ],
+            "answerIndex": 1,
+            "explanation": "Rejected alternatives cho biết quyết định giải quyết tradeoff nào.",
+            "revealAtSec": 14.9,
+            "narration": "Vì sao rejected alternatives quan trọng với người nhận bàn giao? Dừng video và chọn nhé. Đáp án là phương án hai. Thiếu phương án bị loại và lý do loại, người kế nhiệm có thể đảo ngược quyết định đúng vì lý do sai, hoặc bảo vệ quyết định sai vì không biết nó giải quyết tradeoff nào."
+          },
+          {
+            "id": "cta-120",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 5,
+            "hideCaptions": true,
+            "questionLines": [
+              "Bạn đặt đúng",
+              "mấy trên",
+              "sáu thẻ?"
+            ],
+            "commentPrompt": "Comment điểm 👇",
+            "narration": "Bạn đặt đúng mấy trên sáu artifact? Comment điểm nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M4 · 06.1 · Entry point selection trong bức tranh production",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m4-entry-point-selection-outcome-document",
+      "config": {
+        "id": "m4-06-1",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-121",
+            "type": "title-hook",
+            "accent": "blue",
+            "durationSec": 18,
+            "kicker": "Entry point",
+            "lines": [
+              "Không chỉ",
+              "qua bộ lọc compliance.",
+              "Mà chạy tốt nhất"
+            ],
+            "highlight": [
+              "Mà chạy tốt nhất"
+            ],
+            "icon": "pin",
+            "narration": "Module trước, chọn deployment route là một bộ lọc sơ bộ về entry point và compliance. Giờ câu hỏi đổi: tuyến nào vận hành tốt nhất trên cả ba chiều latency, cost và compliance, trong một hệ thống đa nền tảng đang chạy thật."
+          },
+          {
+            "id": "item-122",
+            "type": "list-item",
+            "accent": "blue",
+            "durationSec": 18.5,
+            "number": 1,
+            "total": 4,
+            "listTitle": "Deployment entry-point matrix",
+            "title": "Direct Anthropic API",
+            "body": "Tính năng mới nhất sớm nhất, ít hop nhất. Mặc định, trừ khi procurement hoặc residency chỉ hướng khác.",
+            "icon": "spark",
+            "narration": "Direct Anthropic API: có tính năng mới nhất sớm nhất, với fewest additional hops. Compliance là mặc định vững nhưng cần xác nhận phạm vi theo cấu hình. Dùng làm mặc định, trừ khi procurement hoặc data residency chỉ hướng khác."
+          },
+          {
+            "id": "item-123",
+            "type": "list-item",
+            "accent": "amber",
+            "durationSec": 18,
+            "number": 2,
+            "total": 4,
+            "listTitle": "Deployment entry-point matrix",
+            "title": "AWS Bedrock",
+            "body": "Region-configurable, có thể trễ tính năng. Hợp đối tác chuẩn hoá trên AWS cần in-region execution.",
+            "icon": "toolbox",
+            "narration": "AWS Bedrock: region-configurable, có thể trễ tính năng so với direct. Phù hợp procurement trọng tâm AWS và quy định khu vực, khi được cấu hình tường minh. Chọn khi đối tác chuẩn hoá trên AWS và cần in-region execution."
+          },
+          {
+            "id": "item-124",
+            "type": "list-item",
+            "accent": "green",
+            "durationSec": 14,
+            "number": 3,
+            "total": 4,
+            "listTitle": "Deployment entry-point matrix",
+            "title": "GCP Vertex AI",
+            "body": "Region-configurable, có thể trễ tính năng. Hợp đối tác chuẩn hoá trên GCP, mua qua Vertex.",
+            "icon": "toolbox",
+            "narration": "GCP Vertex AI: cũng region-configurable và có thể trễ tính năng. Phù hợp procurement trọng tâm GCP. Chọn khi đối tác chuẩn hoá trên GCP và có lộ trình mua sắm qua Vertex."
+          },
+          {
+            "id": "item-125",
+            "type": "list-item",
+            "accent": "purple",
+            "durationSec": 26.5,
+            "number": 4,
+            "total": 4,
+            "listTitle": "Deployment entry-point matrix",
+            "title": "Microsoft Foundry",
+            "body": "Hosted-on-Azure chạy trong Azure của đối tác; hosted-on-Anthropic đi về hạ tầng Anthropic. Kiểm chứng residency theo từng tuyến.",
+            "icon": "alert",
+            "narration": "Microsoft Foundry: tuỳ hình thức hosting. Model hosted-on-Azure chạy inference ngay trong Azure của đối tác. Model hosted-on-Anthropic route về hạ tầng Anthropic. Verify residency and coverage per route, and do not assume from the platform name. Năng lực entry point luôn thay đổi, hãy kiểm chứng lại trên tài liệu chính thức lúc xây."
+          },
+          {
+            "id": "cta-126",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 6,
+            "hideCaptions": true,
+            "questionLines": [
+              "Hệ thống của bạn",
+              "đang dùng",
+              "entry point nào?"
+            ],
+            "commentPrompt": "Comment nhé 👇",
+            "narration": "Hệ thống của bạn đang dùng entry point nào, và vì sao? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M4 · 06.2 · Multi-entry-point & entry-point-responsibility map",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m4-entry-point-selection-outcome-document",
+      "config": {
+        "id": "m4-06-2",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-127",
+            "type": "title-hook",
+            "accent": "amber",
+            "durationSec": 9.5,
+            "kicker": "Đa nền tảng",
+            "lines": [
+              "Mỗi ranh giới",
+              "entry point",
+              "là một điểm tích hợp"
+            ],
+            "highlight": [
+              "là một điểm tích hợp"
+            ],
+            "icon": "wrench",
+            "narration": "Một bản triển khai trải trên hơn một entry point sẽ gặp một nhóm vấn đề mà hệ thống đơn điểm không bao giờ gặp."
+          },
+          {
+            "id": "cards-128",
+            "type": "info-cards",
+            "accent": "blue",
+            "durationSec": 25.5,
+            "eyebrow": "3 vấn đề cross-platform",
+            "cards": [
+              {
+                "icon": "code",
+                "title": "Model identifier strings",
+                "subtitle": "Khác nhau giữa các tuyến",
+                "accent": "blue"
+              },
+              {
+                "icon": "bell",
+                "title": "Feature availability",
+                "subtitle": "Tuyến qua cloud provider có thể trễ",
+                "accent": "amber"
+              },
+              {
+                "icon": "pin",
+                "title": "Regional availability",
+                "subtitle": "Phải cấu hình tường minh; global endpoint mặc định phá residency",
+                "accent": "red"
+              }
+            ],
+            "narration": "Ba vấn đề. Model identifier strings khác nhau giữa các tuyến. Feature availability trên tuyến qua cloud service provider có thể trễ so với direct API. Regional availability trên Bedrock và Vertex cần cấu hình tường minh. Defaulting to a global endpoint is the common pattern that breaks a data-residency requirement."
+          },
+          {
+            "id": "car-129",
+            "type": "carousel",
+            "accent": "blue",
+            "durationSec": 23,
+            "eyebrow": "Một workflow doanh nghiệp thường gặp",
+            "slides": [
+              {
+                "title": "API",
+                "text": "Back-end inference",
+                "icon": "code"
+              },
+              {
+                "title": "Claude Code",
+                "text": "Tác vụ phụ kỹ thuật",
+                "icon": "laptop"
+              },
+              {
+                "title": "Bedrock endpoint",
+                "text": "Luồng dữ liệu regulated",
+                "icon": "grad"
+              }
+            ],
+            "narration": "Ở quy mô doanh nghiệp, một workflow dùng API cho back-end inference, Claude Code cho tác vụ phụ kỹ thuật, và Bedrock endpoint cho luồng dữ liệu regulated là chuyện bình thường. Mỗi ranh giới entry point là một điểm tích hợp riêng, với authentication, logging và failure-mode profile riêng."
+          },
+          {
+            "id": "cmp-130",
+            "type": "split-compare",
+            "accent": "green",
+            "durationSec": 22,
+            "title": "Lỗi multi-entry-point phổ biến nhất",
+            "top": {
+              "label": "Routing logic không ghi lại",
+              "text": "Entry point chọn cho việc này dần gánh thêm việc khác"
+            },
+            "bottom": {
+              "label": "Entry-point-responsibility map",
+              "text": "Ghi rõ entry point nào làm tác vụ nào và vì sao — trước dòng code tích hợp đầu tiên"
+            },
+            "narration": "Lỗi phổ biến nhất: an entry point chosen for one task gradually taking on another because the routing logic was never documented. Cách phòng: một entry-point-responsibility map, ghi rõ entry point nào xử lý tác vụ nào và vì sao, có trước khi viết dòng code tích hợp đầu tiên."
+          },
+          {
+            "id": "quiz-131",
+            "type": "quiz",
+            "accent": "amber",
+            "durationSec": 19,
+            "label": "Kiểm tra nhanh",
+            "question": "Mẫu cấu hình nào hay phá vỡ data residency khi dùng Bedrock hoặc Vertex?",
+            "options": [
+              "Bật prompt caching cho tài liệu chính sách tĩnh",
+              "Để mặc định global endpoint thay vì cấu hình regional tường minh",
+              "Khớp model identifier string theo từng tuyến"
+            ],
+            "answerIndex": 1,
+            "explanation": "Regional availability phải được cấu hình tường minh.",
+            "revealAtSec": 11.8,
+            "narration": "Mẫu cấu hình nào hay phá vỡ data residency? Dừng video và chọn nhé. Đáp án là để mặc định global endpoint thay vì cấu hình regional availability tường minh. Đây là a default configuration that quietly breaks data residency."
+          },
+          {
+            "id": "cta-132",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 7.5,
+            "hideCaptions": true,
+            "questionLines": [
+              "Bạn có",
+              "responsibility map",
+              "chưa?"
+            ],
+            "commentPrompt": "Comment nhé 👇",
+            "narration": "Hệ thống đa nền tảng của bạn đã có entry-point-responsibility map chưa? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M4 · 06.3 · Outcome document: 6 trường",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m4-entry-point-selection-outcome-document",
+      "config": {
+        "id": "m4-06-3",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-133",
+            "type": "title-hook",
+            "accent": "green",
+            "durationSec": 10,
+            "kicker": "Outcome document",
+            "lines": [
+              "Làm giá trị",
+              "rõ ràng với người",
+              "không xây nó"
+            ],
+            "highlight": [
+              "không xây nó"
+            ],
+            "icon": "star",
+            "narration": "Customer outcome documentation là artifact giúp những người không tham gia xây hiểu rõ giá trị của bản triển khai."
+          },
+          {
+            "id": "cards-134",
+            "type": "info-cards",
+            "accent": "blue",
+            "durationSec": 16,
+            "eyebrow": "Trường 1–3",
+            "cards": [
+              {
+                "icon": "frame",
+                "title": "Use case + scope boundary",
+                "subtitle": "Làm gì, và KHÔNG làm gì",
+                "accent": "blue"
+              },
+              {
+                "icon": "bookmark",
+                "title": "Metric before",
+                "subtitle": "Business metric trước triển khai",
+                "accent": "amber"
+              },
+              {
+                "icon": "star",
+                "title": "Metric after",
+                "subtitle": "Cùng metric, cùng định nghĩa",
+                "accent": "green"
+              }
+            ],
+            "narration": "Outcome document có sáu trường. Use case kèm scope boundary: làm gì và không làm gì. Metric before: business metric trước triển khai. Metric after: cùng metric đó, đo bằng cùng một định nghĩa."
+          },
+          {
+            "id": "cards-135",
+            "type": "info-cards",
+            "accent": "blue",
+            "durationSec": 19,
+            "eyebrow": "Trường 4–6",
+            "cards": [
+              {
+                "icon": "grad",
+                "title": "Control in place",
+                "subtitle": "Làm so sánh auditable, không phải lời khẳng định",
+                "accent": "purple"
+              },
+              {
+                "icon": "eye",
+                "title": "Measurement owner",
+                "subtitle": "Ai đo tiếp sau khi dự án đóng",
+                "accent": "red"
+              },
+              {
+                "icon": "spark",
+                "title": "Reuse potential",
+                "subtitle": "Pattern sang khách hàng khác (Partner Track)",
+                "accent": "blue"
+              }
+            ],
+            "narration": "Control in place: thứ làm phép so sánh trước sau trở nên auditable thay vì chỉ là lời khẳng định. Measurement owner: người đo tiếp sau khi dự án đóng. Và reuse potential, thuộc Partner Track: pattern chuyển sang khách hàng khác như IP."
+          },
+          {
+            "id": "cmp-136",
+            "type": "split-compare",
+            "accent": "green",
+            "durationSec": 15,
+            "title": "Cái gì làm nên outcome document?",
+            "top": {
+              "label": "Technical metrics",
+              "text": "Volume, latency, error rate — chứng minh hệ thống chạy"
+            },
+            "bottom": {
+              "label": "Business before/after + control",
+              "text": "Chứng minh hệ thống đã thay đổi điều gì"
+            },
+            "narration": "The technical metrics alone do not make this document. Chính kết quả kinh doanh trước sau, cùng control làm nó auditable và ghi chú reuse, mới biến tài liệu thành tài sản dùng lại được."
+          },
+          {
+            "id": "quote-137",
+            "type": "quote",
+            "accent": "red",
+            "durationSec": 21.5,
+            "text": "Lệch residency chặn cutover; tài liệu chỉ có chỉ số kỹ thuật không biện minh được việc mở rộng.",
+            "author": "Cost · Complexity · Risk",
+            "role": "rẻ lúc làm, cực đắt lúc sửa",
+            "narration": "Chọn sai nền tảng hay viết outcome document sơ sài thì lúc làm rất rẻ, nhưng sửa lại cực đắt. Residency mismatch có thể chặn production cutover. Còn một tài liệu chỉ có chỉ số kỹ thuật thì sponsor không thể mang trình CFO, vì nó chưa từng ghi nhận giá trị kinh doanh."
+          },
+          {
+            "id": "cta-138",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 6.5,
+            "hideCaptions": true,
+            "questionLines": [
+              "Bạn có",
+              "metric before",
+              "chưa?"
+            ],
+            "commentPrompt": "Comment nhé 👇",
+            "narration": "Dự án của bạn đã ghi metric before trước khi triển khai chưa? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M4 · 06.4 · Watch-out: outcome document đo nhầm thứ",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m4-watch-out-outcome-document-measured-wrong-thing",
+      "config": {
+        "id": "m4-06-4",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-139",
+            "type": "title-hook",
+            "accent": "red",
+            "durationSec": 12.5,
+            "kicker": "Watch-out",
+            "lines": [
+              "\"Nó chạy.",
+              "Nhưng nó đã làm gì",
+              "cho chúng ta?\""
+            ],
+            "highlight": [
+              "cho chúng ta?\""
+            ],
+            "icon": "alert",
+            "narration": "Bản triển khai chạy tốt trong controlled rollout, có đủ dữ liệu. Lúc khép dự án, viết nhanh outcome document từ các chỉ số sẵn có nghe như nước đi đúng."
+          },
+          {
+            "id": "chat-140",
+            "type": "chat",
+            "accent": "red",
+            "durationSec": 32.5,
+            "contactName": "Gặp CFO xin mở rộng",
+            "messages": [
+              {
+                "from": "me",
+                "text": "Bốn mươi nghìn request mỗi tháng, latency trung bình dưới 2 giây, error rate dưới 0,5%."
+              },
+              {
+                "from": "them",
+                "text": "Chừng đó chỉ cho tôi biết nó chạy. Nó đã làm được gì cho chúng ta?"
+              },
+              {
+                "from": "them",
+                "text": "Thời gian xử lý bồi thường trước là bao nhiêu, giờ là bao nhiêu?"
+              }
+            ],
+            "narration": "Architect viết outcome document từ chỉ số dễ xuất nhất của observability stack: request volume, average latency, error rate. Sponsor mang tới CFO xin mở rộng. Bốn mươi nghìn request mỗi tháng, latency trung bình dưới hai giây, error rate dưới nửa phần trăm. CFO đáp: that tells me it runs. What did it do for us? Thời gian xử lý bồi thường trước đây bao nhiêu, bây giờ bao nhiêu? Sponsor không có gì để chỉ ra."
+          },
+          {
+            "id": "cmp-141",
+            "type": "split-compare",
+            "accent": "green",
+            "durationSec": 26,
+            "title": "Điều gì đã đổ vỡ",
+            "top": {
+              "label": "Đo hệ thống chạy tốt",
+              "text": "Volume, latency, error rate — có thật nhưng không phải business outcome"
+            },
+            "bottom": {
+              "label": "Đo điều hệ thống đã thay đổi",
+              "text": "Before/after trên claim processing time + control auditable"
+            },
+            "narration": "The document measured that the system worked, but it didn't measure what it changed. Volume, latency, error rate đều có thật và đáng theo dõi, nhưng không cái nào là business outcome. Thứ lẽ ra cần là before và after trên business metric mục tiêu, ở đây là thời gian xử lý bồi thường, kèm control làm phép so sánh auditable."
+          },
+          {
+            "id": "check-142",
+            "type": "checklist",
+            "accent": "green",
+            "durationSec": 23.5,
+            "eyebrow": "Cách sửa",
+            "title": "Ngay từ đầu dự án",
+            "items": [
+              "Ghi before metric trước khi triển khai",
+              "Gọi tên control làm phép so sánh auditable",
+              "Thêm reuse note"
+            ],
+            "narration": "Chỉ số dễ xuất hiếm khi là thứ biện minh cho chi phí. Observability cho bạn chỉ số kỹ thuật miễn phí, nhưng outcome document phục vụ một người đọc khác: sponsor phải giải trình lên cấp trên. Cách sửa: ghi before metric ngay từ đầu, gọi tên control làm phép so sánh auditable, và thêm reuse note."
+          },
+          {
+            "id": "cta-143",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 7.5,
+            "hideCaptions": true,
+            "questionLines": [
+              "CFO của bạn",
+              "sẽ hỏi",
+              "con số nào?"
+            ],
+            "commentPrompt": "Comment nhé 👇",
+            "narration": "Nếu CFO của bạn hỏi hệ thống AI đã làm được gì, bạn sẽ đưa con số nào? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M4 · 07.1 · Tổng hợp: mạng lưới y tế đa nền tảng — đề bài",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m4-cumulative-regulated-multi-platform-deployment",
+      "config": {
+        "id": "m4-07-1",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-144",
+            "type": "title-hook",
+            "accent": "purple",
+            "durationSec": 19.5,
+            "kicker": "Bài tập tổng hợp",
+            "lines": [
+              "2 bang.",
+              "2 cloud.",
+              "7 quyết định"
+            ],
+            "highlight": [
+              "7 quyết định"
+            ],
+            "icon": "grad",
+            "narration": "Bài tập tổng hợp của Module 4. Một mạng lưới y tế khu vực có health-privacy obligation đang triển khai clinical documentation assistant trên hai nền tảng cloud. Architect ban đầu sắp bàn giao, còn CFO đang đòi bằng chứng giá trị kinh doanh."
+          },
+          {
+            "id": "car-145",
+            "type": "carousel",
+            "accent": "blue",
+            "durationSec": 27,
+            "eyebrow": "Đề bài",
+            "slides": [
+              {
+                "title": "Quy trình",
+                "text": "Điều dưỡng dictation; trợ lý soạn structured clinical note.",
+                "icon": "mic"
+              },
+              {
+                "title": "Cổng bắt buộc",
+                "text": "Licensed clinician duyệt mọi note trước khi vào hồ sơ.",
+                "icon": "eye"
+              },
+              {
+                "title": "Nghĩa vụ",
+                "text": "Health-privacy + audit trail + data residency, xuyên hai bang.",
+                "icon": "grad"
+              },
+              {
+                "title": "Bối cảnh",
+                "text": "Đối tác chuẩn hoá trên AWS; tuần thứ tư sau ra mắt.",
+                "icon": "pin"
+              }
+            ],
+            "narration": "Đề bài. Mạng lưới vận hành xuyên hai bang. Điều dưỡng dictation tương tác với bệnh nhân, trợ lý soạn structured clinical note. Một licensed clinician phải duyệt mọi note trước khi vào hồ sơ. Bản triển khai mang health-privacy obligation, kèm audit trail và data residency. Đối tác chuẩn hoá trên AWS, và hiện là tuần thứ tư sau ra mắt."
+          },
+          {
+            "id": "flow-146",
+            "type": "timeline",
+            "accent": "blue",
+            "durationSec": 25.5,
+            "title": "Quyết định 1–4",
+            "events": [
+              {
+                "year": "01",
+                "title": "1 · Discovery",
+                "text": "Must-prove constraint lớn nhất"
+              },
+              {
+                "year": "02",
+                "title": "2 · Tradeoff",
+                "text": "Cắt logging lấy latency — đủ 3 yếu tố"
+              },
+              {
+                "year": "03",
+                "title": "3 · Feedback loop",
+                "text": "Dòng governance cho audit theo lịch"
+              },
+              {
+                "year": "04",
+                "title": "4 · Documentation",
+                "text": "Decision row chịu lực + rejected alternative"
+              }
+            ],
+            "narration": "Bảy quyết định đi đúng vòng đời. Một, discovery: must-prove constraint nào định hình kiến trúc nhiều nhất. Hai, tradeoff: cắt logging lấy latency, đóng khung đủ ba yếu tố. Ba, feedback loop: một dòng governance table cho đợt audit theo lịch. Bốn, documentation: decision row nào chịu lực, đi kèm rejected alternative nào."
+          },
+          {
+            "id": "flow-147",
+            "type": "timeline",
+            "accent": "blue",
+            "durationSec": 14,
+            "title": "Quyết định 5–7",
+            "events": [
+              {
+                "year": "01",
+                "title": "5 · Entry point",
+                "text": "Primary và secondary"
+              },
+              {
+                "year": "02",
+                "title": "6 · Outcome document",
+                "text": "Before/after + auditable control"
+              },
+              {
+                "year": "03",
+                "title": "7 · Phase gate",
+                "text": "Cổng đã thoả chưa?"
+              }
+            ],
+            "narration": "Năm, entry point chính và phụ. Sáu, outcome document: before và after cùng auditable control. Bảy, phase gate đã thoả chưa. Dừng video, tự trả lời trước khi xem đáp án mẫu."
+          },
+          {
+            "id": "cta-148",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 10,
+            "hideCaptions": true,
+            "questionLines": [
+              "Bạn đã có",
+              "đủ 7 câu trả lời",
+              "chưa?"
+            ],
+            "commentPrompt": "Comment nhé 👇",
+            "narration": "Dừng lại và viết bảy câu trả lời của bạn trước. Video tiếp theo là đáp án mẫu. Comment quyết định bạn thấy khó nhất nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M4 · 07.2 · Đáp án mẫu: discovery → feedback loop",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m4-cumulative-regulated-multi-platform-deployment",
+      "config": {
+        "id": "m4-07-2",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-149",
+            "type": "title-hook",
+            "accent": "green",
+            "durationSec": 4,
+            "kicker": "Đáp án mẫu · 1–4",
+            "lines": [
+              "Constraint,",
+              "tradeoff, loop,",
+              "decision log"
+            ],
+            "highlight": [
+              "decision log"
+            ],
+            "icon": "bulb",
+            "narration": "Đáp án mẫu cho bốn quyết định đầu tiên."
+          },
+          {
+            "id": "cmp-150",
+            "type": "split-compare",
+            "accent": "green",
+            "durationSec": 23.5,
+            "title": "1 · Discovery",
+            "top": {
+              "label": "Latency là constraint lớn nhất",
+              "text": "Tối ưu tốc độ trước, tính compliance sau"
+            },
+            "bottom": {
+              "label": "Must-prove: health-privacy + audit trail",
+              "text": "Mỗi note do model tạo, đã được clinician duyệt, có auditable record truy về đúng lượt tương tác"
+            },
+            "narration": "Quyết định một. Must-prove constraint là health-privacy obligation kèm audit trail. Dòng requirement: mọi note do model tạo và đã được licensed clinician review phải có một auditable record, truy về đúng lượt tương tác. Assumption cần ghi: xác nhận phạm vi với compliance trước khi thiết kế."
+          },
+          {
+            "id": "car-151",
+            "type": "carousel",
+            "accent": "amber",
+            "durationSec": 27,
+            "eyebrow": "2 · Tradeoff: cắt logging lấy latency",
+            "slides": [
+              {
+                "title": "Gain",
+                "text": "Phản hồi nhanh hơn, workflow của clinician mượt hơn.",
+                "icon": "star"
+              },
+              {
+                "title": "Give up",
+                "text": "Per-interaction audit detail mà nghĩa vụ bắt buộc.",
+                "icon": "ban"
+              },
+              {
+                "title": "Reversal cost",
+                "text": "Thiết kế lại interaction layer; mọi khoảng trống là compliance exposure phải công bố và khắc phục.",
+                "icon": "alert"
+              }
+            ],
+            "narration": "Quyết định hai. Gain: phản hồi nhanh hơn, workflow của clinician mượt hơn. Give up: per-interaction audit detail, thứ nghĩa vụ bắt buộc phải có. Reversal cost: khi hệ thống đã xây quanh mức latency đó, khôi phục logging đòi thiết kế lại interaction layer, và mọi khoảng trống thời gian là compliance exposure phải disclosed and remediated."
+          },
+          {
+            "id": "flow-152",
+            "type": "timeline",
+            "accent": "blue",
+            "durationSec": 21,
+            "title": "3 · Một dòng governance table",
+            "events": [
+              {
+                "year": "01",
+                "title": "Signal",
+                "text": "Periodic output audit theo chuẩn tài liệu health-privacy"
+              },
+              {
+                "year": "02",
+                "title": "Trigger",
+                "text": "Theo lịch hàng quý — chạy bất kể eval score hay error rate"
+              },
+              {
+                "year": "03",
+                "title": "Owner",
+                "text": "Compliance lead"
+              },
+              {
+                "year": "04",
+                "title": "Action",
+                "text": "Stakeholder review + hồ sơ audit nộp compliance officer"
+              }
+            ],
+            "narration": "Quyết định ba. Signal: periodic output audit theo chuẩn tài liệu health-privacy. Trigger: theo lịch hàng quý, fires regardless of eval scores or error rates. Owner: compliance lead. Action: review cùng stakeholder, kèm hồ sơ audit nộp cho compliance officer."
+          },
+          {
+            "id": "cmp-153",
+            "type": "split-compare",
+            "accent": "green",
+            "durationSec": 27,
+            "title": "4 · Decision row chịu lực",
+            "top": {
+              "label": "Global Bedrock endpoint",
+              "text": "Rejected alternative: cấu hình đơn giản hơn"
+            },
+            "bottom": {
+              "label": "Explicit in-region execution qua Bedrock",
+              "text": "Tradeoff: setup đơn giản vs data-residency compliance"
+            },
+            "narration": "Quyết định bốn. Decision row: context strategy là explicit in-region execution qua Bedrock, không dùng global endpoint. Rejected alternative: global Bedrock endpoint cho cấu hình đơn giản hơn. Nếu thiếu dòng này, người kế nhiệm gặp sự cố hiệu năng sẽ quay về cấu hình global và làm vỡ data residency, giống hệt postmortem dịch vụ tài chính."
+          },
+          {
+            "id": "cta-154",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 6.5,
+            "hideCaptions": true,
+            "questionLines": [
+              "Bạn trả lời",
+              "đúng mấy",
+              "trên bốn?"
+            ],
+            "commentPrompt": "Comment điểm 👇",
+            "narration": "Bốn quyết định đầu, bạn trả lời khớp đáp án mẫu được mấy câu? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M4 · 07.3 · Đáp án mẫu: entry point → phase gate",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m4-cumulative-regulated-multi-platform-deployment",
+      "config": {
+        "id": "m4-07-3",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-155",
+            "type": "title-hook",
+            "accent": "green",
+            "durationSec": 3.5,
+            "kicker": "Đáp án mẫu · 5–7",
+            "lines": [
+              "Route,",
+              "outcome,",
+              "gate"
+            ],
+            "highlight": [
+              "gate"
+            ],
+            "icon": "bulb",
+            "narration": "Đáp án mẫu cho ba quyết định cuối."
+          },
+          {
+            "id": "cards-156",
+            "type": "info-cards",
+            "accent": "blue",
+            "durationSec": 33,
+            "eyebrow": "5 · Entry point",
+            "cards": [
+              {
+                "icon": "grad",
+                "title": "Primary: AWS Bedrock",
+                "subtitle": "Explicit in-region execution; kiểm chứng HIPAA BAA",
+                "accent": "blue"
+              },
+              {
+                "icon": "spark",
+                "title": "Secondary: Direct API",
+                "subtitle": "Back-end không regulated, cần tính năng mới",
+                "accent": "purple"
+              },
+              {
+                "icon": "wrench",
+                "title": "Configuration step",
+                "subtitle": "Đặt region parameter tường minh trong Bedrock client",
+                "accent": "amber"
+              }
+            ],
+            "narration": "Quyết định năm. Primary: AWS Bedrock, cấu hình explicit in-region execution, vì đối tác chuẩn hoá trên AWS và data residency chi phối. Kiểm chứng HIPAA BAA hoặc yêu cầu data sovereignty được cấu hình đó đáp ứng. Secondary: direct API cho tác vụ back-end không regulated, nơi tính năng mới quan trọng. Bước cấu hình: set the region parameter explicitly in the Bedrock client, đừng dựa vào default endpoint resolution."
+          },
+          {
+            "id": "check-157",
+            "type": "checklist",
+            "accent": "green",
+            "durationSec": 26,
+            "eyebrow": "6 · Outcome document",
+            "title": "Ba thành phần",
+            "items": [
+              "Before: thời gian trung bình từ dictation tới note được clinician duyệt",
+              "After: cùng metric, cùng định nghĩa đo",
+              "Auditable control: clinician-authorization log có timestamp"
+            ],
+            "narration": "Quyết định sáu. Before metric: thời gian trung bình từ lúc điều dưỡng dictation tới khi note được clinician duyệt, đo baseline trước triển khai. After metric: đúng chỉ số đó, cùng định nghĩa đo. Auditable control: clinician-authorization log, mỗi note có bản ghi phê duyệt gắn timestamp, nối clinician, note và lượt tương tác."
+          },
+          {
+            "id": "quiz-158",
+            "type": "quiz",
+            "accent": "amber",
+            "durationSec": 28,
+            "label": "7 · Phase gate",
+            "question": "Ở tuần thứ tư, outcome document đã đủ làm cổng cho quyết định mở rộng của CFO chưa?",
+            "options": [
+              "Rồi, bốn tuần dữ liệu latency và volume là đủ",
+              "Chưa: after metric cần đủ thời gian chạy; chỉ định owner, xác nhận log, hẹn mốc",
+              "Rồi, vì Bedrock đã cấu hình in-region"
+            ],
+            "answerIndex": 1,
+            "explanation": "The gate is not yet satisfied at week four.",
+            "revealAtSec": 17.4,
+            "narration": "Quyết định bảy. Outcome document đã đủ làm cổng cho quyết định mở rộng chưa? Dừng video và chọn nhé. Đáp án là chưa. Before metric đã có từ baseline, nhưng after metric cần đủ thời gian chạy thật sau triển khai. Hành động đúng: chỉ định measurement owner, xác nhận control đang ghi log đúng, và lên lịch hoàn thiện ở một mốc sau ra mắt."
+          },
+          {
+            "id": "cta-159",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 5,
+            "hideCaptions": true,
+            "questionLines": [
+              "Bạn có",
+              "trả lời \"chưa\"",
+              "ở câu bảy?"
+            ],
+            "commentPrompt": "Comment nhé 👇",
+            "narration": "Ở câu bảy, bạn có trả lời là chưa không? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M4 · 07.4 · Thuật ngữ Module 4: 6 cặp cần nắm chắc",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m4-glossary",
+      "config": {
+        "id": "m4-07-4",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-160",
+            "type": "title-hook",
+            "accent": "purple",
+            "durationSec": 10.5,
+            "kicker": "Thuật ngữ Module 4",
+            "lines": [
+              "Nghe quen.",
+              "Dùng đúng",
+              "chưa?"
+            ],
+            "highlight": [
+              "chưa?"
+            ],
+            "icon": "bookmark",
+            "narration": "Sáu cặp thuật ngữ của Module 4. Dùng chính xác chúng giúp bạn nói cùng ngôn ngữ với stakeholder, compliance và đội tiếp quản."
+          },
+          {
+            "id": "car-161",
+            "type": "carousel",
+            "accent": "blue",
+            "durationSec": 61,
+            "eyebrow": "Định nghĩa ngắn",
+            "slides": [
+              {
+                "title": "Requirement vs assumption",
+                "text": "Requirement truy về lời stakeholder; assumption là điều thiết kế coi là đúng mà chưa ai nói.",
+                "icon": "comment"
+              },
+              {
+                "title": "Translation vs translation table",
+                "text": "Translation: hỏi đến khi preference thành constraint testable. Table: một dòng mỗi phát hiện.",
+                "icon": "doc"
+              },
+              {
+                "title": "Tradeoff framing vs reversal cost",
+                "text": "Gain, give up, reversal cost; reversal cost là vế hay thiếu nhất.",
+                "icon": "bulb"
+              },
+              {
+                "title": "Feedback loop vs governance table",
+                "text": "Loop: signals → triage → decide → act → review. Table: signal, trigger, owner, action — có trước launch.",
+                "icon": "bell"
+              },
+              {
+                "title": "Decision log vs control register",
+                "text": "Decision log: quyết định + rejected alternatives + tradeoff. Register: obligation → control → owner → evidence.",
+                "icon": "bookmark"
+              },
+              {
+                "title": "Entry-point-responsibility map vs outcome document",
+                "text": "Map: entry point nào làm việc gì, vì sao. Outcome: before/after + auditable control.",
+                "icon": "star"
+              }
+            ],
+            "narration": "Requirement truy về điều stakeholder thật sự nói; assumption là điều thiết kế coi là đúng mà chưa ai nói, và assumption không nguồn gốc là nguy hiểm nhất. Translation là hỏi tiếp tới khi preference thành constraint testable và bounded; translation table là đầu ra, một dòng mỗi phát hiện. Tradeoff framing gồm gain, give up và reversal cost; reversal cost là vế hay thiếu nhất. Feedback loop là chuỗi signals, triage, decide, act, review; governance table là bảng signal, trigger, owner, action, phải có trước launch. Decision log ghi quyết định, rejected alternatives và tradeoff; control register ánh xạ obligation tới control, owner và evidence. Entry-point-responsibility map ghi entry point nào làm việc gì và vì sao; outcome document là before và after kèm auditable control."
+          },
+          {
+            "id": "quiz-162",
+            "type": "quiz",
+            "accent": "amber",
+            "durationSec": 17.5,
+            "label": "Kiểm tra nhanh",
+            "question": "Loại assumption nào nguy hiểm nhất?",
+            "options": [
+              "Assumption đã gắn nhãn kèm owner xác nhận",
+              "Assumption không có nguồn gốc, lồng vào như sự thật",
+              "Assumption đã được stakeholder xác nhận"
+            ],
+            "answerIndex": 1,
+            "explanation": "Không ai nhớ mình từng quyết định nó.",
+            "revealAtSec": 10.9,
+            "narration": "Loại assumption nào nguy hiểm nhất? Dừng video và chọn nhé. Đáp án là assumption không có nguồn gốc, lồng vào tài liệu như sự thật. Không ai nhớ mình đã từng quyết định nó, nên cũng không ai kiểm lại."
+          },
+          {
+            "id": "cta-163",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 5.5,
+            "hideCaptions": true,
+            "questionLines": [
+              "Cặp nào",
+              "bạn hay nhầm?"
+            ],
+            "commentPrompt": "Comment nhé 👇",
+            "narration": "Trong sáu cặp này, cặp nào bạn hay nhầm nhất? Comment nhé."
+          }
+        ]
+      }
+    },
+    {
+      "title": "M4 · 07.5 · Tổng kết Module 4: 5 nguyên tắc xuyên suốt",
+      "videoType": "shorts-youtube",
+      "output": "local",
+      "screen": "m4-recap",
+      "config": {
+        "id": "m4-07-5",
+        "theme": "midnight",
+        "transitionFrames": 10,
+        "scenes": [
+          {
+            "id": "hook-164",
+            "type": "title-hook",
+            "accent": "purple",
+            "durationSec": 6.5,
+            "kicker": "Module 4 · Recap",
+            "lines": [
+              "5 nguyên tắc",
+              "từ discovery",
+              "tới outcome"
+            ],
+            "highlight": [
+              "tới outcome"
+            ],
+            "icon": "star",
+            "narration": "Tổng kết Module 4 bằng năm nguyên tắc xuyên suốt vòng đời một engagement."
+          },
+          {
+            "id": "car-165",
+            "type": "carousel",
+            "accent": "purple",
+            "durationSec": 46.5,
+            "eyebrow": "5 nguyên tắc",
+            "slides": [
+              {
+                "title": "Structured discovery",
+                "text": "Bốn nhóm câu hỏi; dịch mọi preference thành constraint.",
+                "icon": "mic"
+              },
+              {
+                "title": "Tradeoffs & GTM",
+                "text": "Đủ ba yếu tố gồm reversal cost; demo theo kịch bản thật (Partner Track).",
+                "icon": "bulb"
+              },
+              {
+                "title": "Feedback loop & SLA",
+                "text": "Signal → trigger → action → owner; ngưỡng có nguồn; review theo lịch.",
+                "icon": "bell"
+              },
+              {
+                "title": "Documentation",
+                "text": "Quyết định + rejected alternatives + tradeoff, viết khi còn nhớ.",
+                "icon": "doc"
+              },
+              {
+                "title": "Entry point & outcome",
+                "text": "Responsibility map; before metric + auditable control + reuse note.",
+                "icon": "star"
+              }
+            ],
+            "narration": "Một, structured discovery: chạy bốn nhóm câu hỏi và dịch mọi preference thành constraint. Hai, tradeoff: trình bày đủ ba yếu tố gồm reversal cost, và ở Partner Track, demo theo kịch bản thật với limit nêu sớm. Ba, feedback loop và SLA: decision layer map signal tới trigger, action và owner, ngưỡng SLA có nguồn hữu hình, checkpoint regulated chạy theo lịch. Bốn, documentation: ghi quyết định, rejected alternatives và tradeoff khi còn nhớ. Năm, entry point và outcome: chọn tuyến theo latency, compliance, cost với responsibility map, và ghi before metric, auditable control, reuse note."
+          },
+          {
+            "id": "recap-166",
+            "type": "recap-save",
+            "accent": "purple",
+            "durationSec": 17,
+            "title": "Module 4 · lưu lại",
+            "items": [
+              {
+                "icons": [
+                  "mic"
+                ],
+                "label": "Preference → constraint",
+                "accent": "blue"
+              },
+              {
+                "icons": [
+                  "bulb"
+                ],
+                "label": "Nói reversal cost",
+                "accent": "amber"
+              },
+              {
+                "icons": [
+                  "bell"
+                ],
+                "label": "Signal có owner",
+                "accent": "red"
+              },
+              {
+                "icons": [
+                  "doc"
+                ],
+                "label": "Ghi tại sao",
+                "accent": "purple"
+              },
+              {
+                "icons": [
+                  "star"
+                ],
+                "label": "Đo business outcome",
+                "accent": "green"
+              }
+            ],
+            "narration": "Lưu lại năm điều: dịch preference thành constraint, luôn nói reversal cost, mỗi signal có owner, ghi lại tại sao, và đo business outcome. Module tiếp theo nói về team enablement và operational productivity."
+          },
+          {
+            "id": "cta-167",
+            "type": "cta-outro",
+            "accent": "purple",
+            "durationSec": 8,
+            "hideCaptions": true,
+            "questionLines": [
+              "Nguyên tắc nào",
+              "bạn sẽ áp dụng",
+              "đầu tiên?"
+            ],
+            "commentPrompt": "Comment 1–5 👇",
+            "narration": "Trong năm nguyên tắc này, bạn sẽ áp dụng nguyên tắc nào vào dự án đầu tiên? Comment nhé."
+          }
+        ]
+      }
+    }
+  ]
+}
