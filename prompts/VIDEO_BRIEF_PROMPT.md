@@ -134,8 +134,8 @@ Giới hạn ký tự là cho **chữ trên màn hình**. Màn hình dọc và n
 ### Quy tắc viết `narration` (TTS đọc nguyên văn)
 
 1. **Văn nói tiếng Việt**, câu ngắn 8–25 chữ, có dấu chấm câu đầy đủ. Không markdown, không ký hiệu `* # _ \` [ ] { } < > |`, không emoji, không URL, không đọc đường dẫn file hay tên hàm dài.
-2. **Số viết bằng chữ** khi đọc: “bốn mươi mốt hồ sơ”, “không phẩy tám lăm”, “năm nghìn”. Chữ trên màn hình vẫn dùng chữ số.
-3. **Viết tắt:** hệ thống đọc đúng các từ sau: AI, API, SDK, MCP, RAG, LLM, OCR, FAQ, JSON, AWS, GCP, SSO, SQL, IAM, GDPR, HTTP, CRM, IDE, CI, ID, ML, VS Code. Viết tắt khác thì viết theo cách đọc (“kây pi ai” cho KPI) hoặc ghi đầy đủ (“chỉ số hiệu suất”). Tên tiếng Anh phổ biến (workflow, agent, dashboard, deploy…) để nguyên.
+2. **Số viết bằng chữ** khi đọc: “bốn mươi mốt hồ sơ”, “không phẩy tám lăm”, “năm nghìn”. Chữ trên màn hình vẫn dùng chữ số. Ngoại lệ là các số thuộc thuật ngữ, ghi nguyên dạng như `p95`, `HTTP 429`, `5xx`: hệ thống tự đọc chúng bằng tiếng Anh.
+3. **Thuật ngữ giữ nguyên tiếng Anh và được đọc bằng phát âm tiếng Anh**, cả trên màn hình lẫn trong lời đọc: context window, eval, fallback, circuit breaker, tenant, A/B testing… Không dịch sang tiếng Việt, không phiên âm kiểu “ây pi ai”. Từ viết tắt viết hoa nguyên dạng (API, MCP, SSO, PII, KPI…): hệ thống tự đọc từng chữ cái theo tiếng Anh. Có thể thêm một lần giải thích tiếng Việt ngắn ở lần đầu thuật ngữ xuất hiện.
 4. Lời đọc **bổ sung** cho chữ trên màn hình (giải thích, ví dụ, lý do), không đọc lại y nguyên. Riêng `hook`, `quote`, `outro` có thể đọc sát chữ.
 5. Độ dài lời đọc mỗi cảnh: hook 60–150 ký tự; cảnh nội dung 150–350; outro ≤ 100.
 6. Ước tính thời lượng: **≈ 17 ký tự lời đọc mỗi giây ở tốc độ 1.0**, đã tính khoảng nghỉ (đo trên 64 video thật). Tốc độ 1.4 thì nhân 1.4. Ví dụ: video 60 giây ở tốc độ 1.0 cần khoảng 1.000 ký tự lời đọc cho cả video. Hãy cân độ dài để tổng thời lượng sát mục tiêu đã chốt, sai lệch không quá ±10%.
@@ -190,7 +190,7 @@ Giới hạn ký tự là cho **chữ trên màn hình**. Màn hình dọc và n
 - [ ] Tổng thời lượng ước tính (17 ký tự/giây × tốc độ) sát mục tiêu, sai lệch không quá ±10%; ghi con số vào phần tóm tắt.
 - [ ] Mỗi video: hook ở đầu, outro ở cuối, 3–9 cảnh, `part` không trùng, có `source`.
 - [ ] Chỉ dùng `type` trong bảng; đủ trường ★; `cards` ≤ 3 thẻ; `compare.top` là phương án sai; `quiz.answerIndex` đúng và lời đọc có “Đáp án”.
-- [ ] Narration là văn nói: số viết bằng chữ, không ký hiệu hay markdown, viết tắt nằm trong danh sách hoặc đã viết theo cách đọc.
+- [ ] Narration là văn nói: số thường viết bằng chữ, không ký hiệu hay markdown; thuật ngữ và từ viết tắt giữ nguyên tiếng Anh.
 - [ ] Không có secrets, dữ liệu thật hay tên người; mọi con số đều lấy từ nguồn.
 - [ ] Khối ` ```json ` duy nhất, parse được.
 

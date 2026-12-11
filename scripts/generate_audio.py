@@ -106,60 +106,86 @@ def normalize_token_for_match(token: str) -> str:
     return "".join(ch for ch in t_nfd if unicodedata.category(ch) != "Mn")
 
 
+_EN_ONES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+            "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"]
+_EN_TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"]
+
+
+def en_number(n: int) -> str:
+    """English words for 0..999 (enough for percentiles, status codes, model numbers)."""
+    if n < 20:
+        return _EN_ONES[n]
+    if n < 100:
+        return _EN_TENS[n // 10] + ("" if n % 10 == 0 else "-" + _EN_ONES[n % 10])
+    rest = n % 100
+    return _EN_ONES[n // 100] + " hundred" + ("" if rest == 0 else " " + en_number(rest))
+
+
+def en_status_code(n: int) -> str:
+    """HTTP-style reading: 429 -> 'four twenty-nine', 500 -> 'five hundred'."""
+    if n % 100 == 0:
+        return en_number(n)
+    return _EN_ONES[n // 100] + " " + (("oh " + _EN_ONES[n % 100]) if n % 100 < 10 else en_number(n % 100))
+
+
+# All-caps tokens that are said as words, not letter by letter.
+EN_WORD_ACRONYMS = {
+    "JSON": "JSON", "RAG": "rag", "HIPAA": "HIPAA", "FedRAMP": "FedRAMP", "SaaS": "SaaS", "CSAT": "C SAT",
+    "NASA": "NASA", "OAuth": "O auth", "GitHub": "GitHub", "YAML": "YAML", "ONNX": "ONNX", "SKU": "S K U",
+}
+_EN_SPAN = re.compile(r"(<en>.*?</en>)")
+_ACRONYM = re.compile(r"(?<![\w])([A-Z][A-Z0-9]*[A-Z0-9])s?(?![\w])")
+
+
+def _spell_acronym(tok: str) -> str:
+    parts = re.findall(r"[A-Z]|\d+", tok)
+    return " ".join(en_number(int(x)) if x.isdigit() else x for x in parts)
+
+
 def prepare_tts_text(narration: str) -> str:
-    """Light phonetic polish for tricky tokens while letting VieNeu-TTS v3 Turbo
-    (bilingual sea-g2p) pronounce real English words natively."""
+    """Make VieNeu-TTS v3 Turbo (bilingual sea-g2p) read English terms in English.
+
+    Rule for every video: technical terms stay in English in the script and are spoken
+    with English pronunciation. sea-g2p already reads ordinary English words (context
+    window, fallback, tenant...) as English, but reads many all-caps acronyms with
+    Vietnamese letter names (MCP -> "mờ xê pê"). Wrapping a span in <en>…</en> forces
+    English, and spelling acronyms as separate letters gives English letter names.
+    Digits inside <en> are not expanded, so numbers there are written as English words.
+    """
     s = narration
-    replacements = [
-        (r"\brea-video\b", "Ria video"),
-        (r"\bGemini\b", "Gê-mi-nai"),
-        (r"\bSecureTransport\b", "Secure Transport"),
-        (r"\bCloudFront\b", "Cloud Front"),
-        (r"\bCloudTrail\b", "Cloud Trail"),
-        (r"\bHTTPS\b", "HTTP S"),
+    # Vietnamese numbers that the normalizer reads awkwardly.
+    for pattern, repl in [
         (r"\b2026\b", "hai nghìn không trăm hai mươi sáu"),
-        (r"\b99,6%\b", "chín mươi chín phẩy sáu phần trăm"),
-        (r"\b99%\b", "chín mươi chín phần trăm"),
-        (r"\b98%\b", "chín mươi tám phần trăm"),
-        # Course vocabulary (Claude architect series): spell acronyms, read domains.
-        (r"\bClaude\.ai\b", "Claude chấm ai"),
-        (r"\bMCP\b", "em xi pi"),
-        (r"\bAPI\b", "ây pi ai"),
-        (r"\bAPIs\b", "ây pi ai"),
-        (r"\bSDK\b", "ét đi kây"),
-        (r"\bRAG\b", "rác"),
-        (r"\bLLM\b", "eo eo em"),
-        (r"\bOCR\b", "ô xi a"),
-        (r"\bFAQ\b", "ép ây kiu"),
-        (r"\bJSON\b", "giây sơn"),
-        (r"\bAI\b", "ây ai"),
-        (r"\beval\b", "i-van"),
-        (r"\bevals\b", "i-van"),
-        (r"\bAWS\b", "ây đắp liu ét"),
-        (r"\bGCP\b", "gi xi pi"),
-        (r"\bBAA\b", "bê ây ây"),
-        (r"\bSSO\b", "ét ét ô"),
-        (r"\bSQL\b", "ét kiu eo"),
-        (r"\bIAM\b", "ai em"),
-        (r"\bGDPR\b", "gi đi pi a"),
-        (r"\bHIPAA\b", "hi-pa"),
-        (r"\bHTTP\b", "ếch ti ti pi"),
-        (r"\bCRM\b", "xi a em"),
-        (r"\bBM25\b", "bê em hai lăm"),
-        (r"\bDPA\b", "đi pi ây"),
-        (r"\bFedRAMP\b", "phét ram"),
-        (r"\bIDE\b", "ai đi i"),
-        (r"\bCSP\b", "xi ét pi"),
-        (r"\bML\b", "em eo"),
-        (r"\bCI\b", "xi ai"),
-        (r"\bID\b", "ai đi"),
-        (r"\bVS Code\b", "vi ét code"),
-        (r"\bM1\b", "em một"),
-        (r"\bAB(\d+)", r"A B \1"),
-    ]
-    for pattern, repl in replacements:
+        (r"\b99,6%", "chín mươi chín phẩy sáu phần trăm"),
+    ]:
         s = re.sub(pattern, repl, s)
-    return s
+    # Special English forms (each becomes an <en> span).
+    specials = [
+        (r"\bClaude\.ai\b", lambda m: "<en>Claude dot A I</en>"),
+        (r"\b[pP](\d{2})\b", lambda m: f"<en>P {en_number(int(m.group(1)))}</en>"),
+        (r"\bA/B\b", lambda m: "<en>A B</en>"),
+        (r"\b([1-5])xx\b", lambda m: f"<en>{_EN_ONES[int(m.group(1))]} x x</en>"),
+        (r"\b(HTTP|[Ll]ỗi|[Mm]ã)\s+([1-5]\d\d)\b",
+         lambda m: m.group(1) + " " + f"<en>{en_status_code(int(m.group(2)))}</en>"),
+        (r"\b([A-Za-z]+)_([A-Za-z_]+)\b", lambda m: "<en>" + m.group(0).replace("_", " ") + "</en>"),
+        (r"\bVS Code\b", lambda m: "<en>V S Code</en>"),
+    ]
+    for pattern, fn in specials:
+        s = re.sub(pattern, fn, s)
+
+    def per_plain_span(text: str) -> str:
+        for word, spoken in EN_WORD_ACRONYMS.items():
+            text = re.sub(rf"(?<![\w]){re.escape(word)}(?![\w])", f"<en>{spoken}</en>", text)
+        out = []
+        for part in _EN_SPAN.split(text):
+            if part.startswith("<en>"):
+                out.append(part)
+                continue
+            out.append(_ACRONYM.sub(lambda m: f"<en>{_spell_acronym(m.group(1))}</en>"
+                                    if sum(c.isalpha() for c in m.group(1)) >= 2 else m.group(0), part))
+        return "".join(out)
+
+    return "".join(p if p.startswith("<en>") else per_plain_span(p) for p in _EN_SPAN.split(s))
 
 
 def trim_silence(wav: np.ndarray, sr: int, threshold_db: float = -38.0, pad_sec: float = 0.04) -> np.ndarray:
