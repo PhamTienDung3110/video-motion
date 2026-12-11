@@ -42,7 +42,7 @@ const manifest = {};
 let copied = 0, ready = 0;
 for (const v of items) {
   const part = v.title.split(" · ")[1];
-  const screen = screenOf(part);
+  const screen = v.screen ?? screenOf(part);
   if (!screen) { console.warn("no screen for", part); continue; }
   const row = db.rows.find((r) => r.title === v.title && titles.has(r.title) && r.status === "done");
   const jobDir = row && path.join(dataRoot, "jobs", row.id);

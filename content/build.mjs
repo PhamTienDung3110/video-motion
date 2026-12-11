@@ -38,7 +38,7 @@ if (flags.includes("--sync")) {
   };
   const briefFile = path.join(dir, "brief.json");
   const series = fs.existsSync(briefFile) ? JSON.parse(fs.readFileSync(briefFile, "utf8")).series : null;
-  const folderName = { module1: "Claude Architect · Module 1" }[mod] ?? series?.folder ?? series?.name ?? mod;
+  const folderName = { module1: "Claude Architect · Module 1", module2: "Claude Architect · Module 2" }[mod] ?? series?.folder ?? series?.name ?? mod;
   let state = await call("GET", "/api/state");
   let folder = state.folders.find((f) => f.name === folderName) ?? (await call("POST", "/api/folders", { name: folderName }));
   state = await call("GET", "/api/state");

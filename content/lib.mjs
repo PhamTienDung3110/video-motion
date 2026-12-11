@@ -87,12 +87,18 @@ export const outro = (questionLines, commentPrompt, narration, accent = "purple"
   id: sid("cta"), type: "cta-outro", accent, durationSec: Math.max(4, dur(narration, 4)), hideCaptions: true, questionLines, commentPrompt, narration,
 });
 
-/** One video. `part` like "1.2" is prefixed to the title so videos sort in course order. */
-export const video = (part, title, scenes, { theme = "midnight", videoType = "shorts-youtube" } = {}) => ({
-  title: `M1 · ${part} · ${title}`,
+let SERIES = "M1";
+/** Set the title/id prefix for the videos defined after this call (e.g. "M2" for Module 2). */
+export const setSeries = (code) => { SERIES = code; };
+
+/** One video. `part` like "1.2" is prefixed to the title so videos sort in course order.
+ *  `screen` (optional) is the course screen id the video belongs to — used by link-videos.mjs. */
+export const video = (part, title, scenes, { theme = "midnight", videoType = "shorts-youtube", screen } = {}) => ({
+  title: `${SERIES} · ${part} · ${title}`,
   videoType,
   output: "local",
-  config: { id: `m1-${part.replace(/\W+/g, "-")}`, theme, transitionFrames: 10, scenes },
+  ...(screen ? { screen } : {}),
+  config: { id: `${SERIES.toLowerCase()}-${part.replace(/\W+/g, "-")}`, theme, transitionFrames: 10, scenes },
 });
 
 /** Animated bar chart. list: [label, value, accent?] */

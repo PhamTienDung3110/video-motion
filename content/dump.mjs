@@ -3,7 +3,7 @@ import fs from "node:fs";
 const [id, mod = "module1"] = process.argv.slice(2);
 globalThis.window = {};
 eval(fs.readFileSync(`${process.env.COURSE_SITE || "/home/dungpt3/claude"}/data/${mod}.vi.js`, "utf-8"));
-const d = window.COURSE_DATA_VI;
+const d = Object.entries(window).find(([k, v]) => /_VI$/.test(k) && v && v.screens)?.[1];
 const sc = d.screens[id];
 const SKIP = new Set(["id", "type", "tone", "variant", "screenNumber", "number", "gapAfter", "hideBullet", "requiredCount", "submitLabel", "skipLabel", "available"]);
 const out = [];
