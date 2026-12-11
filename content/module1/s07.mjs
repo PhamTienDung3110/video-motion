@@ -33,7 +33,7 @@ export default [
       ["star", "Chấm theo thứ hạng", "Mỗi kết quả tính điểm theo vị trí trong từng danh sách", "blue"],
       ["spark", "Ưu tiên đứng cao ở cả hai", "Điểm tổng hợp thưởng cho mục xếp cao ở cả dense lẫn sparse", "green"],
       ["bulb", "Mặc định dễ bảo vệ", "Chuẩn mực, ít phải tinh chỉnh", "amber"],
-    ], "Hybrid trả về hai danh sách xếp hạng cần gộp làm một. Reciprocal rank fusion là cách chuẩn, ít phải tinh chỉnh: ưu tiên mục đứng cao ở cả hai danh sách. Đây là lựa chọn mặc định dễ bảo vệ."),
+    ], "Index hybrid trả về hai danh sách xếp hạng, cần hợp nhất thành một. Reciprocal rank fusion là cách chuẩn mực, ít phải tinh chỉnh: mỗi kết quả được chấm theo thứ hạng trong từng danh sách, và điểm tổng ưu tiên mục đứng cao ở cả hai. Với kiến trúc sư, điểm mấu chốt là việc gộp dense và sparse đã có một lựa chọn mặc định dễ bảo vệ."),
     quiz("Ôn nhanh", "Người dùng hay tra “mã lỗi E-4021”. Cần index gì?", ["Chỉ dense", "Có sparse (hoặc hybrid)", "Chunk to hơn"], 1,
       "Token cụ thể → cần khớp từ khoá.",
       "Câu hỏi: người dùng hay tra cứu theo mã lỗi cụ thể. Cần chiến lược lập chỉ mục nào? Đáp án là B: phải có sparse, hoặc hybrid, vì truy vấn phụ thuộc token chính xác."),
@@ -42,7 +42,7 @@ export default [
 
   video("07.3", "RAG: đánh đổi giữa chất lượng, độ trễ và bảo trì", [
     hook("Đánh đổi trong RAG", ["Không có", "điểm cân bằng", "đúng cho mọi nơi"], ["đúng cho mọi nơi"],
-      "Mọi thiết kế truy xuất đều phải đánh đổi. Không có điểm cân bằng chung, chỉ có điểm hợp với kho tài liệu của bạn.", "bpm", "amber"),
+      "Mọi thiết kế truy xuất đều phải đánh đổi. Không có điểm cân bằng đúng cho mọi trường hợp, chỉ có điểm phù hợp với kho tài liệu và tập truy vấn của bạn.", "bpm", "amber"),
     check("Ba yếu tố luôn kéo nhau", "Đánh đổi của truy xuất", [
       "Chất lượng: đúng chunk có được trả về không?",
       "Độ trễ: truy xuất cộng thêm bao lâu mỗi yêu cầu?",
@@ -56,7 +56,7 @@ export default [
       ["alert", "Chi phí", "Thiết kế vừa với truy vấn thật, đừng cho ca cầu toàn nhất", "red"],
       ["wrench", "Độ phức tạp", "Chạy đúng lúc ra mắt vẫn suy giảm âm thầm khi thêm tài liệu", "blue"],
       ["eye", "Rủi ro", "Trả lời tự tin trên sai chunk — phải đo bằng tập dữ liệu gán nhãn", "amber"],
-    ], "Hybrid và chunk nhỏ đều tăng chi phí và độ trễ, hãy thiết kế vừa với truy vấn thực tế. Đường ống đúng lúc ra mắt vẫn có thể suy giảm âm thầm. Và lỗi điển hình là trả lời tự tin trên sai chunk, nên chất lượng truy xuất phải đo trên tập dữ liệu gán nhãn."),
+    ], "Về chi phí: hybrid và chunk nhỏ đều tăng chi phí tính toán và độ trễ, hãy thiết kế vừa với truy vấn bạn thực sự có. Về độ phức tạp: mọi lựa chọn chunking và indexing đều phải bảo trì, đường ống đúng lúc ra mắt vẫn có thể suy giảm âm thầm. Về rủi ro: lỗi điển hình là câu trả lời tự tin trên sai chunk. Chất lượng truy xuất không hiện trên đầu ra, phải đo trên tập dữ liệu gán nhãn. Đó là lý do RAG gắn chặt với đánh giá."),
     outro(["Bạn đo chất lượng", "truy xuất thế nào?"], "Chia sẻ cách của bạn 👇", "Bạn đang đo chất lượng truy xuất bằng cách nào? Chia sẻ nhé."),
   ]),
 
@@ -65,7 +65,7 @@ export default [
       "Bài tập: thiết kế đường ống RAG cho một đối tác dịch vụ chuyên nghiệp với khoảng bốn nghìn tài liệu. Dừng video và tự phác thảo trước nhé.", "doc", "amber"),
     story("Đề bài", "Đối tác dịch vụ chuyên nghiệp · ~4.000 tài liệu",
       "Tài liệu: hợp đồng triển khai (cấu trúc chặt, đánh số đề mục), báo cáo tổng kết dự án (văn xuôi dài), sổ tay phương pháp luận (có cấu trúc, quy trình rõ). Câu hỏi: “phương pháp luận nói gì về X?”, “tìm điều khoản chấm dứt trong hợp đồng Acme”, “tóm tắt cách ta xử lý các dự án tương tự”.",
-      "Ba loại tài liệu: hợp đồng có đề mục đánh số, báo cáo dự án văn xuôi dài, và sổ tay quy trình. Ba kiểu câu hỏi: tra khái niệm, tra chính xác như điều khoản trong hợp đồng Acme, và tổng hợp diện rộng. Chunk và index thế nào?", "blue", "Đề bài"),
+      "Kho dữ liệu gồm ba loại: hợp đồng triển khai khách hàng có cấu trúc chặt và đề mục đánh số; báo cáo tổng kết dự án là văn xuôi dài; và sổ tay phương pháp luận có cấu trúc, quy trình rõ ràng. Đội ngũ hỏi ba kiểu: tra cứu khái niệm, tra cứu chính xác như điều khoản chấm dứt trong hợp đồng Acme, và tổng hợp diện rộng trên nhiều báo cáo. Chunk mỗi loại thế nào, và index thế nào?", "blue", "Đề bài"),
     tier("Chunking cho từng loại", ["Hierarchical", "Semantic"], [
       ["Hợp đồng triển khai", "Hierarchical"], ["Sổ tay phương pháp luận", "Hierarchical"], ["Báo cáo tổng kết dự án", "Semantic"],
     ], "Đáp án mẫu. Hợp đồng triển khai: hierarchical, để giữ phân cấp mục và ngữ cảnh điều khoản nguyên vẹn. Sổ tay phương pháp luận: cũng hierarchical, để giữ cấu trúc quy trình. Báo cáo tổng kết là văn xuôi dài: semantic, chia theo điểm chuyển chủ đề để mỗi chunk tự trọn nghĩa.", "green"),
@@ -73,7 +73,7 @@ export default [
       ["toolbox", "Hybrid + Reciprocal Rank Fusion", "Dense cho khái niệm & tổng hợp, sparse cho “hợp đồng Acme”", "green"],
       ["bpm", "Đánh đổi chấp nhận", "Chất lượng cao hơn ↔ thêm chi phí, độ trễ, công bảo trì", "amber"],
       ["eye", "Đo bằng eval gán nhãn", "Chất lượng truy xuất phải được đo, không đoán", "blue"],
-    ], "Lập chỉ mục: hybrid, gộp bằng reciprocal rank fusion, để phục vụ cả ba kiểu câu hỏi. Đánh đổi: chất lượng cao hơn trên truy vấn hỗn hợp, đổi lại chi phí và công bảo trì, và phải đo bằng eval gán nhãn."),
+    ], "Lập chỉ mục cho toàn kho: hybrid, dense cộng sparse, gộp bằng reciprocal rank fusion, để phục vụ cả tra cứu khái niệm, tổng hợp diện rộng, lẫn tra cứu chính xác như hợp đồng Acme. Đánh đổi cần nêu rõ: chất lượng truy xuất cao hơn trên truy vấn hỗn hợp, đổi lại chi phí, độ trễ và công bảo trì cao hơn, và phải đo bằng một bộ eval gán nhãn."),
     outro(["Bạn thiết kế", "khác ở đâu?"], "Comment thiết kế của bạn 👇", "Thiết kế của bạn khác đáp án mẫu ở đâu? Comment nhé. Phần tiếp theo: chiến lược mô hình và ngữ cảnh."),
   ]),
 ];

@@ -7,7 +7,7 @@ const STRAT = "4 chiến lược ngữ cảnh";
 export default [
   video("08.1", "3 quyết định cuối & 4 khái niệm hay bị đánh đồng", [
     hook("Mô hình & ngữ cảnh", ["Có kiến trúc rồi", "nhưng chưa", "chạy được"], ["chạy được"],
-      "Có mẫu và kiến trúc tham chiếu rồi, vẫn chưa sẵn sàng vận hành. Còn ba quyết định định ra chi phí ở quy mô lớn.", "pin", "amber"),
+      "Bạn đã có mẫu kiến trúc và kiến trúc tham chiếu, nhưng chưa có hệ thống sẵn sàng vận hành. Còn ba quyết định nữa, và mỗi quyết định định ra chi phí của cả kiến trúc ở quy mô lớn.", "pin", "amber"),
     check("3 quyết định cộng dồn qua từng request", "Còn lại 3 quyết định", [
       "Mô hình nào phù hợp tác vụ?",
       "Thực sự dùng bao nhiêu context window?",
@@ -31,14 +31,14 @@ export default [
       ["star", "Opus", "Mạnh nhất: suy luận khó, lập trình nâng cao — khi Sonnet chưa đạt", "amber"],
       ["spark", "Sonnet", "Điểm khởi đầu mặc định", "blue"],
       ["bpm", "Haiku", "Hạ xuống khi eval xác nhận chất lượng chấp nhận được", "green"],
-    ], "Opus mạnh nhất, cho suy luận khó khi Sonnet chưa đạt. Nhưng mặc định là Sonnet. Chỉ nâng lên Opus, hay hạ xuống Haiku, khi bộ đánh giá chứng minh. Đổi mô hình dựa trên đo lường, không theo phản xạ."),
+    ], "Opus là mô hình mạnh nhất, cho suy luận đòi hỏi cao, lập trình nâng cao, tổng hợp nghiên cứu khi Sonnet chưa đạt. Nhưng điểm khởi đầu mặc định là Sonnet. Chỉ nâng lên Opus khi bộ đánh giá cho thấy Sonnet không đạt chuẩn. Chỉ hạ xuống Haiku khi bộ đánh giá xác nhận sự đánh đổi chất lượng là chấp nhận được. Đổi mô hình phải dựa trên đo lường, không theo phản xạ."),
     quote("Bộ nhớ làm việc: mọi thứ chạy bình thường — cho tới khi đứt gãy, và đứt gãy rất đột ngột.", "Vách đá bộ nhớ làm việc", "đặc tính có ranh giới cứng nhất",
-      "Bộ nhớ làm việc: mọi thứ chạy bình thường, cho tới khi đứt gãy, và đứt gãy rất đột ngột.", "red"),
+      "Context window có một vách đá. Bộ nhớ làm việc là đặc tính có ranh giới cứng nhất trong bốn đặc tính: mọi thứ chạy bình thường cho tới khi đứt gãy, và sự chuyển trạng thái diễn ra đột ngột.", "red"),
     cards("Đo bằng token, đừng ước lượng", [
       ["doc", "Mọi thứ đều tính token", "System prompt, lịch sử, tài liệu truy xuất, đầu ra tool, câu trả lời", "blue"],
       ["eye", "Đọc trường usage", "Số token thật trên mọi phản hồi — căn cứ giới hạn và tính phí", "green"],
       ["ban", "Tỷ lệ ký tự/token", "Đổi theo mô hình, tokenizer, ngôn ngữ — chỉ để minh hoạ", "amber"],
-    ], "Mọi thứ đi vào context window đều tính token: system prompt, lịch sử, tài liệu, đầu ra công cụ, câu trả lời. Đừng dùng tỷ lệ chữ trên token cố định; hãy đọc trường usage trên mọi phản hồi."),
+    ], "Context window đo bằng token, và mọi thứ đi vào đều tính token: system prompt, lịch sử, tài liệu truy xuất, đầu ra công cụ, câu trả lời. Lượng chữ mỗi token phủ thay đổi theo mô hình, bộ tách token và ngôn ngữ, nên đừng dùng tỷ lệ cố định. Hãy đọc trường usage trên mọi phản hồi: đó là căn cứ cho cả giới hạn lẫn tính phí."),
     compare("Lập ngân sách ngữ cảnh", ["Đừng", "Lập ngân sách sát toàn bộ cửa sổ ngữ cảnh"], ["Hãy", "Dự trù hội thoại lớn nhất + truy xuất + system prompt + phần nháp + biên tăng trưởng"],
       "Hệ quả thực tế: đừng lập ngân sách sát toàn bộ cửa sổ. Hãy dự trù cho hội thoại thực tế lớn nhất, cộng ngữ cảnh truy xuất, system prompt, phần nháp và biên dự phòng tăng trưởng. Context window là mức trần, không phải mục tiêu. Thiết kế sát trần nghĩa là sẽ đụng trần trên production.", "green"),
     outro(["Hệ thống bạn", "đang dùng mô hình nào?"], "Comment Opus / Sonnet / Haiku 👇", "Hệ thống của bạn đang dùng mô hình nào, và có bộ eval để chứng minh lựa chọn đó không?"),
@@ -50,7 +50,7 @@ export default [
     item(1, 4, STRAT, "Nguyên khối (Monolithic)", "Hợp: tác vụ biên rõ, tiền tố ổn định cho prompt caching. Hỏng: ngữ cảnh tích tụ qua lượt, chi phí tăng tuyến tính.",
       "Một: nguyên khối, nạp toàn bộ vào một prompt. Hợp với tác vụ phạm vi rõ, đầu vào dự đoán được, tiền tố ổn định tận dụng tốt prompt caching. Hỏng khi ngữ cảnh tích tụ qua từng lượt: chi phí và độ trễ tăng tuyến tính, chất lượng chú ý giảm trên ngữ cảnh rất dài, và cửa sổ đầy dần trong âm thầm.", "doc", "red"),
     item(2, 4, STRAT, "Luỹ tiến (Progressive)", "Chỉ mang thứ bước tiếp theo cần. Mặc định đúng cho đa số production. Hỏng: chi tiết bị lược ở lượt trước, khó tái dựng đầu vào.",
-      "Hai: luỹ tiến, chỉ mang theo những gì bước tiếp theo cần. Mặc định đúng cho phần lớn production. Hỏng khi quyết định phụ thuộc chi tiết đã bị lược, và đầu vào ở bước N khó tái dựng để gỡ lỗi.", "spark", "green"),
+      "Hai: luỹ tiến, chỉ mang theo những gì bước tiếp theo cần. Hợp với hội thoại nhiều lượt, vòng lặp agent, workflow nhiều giai đoạn. Đây là mặc định đúng cho phần lớn production. Hỏng khi tác vụ cần mạch lạc xuyên suốt lịch sử, hoặc quyết định phụ thuộc chi tiết đã bị lược, và đầu vào ở bước N khó tái dựng để gỡ lỗi.", "spark", "green"),
     item(3, 4, STRAT, "Truy xuất (RAG)", "Hợp: kho quá lớn, dữ liệu đổi nhanh, cần trích dẫn. Hỏng: tổng hợp nhiều tài liệu, chunk cắt rời bảng/mã, tài liệu đúng lọt khỏi top-k.",
       "Ba: truy xuất. Hợp khi kho tri thức quá lớn, dữ liệu đổi nhanh hơn chu kỳ cập nhật prompt, hoặc bắt buộc có trích dẫn. Hỏng khi truy vấn cần tổng hợp nhiều tài liệu, khi chunk cắt rời bảng biểu hay khối mã, hoặc tài liệu đúng không bao giờ lọt vào top k.", "eye", "blue"),
     item(4, 4, STRAT, "Nén ngữ cảnh (Compaction)", "Hợp: agent chạy dài, chuyển pha workflow. Hỏng: tóm tắt làm rơi mã định danh, con số, quyết định cũ — và gần như một chiều.",
@@ -69,7 +69,7 @@ export default [
       ["Đang xử lý · Luỹ tiến", "Mỗi tool call nối thêm cập nhật mới nhất"],
       ["Khám phá · Truy xuất đúng lúc", "Tìm trong codebase, kéo đúng lát cắt cần"],
       ["Ngữ cảnh đầy · Nén", "Tóm tắt điều đã thử và rút ra, bỏ đầu ra tool nguyên văn"],
-    ], "Đầu phiên: nạp mô tả tác vụ và vài tệp, một tiền tố nguyên khối ổn định, hợp prompt caching. Đang xử lý: mỗi lời gọi công cụ nối thêm, đó là luỹ tiến. Cần tệp mới: tìm và kéo vào, đó là truy xuất. Ngữ cảnh đầy: tóm tắt lại, đó là nén.", "green"),
+    ], "Khởi đầu phiên: nạp mô tả tác vụ và vài tệp người dùng chỉ định, đó là tiền tố nguyên khối nhỏ và ổn định, lý tưởng cho prompt caching. Đang xử lý: mỗi lời gọi công cụ nối thêm vào ngữ cảnh, đó là luỹ tiến. Khám phá: agent cần một tệp chưa nạp, tìm trong codebase và kéo kết quả vào, đó là truy xuất đúng lúc. Khi ngữ cảnh đầy: tóm tắt những gì đã thử và đã rút ra, đó là nén ngữ cảnh.", "green"),
     cards("Thiếu một lớp là hỏng", [
       ["doc", "Chỉ nguyên khối", "Đụng giới hạn ngữ cảnh", "red"],
       ["spark", "Chỉ luỹ tiến", "Không tìm được mã chưa nạp", "amber"],
@@ -82,7 +82,7 @@ export default [
       "Nén được gì mà không mất chi tiết? → chính sách nén",
     ], "Khi thiết kế, hãy hỏi bốn câu tách biệt. Mô hình cần gì ngay từ đầu: đó là lớp nền nguyên khối. Cần gì từ các bước gần nhất: cửa sổ luỹ tiến. Có thể cần lấy thêm gì theo nhu cầu: lớp truy xuất. Tư liệu cũ nào nén được mà không mất chi tiết quyết định: chính sách nén.", "blue"),
     quote("Chiến lược ngữ cảnh và định cỡ ngữ cảnh là hai quyết định tách biệt.", "Nguyên tắc", "gộp làm một là nơi thiết kế đi sai",
-      "Chiến lược ngữ cảnh và định cỡ ngữ cảnh là hai quyết định tách biệt."),
+      "Lưu ý: chiến lược ngữ cảnh và định cỡ ngữ cảnh là hai quyết định tách biệt. Chúng tương tác nhưng không quyết định lẫn nhau. Gộp làm một là nơi phần lớn thiết kế quản lý ngữ cảnh đi sai hướng."),
     outro(["Hệ thống bạn", "thiếu lớp nào?"], "Comment nhé 👇", "Hệ thống ngữ cảnh của bạn đang thiếu lớp nào trong bốn lớp? Comment nhé."),
   ]),
 
@@ -93,19 +93,19 @@ export default [
       ["brain", "Lượt suy luận tính phí", "Suy luận trong khối thinking token riêng trước câu trả lời", "blue"],
       ["wrench", "Điều khiển bằng effort", "Adaptive thinking + effort trên thế hệ mới; budget_tokens đã bị bỏ", "green"],
       ["alert", "Tính như output token", "Theo số token thật tiêu thụ, không theo độ dài bản tóm tắt", "amber"],
-    ], "Extended thinking: mô hình suy luận trong một khối token riêng trước khi trả lời. Thế hệ mới dùng adaptive thinking với tham số effort. Thinking token tính phí như output token, theo số token thật, và cộng thêm độ trễ."),
+    ], "Extended thinking là năng lực theo từng yêu cầu: mô hình suy luận trong một khối thinking token riêng trước khi trả lời. Trên các thế hệ mới, adaptive thinking cùng tham số effort là cách điều khiển khuyến nghị, cơ chế budget tokens thủ công đã bị ngưng. Hãy kiểm tra hỗ trợ hiện hành tại trang tài liệu. Thinking token tính phí như output token, theo số token thật tiêu thụ chứ không theo độ dài bản tóm tắt hiển thị, và cộng thêm độ trễ."),
     flow("Quy tắc bật extended thinking", [
       ["Chạy eval khi đang TẮT", "Đo độ chính xác hiện tại"],
       ["Tối ưu prompt trước", "Hầu hết khoảng trống là vấn đề prompt"],
       ["Vẫn thiếu? Mới bật", "Lý do phải là khoảng trống đã đo được"],
     ], "Quy tắc rất thẳng: chạy eval khi chưa bật. Tối ưu chính prompt trước. Nếu độ chính xác vẫn chưa đạt, lúc đó mới cân nhắc bật. Lý do để bật phải đến từ khoảng trống độ chính xác đã đo, không phải giả định bật lên cũng chẳng hại gì.", "blue"),
     quote("Đổi mô hình là một lần triển khai mã nguồn — và phải được đối xử đúng như vậy.", "Cổng eval", "mọi thay đổi mô hình là thay đổi hành vi",
-      "Đổi mô hình là một lần triển khai mã nguồn, và phải được đối xử đúng như vậy."),
+      "Mọi thay đổi mô hình đều là thay đổi hành vi của hệ thống. Hoán đổi giữa hai mô hình là một lần triển khai mã nguồn, và phải được đối xử đúng như vậy."),
     check("Tối thiểu cần 3 thứ", "Cổng eval trước khi phát hành", [
       "Bộ prompt kiểm thử có đầu ra chuẩn đã xác thực",
       "Hàm chấm điểm: rubric bằng mô hình hoặc bằng code",
       "Ngưỡng chênh lệch đặt TRƯỚC khi chạy eval",
-    ], "Tối thiểu ba thứ: bộ prompt kiểm thử phủ đúng công việc thực tế, có đầu ra chuẩn. Một hàm chấm điểm, bằng rubric hoặc code. Và một ngưỡng đặt trước khi chạy, dưới ngưỡng thì không phát hành.", "green"),
+    ], "Tối thiểu cần ba thứ: một bộ prompt kiểm thử tuyển chọn, có đầu ra chuẩn đã xác thực, phủ đúng phân bố công việc thực tế. Một hàm chấm điểm, bằng mô hình theo rubric hoặc bằng code. Và một ngưỡng chênh lệch đặt trước, dưới ngưỡng thì không phát hành. Đặt ngưỡng sau khi chạy eval là viết tiêu chí nghiệm thu sau khi đã build xong.", "green"),
     outro(["Team bạn có", "cổng eval chưa?"], "Comment Có / Chưa 👇", "Team bạn đã có cổng eval trước mỗi lần đổi mô hình chưa? Comment nhé."),
   ]),
 
@@ -122,9 +122,9 @@ export default [
     ], "Kết quả: Sonnet trung bình không phẩy chín tư, Haiku trung bình không phẩy tám sáu. Nhưng độ lệch tập trung ở hai loại tài liệu, nơi Haiku chỉ đạt không phẩy bảy mốt và không phẩy bảy tư. Các loại còn lại đều trong ngưỡng.",
       { decimals: 2, highlightIndex: 2, footnote: "Ngưỡng hoàn tác: mọi loại tài liệu ≥ 0.85", accent: "amber" }),
     compare("Tiêu chí hoàn tác đã chốt TRƯỚC", ["Chuyển toàn phần", "Bị bác: 2 loại tài liệu < 0.85"], ["Chuyển bán phần", "2 loại khó → Sonnet, còn lại → Haiku qua bộ phân loại sẵn có"],
-      "Tiêu chí chốt trước: loại tài liệu nào dưới không phẩy tám lăm thì bác. Hai loại rơi dưới ngưỡng, nên chuyển toàn phần bị bác. Giải pháp: hai loại khó giữ Sonnet, còn lại sang Haiku. Chi phí giảm mà chất lượng giữ nguyên.", "green"),
+      "Tiêu chí hoàn tác đã chốt từ trước: bất kỳ loại tài liệu nào dưới không phẩy tám lăm thì bác bỏ. Hai loại đã vượt ranh giới, nên chuyển toàn phần bị bác. Giải pháp: định tuyến hai loại khó về Sonnet qua bộ phân loại sẵn có, các loại còn lại sang Haiku. Chi phí giảm đáng kể mà không suy giảm chất lượng.", "green"),
     quote("Tiêu chí hoàn tác quyết định trước khi có dữ liệu — để khi số liệu về, không ai phải tự thương lượng với chính mình.", "Bài học", "điểm trung bình tổng sẽ che khuất phương án bán phần",
-      "Tiêu chí hoàn tác quyết định trước khi có dữ liệu, để khi số liệu về, không ai phải tự thương lượng với chính mình."),
+      "Bài học không nằm ở các con số, mà ở chỗ tiêu chí hoàn tác được quyết định trước khi dữ liệu về. Khi số liệu xuất hiện, đội không phải tự thương lượng với chính mình, và bộ eval làm lộ ra phương án bán phần mà một điểm trung bình duy nhất sẽ che khuất."),
     outro(["Bạn có đặt", "ngưỡng trước không?"], "Comment nhé 👇", "Khi đổi mô hình, bạn có đặt ngưỡng hoàn tác trước khi chạy eval không? Comment nhé."),
   ]),
 
@@ -149,13 +149,13 @@ export default [
     ], "Kết quả: chi phí hằng tháng giảm bảy mươi mốt phần trăm. Độ trễ trung vị giảm từ hai nghìn ba trăm xuống chín trăm bốn mươi mili giây. Điểm hài lòng giữ nguyên.",
       { footnote: "Chi phí hằng tháng giảm 71% · hài lòng giữ nguyên", highlightIndex: 1, accent: "green" }),
     quote("Không chọn mô hình đồng nghĩa với chọn mô hình đắt nhất.", "Bài học", "eval là thứ duy nhất giúp quyết định bậc mô hình bảo vệ được",
-      "Không chọn mô hình đồng nghĩa với chọn mô hình đắt nhất.", "red"),
+      "Ba bài học. Không quyết định bậc mô hình tự nó là một quyết định ngầm, rơi vào phương án đắt nhất. Chi phí lộ ra chậm hơn quá trình xây dựng nhiều tuần. Và thiếu eval lúc xây dựng thì không có căn cứ nào để phản biện câu dùng mô hình tốt nhất.", "red"),
     outro(["Mỗi bước của bạn", "dùng mô hình nào?"], "Comment pipeline của bạn 👇", "Mỗi bước trong pipeline của bạn đang dùng mô hình nào? Comment nhé."),
   ]),
 
   video("08.8", "Kiểm tra: tìm tham số chịu tải của chi phí & độ trễ", [
     hook("Kiểm tra · Máy tính chi phí", ["Chi phí và độ trễ", "đều phải", "trong ngân sách"], ["trong ngân sách"],
-      "Bài kiểm tra: tìm tham số nào thật sự chi phối chi phí và độ trễ.", "bulb", "amber"),
+      "Bài kiểm tra với máy tính chi phí và độ trễ: chỉnh bậc mô hình, chiến lược ngữ cảnh, số lời gọi mỗi ngày và extended thinking, sao cho cả chi phí lẫn độ trễ đều nằm trong ngân sách.", "bulb", "amber"),
     slides("4 nút điều chỉnh", [
       ["Bậc mô hình", "Opus · Sonnet · Haiku", "brain"],
       ["Chiến lược ngữ cảnh", "Luỹ tiến · Nguyên khối", "doc"],

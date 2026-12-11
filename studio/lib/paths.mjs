@@ -23,6 +23,11 @@ export const DATA_DIR = pickDataDir();
 export const JOBS_DIR = path.join(DATA_DIR, "jobs");
 export const TMP_DIR = path.join(DATA_DIR, "tmp");
 export const PREVIEWS_DIR = path.join(DATA_DIR, "previews");
+
+// Remotion (and anything else using os.tmpdir()) writes frames to TMPDIR: keep it with the data dir,
+// not on the nearly-full root disk.
+fs.mkdirSync(TMP_DIR, { recursive: true });
+if (!process.env.STUDIO_KEEP_TMPDIR) process.env.TMPDIR = TMP_DIR;
 export const DB_FILE = path.join(DATA_DIR, "db.json");
 export const GOOGLE_CREDENTIALS_FILE = path.join(DATA_DIR, "google-credentials.json");
 export const GOOGLE_TOKEN_FILE = path.join(DATA_DIR, "google-token.json");

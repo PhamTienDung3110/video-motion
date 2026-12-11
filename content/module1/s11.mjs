@@ -9,7 +9,7 @@ export default [
       "Bài tổng hợp: ghép cả năm quyết định của module thành một kiến trúc hoàn chỉnh mà bạn dám bảo vệ trước hội đồng thẩm định.", "frame", "purple"),
     story("Đề bài", "Hãng luật 180 luật sư · rà soát hợp đồng",
       "Luật sư cộng sự cao cấp mất 12–18 giờ/tuần đọc hợp đồng (trung bình 35 trang) để gắn cờ điều khoản lệch playbook; đầu ra là PDF sửa đỏ kèm ghi chú. Hãng dùng iManage, có LLM gateway riêng đã được CIO duyệt, chịu ràng buộc bảo mật luật sư–thân chủ. Mục tiêu: giảm 60% thời gian, luật sư cao cấp vẫn là người duyệt cuối.",
-      "Hãng luật một trăm tám mươi luật sư. Luật sư cao cấp mất mười hai tới mười tám giờ mỗi tuần rà hợp đồng theo playbook. Hãng dùng iManage, có LLM gateway đã duyệt, và chịu ràng buộc bảo mật thân chủ. Mục tiêu: giảm sáu mươi phần trăm thời gian, luật sư vẫn duyệt cuối. Dừng video và tự phác trước nhé.", "blue", "Đề bài"),
+      "Hãng luật một trăm tám mươi luật sư. Luật sư cộng sự cao cấp mất mười hai tới mười tám giờ mỗi tuần đọc hợp đồng, trung bình ba mươi lăm trang, để gắn cờ điều khoản lệch playbook của hãng. Hãng dùng iManage, có LLM gateway riêng đã được duyệt, và chịu ràng buộc bảo mật luật sư thân chủ. Mục tiêu: giảm sáu mươi phần trăm thời gian, nhưng luật sư cao cấp vẫn duyệt cuối. Dừng video và tự phác kiến trúc trước nhé.", "blue", "Đề bài"),
     slides("4 phương án", [
       ["A · Claude.ai + Project", "Luật sư tải hợp đồng vào Project có playbook. Workflow song song, Sonnet, luỹ tiến.", "monitor"],
       ["B · API, nạp cả playbook", "Sau SSO + gateway. Toàn bộ playbook nhồi vào system prompt mọi lời gọi.", "doc"],
@@ -30,7 +30,7 @@ export default [
       "Phân việc: iManage lấy tài liệu · playbook có phiên bản ở hệ thống hãng · Claude trích, phân loại, soạn redline",
       "Mô hình & ngữ cảnh: Sonnet + luỹ tiến; thinking chỉ khi eval chứng minh",
       "Con người: luật sư cao cấp ký duyệt, điều khoản độ tin cậy thấp được gắn cờ",
-    ], "Phương án D chốt đủ năm quyết định. Điểm truy cập: API sau SSO và gateway. Mẫu: workflow song song kèm evaluator. Phân việc: iManage lấy tài liệu, playbook truy xuất theo điều khoản, Claude trích xuất và soạn sửa đỏ. Mô hình: Sonnet mặc định, ngữ cảnh luỹ tiến. Con người: luật sư cao cấp ký duyệt mọi đầu ra.", "green"),
+    ], "Phương án D chốt đủ năm quyết định. Điểm truy cập: API hoặc SDK trong ứng dụng web nội bộ, SSO và gateway đã duyệt. Mẫu: workflow song song từng phần, kèm evaluator cưỡng chế schema. Phân việc: iManage lấy tài liệu, playbook có phiên bản nằm ở hệ thống của hãng và được truy xuất theo điều khoản, Claude trích xuất, phân loại và soạn bản sửa đỏ. Mô hình và ngữ cảnh: Sonnet mặc định, ngữ cảnh luỹ tiến, extended thinking chỉ bật khi eval chứng minh. Con người: luật sư cao cấp ký duyệt mọi đầu ra, điều khoản độ tin cậy thấp được gắn cờ.", "green"),
     outro(["Thiết kế của bạn", "gần phương án nào?"], "Comment A / B / C / D 👇", "Thiết kế bạn tự phác gần với phương án nào nhất? Comment nhé."),
   ]),
 

@@ -8,14 +8,14 @@ const RT = "4 tuyến triển khai";
 export default [
   video("10.1", "Chọn điểm truy cập: Claude.ai, Claude Code, Cowork, Chrome, Excel", [
     hook("Điểm truy cập & quản trị", ["3 quyết định", "nối tiếp nhau", "đúng thứ tự"], ["đúng thứ tự"],
-      "Đối tác tiêu thụ Claude thế nào? Ba quyết định nối tiếp, và đi đúng thứ tự tránh được phần lớn sai lầm tích hợp.", "pin", "amber"),
+      "Sau khi chọn mô hình và mẫu kiến trúc, kiến trúc sư quyết định cách đối tác tiêu thụ Claude qua ba quyết định nối tiếp. Đi đúng thứ tự giúp tránh những sai lầm tích hợp và quản trị phổ biến nhất.", "pin", "amber"),
     flow("Đi đúng thứ tự", [
       ["Điểm truy cập", "Hợp với người dùng và công việc nào?"],
       ["Giao diện lập trình", "Hợp nhu cầu tích hợp của đội kỹ thuật?"],
       ["Tuyến triển khai", "Khớp cam kết mua sắm và tuân thủ?"],
     ], "Một: điểm truy cập nào phù hợp đối tượng và công việc. Hai: giao diện lập trình nào hợp nhu cầu tích hợp của đội kỹ thuật. Ba: tuyến triển khai đám mây nào khớp cam kết mua sắm và tuân thủ của đối tác.", "blue"),
     item(1, 5, EP, "Claude.ai · web, di động, desktop", "Chat dùng ngay, Projects, trình kết nối. Claude for Work thêm SSO, quản trị, cam kết không huấn luyện. Không tự xây — nhưng cũng không nhúng/tuỳ biến được.",
-      "Một: Claude chấm ai, trên web, di động và desktop, có Projects và trình kết nối. Gói Team và Enterprise thêm SSO, quản trị và nhật ký kiểm toán. Không tốn công xây, đổi lại không nhúng hay tuỳ biến được giao diện.", "monitor", "blue"),
+      "Điểm truy cập là lớp vỏ quyết định ai tương tác với Claude, chạm được công cụ nào, và đội phải tự code bao nhiêu. Một: Claude chấm ai, trên web, di động và desktop. Chat dùng ngay, có Projects và trình kết nối. Gói Team và Enterprise của Claude for Work thêm SSO, quản trị, nhật ký kiểm toán và cam kết không dùng dữ liệu để huấn luyện. Chi phí tự xây bằng không, đổi lại không nhúng hay tuỳ biến được giao diện.", "monitor", "blue"),
     item(2, 5, EP, "Claude Code · terminal, IDE, desktop, web", "Môi trường kỹ thuật phần mềm kiểu tác tử: đọc repo, sửa nhiều tệp, chạy lệnh. Rất mạnh với mã — lệch hình thái cho việc phi kỹ thuật.",
       "Hai: Claude Code, môi trường kỹ thuật phần mềm kiểu tác tử, đọc kho mã, sửa nhiều tệp, chạy lệnh shell trong ranh giới phân quyền. Dành cho kỹ sư phần mềm. Rất mạnh với mã nguồn, nhưng lệch hình thái nếu ép dùng cho chăm sóc khách hàng hay nghiệp vụ ngoài kỹ thuật.", "code", "red"),
     item(3, 5, EP, "Claude Cowork", "Tác tử trên máy tính cho người không lập trình: thao tác tệp và ứng dụng cục bộ. Hành động thật — đổi lại cần khoanh quyền chặt và giám sát.",
@@ -49,7 +49,7 @@ export default [
 
   video("10.3", "Claude Code: lớp định hình và lớp quản trị", [
     hook("Tuỳ biến Claude Code", ["Tác tử biết gì", "và", "được chạm vào đâu"], ["được chạm vào đâu"],
-      "Với Claude Code, mỗi tuỳ biến phải vào đúng lớp: định hình, hoặc quản trị.", "code", "red"),
+      "Chọn Claude Code mở ra quyết định thứ hai: đặt mỗi tuỳ biến vào đúng lớp. Có hai nhóm: định hình tác tử biết và làm gì, và quản trị tác tử được phép chạm tới đâu.", "code", "red"),
     slides("Định hình · tác tử biết gì, làm gì", [
       ["CLAUDE.md", "Tự nạp khi mở phiên: chỉ dẫn thường trực, cấu trúc repo, quy ước nhóm.", "doc"],
       ["Skills", "Quy trình nạp theo nhu cầu, giữ context gọn: commit-push-PR, release notes, migration.", "bookmark"],
@@ -60,7 +60,7 @@ export default [
       ["Hooks", "Script tất định theo sự kiện vòng đời — mô hình không thể bỏ qua.", "alert"],
       ["Chế độ quyền & phê duyệt", "Default, acceptEdits, Plan, Auto, dontAsk, bypassPermissions.", "ban"],
       ["Sandboxing", "Cô lập mức hệ điều hành / container: tệp, mạng, lệnh.", "frame"],
-    ], "Nhóm quản trị. Hooks: script tất định mô hình không thể bỏ qua, cho cổng kiểm soát cứng. Chế độ quyền: từ hỏi trước mọi thao tác, tới chỉ đọc, tới bỏ qua quyền chỉ trong container cô lập. Sandboxing: ranh giới tệp, mạng và lệnh.", "red"),
+    ], "Nhóm quản trị. Hooks: script tất định chạy ở các sự kiện vòng đời, mô hình không thể bỏ qua, dùng cho cổng kiểm soát cứng. Ranh giới quyền và luồng phê duyệt: sáu chế độ, từ default hỏi trước mọi thao tác, tới plan chỉ đọc, dontAsk cho CI khoá chặt, và bypassPermissions chỉ dùng trong container cô lập. Sandboxing: cô lập ở tầng hệ điều hành hay container, áp ranh giới tệp, mạng và lệnh.", "red"),
     compare("Permissions vs Hooks", ["Nhầm", "Dùng lời nhắc trong prompt để đảm bảo điều bắt buộc"], ["Đúng", "Permissions: được chạm gì · Hooks: điều BẮT BUỘC xảy ra trước/sau hành động"],
       "Phân biệt: quyền hạn kiểm soát tác tử được chạm vào gì. Hooks kiểm soát điều bắt buộc phải xảy ra trước hoặc sau hành động. Khi sai sót có phạm vi ảnh hưởng lớn, chỉ hộp thoại hỏi duyệt là chưa đủ, chính môi trường phải cưỡng chế ranh giới.", "green"),
     outro(["Bạn dùng", "chế độ quyền nào?"], "Comment chế độ của bạn 👇", "Bạn đang chạy Claude Code ở chế độ quyền nào? Comment nhé."),
@@ -68,7 +68,7 @@ export default [
 
   video("10.4", "Tuyến triển khai: Anthropic, Bedrock, Vertex AI, Foundry", [
     hook("Tuyến triển khai", ["Cùng một Claude", "khác nhau", "ở lớp vỏ"], ["ở lớp vỏ"],
-      "Tuyến triển khai: lưu lượng suy luận kết thúc ở đâu. Mô hình như nhau trên cả bốn tuyến, nên quy tắc chọn nằm ở chỗ khác.", "pin", "green"),
+      "Bên dưới điểm truy cập và giao diện lập trình là tuyến triển khai: lưu lượng suy luận kết thúc ở đâu. Cùng một mô hình hành xử nhất quán trên cả bốn tuyến, nên quy tắc chọn không nằm ở trí thông minh mô hình.", "pin", "green"),
     item(1, 4, RT, "Anthropic first-party", "api.anthropic.com, API key, thanh toán trực tiếp. Mặc định khi không ràng buộc cloud, hoặc cần tính năng mới ngay ngày ra mắt.",
       "Một: Anthropic trực tiếp, xác thực bằng API key, thanh toán thẳng với Anthropic. Mặc định khi không có ràng buộc mua sắm đám mây, hoặc cần tính năng mới ngay ngày ra mắt.", "star", "amber"),
     item(2, 4, RT, "AWS Bedrock", "Tính phí vào tài khoản AWS, xác thực IAM, inference profiles cho định tuyến liên vùng. Cho đối tác có cam kết AWS.",
@@ -81,7 +81,7 @@ export default [
       ["star", "Giữ nguyên", "Hành vi mô hình, prompt, chiến lược eval, tool use, cơ chế context window", "green"],
       ["wrench", "Thay đổi", "Mã mô hình, vùng khả dụng, khái niệm riêng của CSP", "amber"],
       ["bpm", "Độ trễ tính năng", "Tuyến CSP thường chậm hơn API chính chủ vài tuần", "red"],
-    ], "Giữ nguyên: hành vi mô hình, prompt, eval, gọi công cụ. Thay đổi: mã mô hình, vùng khả dụng. Đánh đổi chính: tuyến đám mây thường có tính năng mới chậm hơn API chính chủ vài tuần."),
+    ], "Giữ nguyên qua các tuyến: hành vi mô hình, kỹ thuật prompt, chiến lược đánh giá, gọi công cụ, cơ chế context window. Thay đổi: mã định danh mô hình, vùng khả dụng, và các khái niệm riêng của từng nhà cung cấp đám mây. Và đánh đổi chính: các tuyến đám mây thường chậm hơn API chính chủ vài tuần, hoặc lâu hơn với tính năng lớn."),
     cards("Skills cũng là cơ chế tích hợp ở tầng API", [
       ["bookmark", "Đính kèm vào request", "Tham số container.skills, quản lý phiên bản qua /v1/skills", "blue"],
       ["code", "Cần Code Execution Tool", "Phụ thuộc môi trường thực thi sandbox", "amber"],
@@ -92,7 +92,7 @@ export default [
 
   video("10.5", "Ngành bị quản lý chặt: tuân thủ lọc kiến trúc trước chi phí", [
     hook("Bảo mật & tuân thủ", ["Tuân thủ", "loại phương án", "trước cả chi phí"], ["trước cả chi phí"],
-      "Trong ngành bị quản lý chặt, tuân thủ lọc kiến trúc trước cả chi phí. Hãy hỏi ràng buộc tuân thủ ngay từ đầu.", "ban", "red"),
+      "Trong ngành bị quản lý chặt, quy định tuân thủ sẽ lọc bớt kiến trúc trước cả khi xét chi phí, trải nghiệm hay công xây dựng. Hãy nêu ràng buộc tuân thủ ngay đầu cuộc trao đổi.", "ban", "red"),
     item(1, 5, "Ràng buộc ngành", "Bảo mật luật sư – thân chủ", "Loại: gói Claude.ai cá nhân. Qua: API/SDK sau ứng dụng nội bộ, SSO, LLM gateway của hãng ghi mọi lời gọi.",
       "Một: bảo mật luật sư thân chủ. Thường loại các gói Claude chấm ai cá nhân và mọi bề mặt hãng không kiểm toán được đầu cuối. Phương án qua được: API hoặc SDK đặt sau ứng dụng nội bộ, xác thực SSO, định tuyến qua LLM gateway của hãng ghi lại mọi lời gọi.", "ban", "red"),
     item(2, 5, "Ràng buộc ngành", "HIPAA · dữ liệu y tế", "Loại: tuyến chưa có BAA phủ đúng cấu hình. BAA ở tuyến này không tự áp sang tuyến khác; beta thường bị loại.",
@@ -107,13 +107,13 @@ export default [
       ["alert", "Chi phí", "Mỗi điểm truy cập có chi phí riêng — đừng chọn nhiều hơn một nếu không cần", "red"],
       ["ban", "Độ phức tạp", "Hai lỗi phổ biến: ép Claude Code cho việc phi kỹ thuật, dựng MCP khi không cần", "blue"],
       ["eye", "Rủi ro", "Chọn sai thì viết lại cả mã lẫn thói quen đội đã hình thành", "amber"],
-    ], "Mỗi điểm truy cập có chi phí tích hợp riêng, đừng chọn nhiều hơn mức cần. Hai lỗi phổ biến: ép Claude Code cho việc phi kỹ thuật, và dựng MCP khi không cần dùng chung."),
+    ], "Mỗi điểm truy cập mang chi phí tích hợp và vận hành, đừng chọn nhiều hơn một trừ khi bài toán thật sự trải trên nhiều bề mặt. Hai lỗi phổ biến nhất: ép Claude Code cho việc phi kỹ thuật, và mặc định dựng MCP khi không cần dùng chung. Điểm truy cập phải đi theo công việc. Chọn sai thì không chỉ viết lại mã, mà cả thói quen đội đã hình thành."),
     outro(["Ngành bạn có", "ràng buộc nào?"], "Comment ngành của bạn 👇", "Ngành của bạn có ràng buộc tuân thủ nào ảnh hưởng tới kiến trúc AI? Comment nhé."),
   ]),
 
   video("10.6", "Cảnh giác: chọn Claude Code cho bài toán ngoài kỹ thuật", [
     hook("Lưu ý · Điểm truy cập", ["Claude Code", "cho nhân viên", "chi nhánh ngân hàng?"], ["chi nhánh ngân hàng?"],
-      "Claude Code gây ấn tượng mạnh, nên các đội hay chọn nó cả khi không cần. Đây là một bản thiết kế như vậy.", "alert", "red"),
+      "Claude Code tạo ấn tượng rất mạnh, và đó là rủi ro: các đội mặc định tìm đến nó ngay cả khi công việc không cần. Đây là một bản thiết kế thật đối tác gửi nhờ thẩm định.", "alert", "red"),
     story("Kiến trúc đề xuất", "Trợ lý vận hành cho ngân hàng khu vực",
       "Nhân viên chi nhánh cần tra số dư, đặt lịch hẹn, trả lời câu hỏi chính sách. Đề xuất: (1) Claude Code trên laptop chi nhánh, CLAUDE.md riêng mỗi chi nhánh; (2) MCP server cho CSDL khách hàng, lịch hẹn, kho chính sách; (3) subagents chạy kiểm tra tuân thủ ở mọi lượt.",
       "Ngân hàng muốn trợ lý vận hành cho nhân viên chi nhánh: tra số dư, đặt lịch hẹn, trả lời câu hỏi chính sách. Đề xuất gồm ba phần: Claude Code chạy trên laptop chi nhánh, mỗi chi nhánh một tệp CLAUDE chấm em đi riêng. Các MCP server cho cơ sở dữ liệu khách hàng, lịch hẹn và kho chính sách. Và subagents chạy kiểm tra tuân thủ ở mọi lượt.", "blue", "Bản bàn giao của đối tác"),
@@ -121,17 +121,17 @@ export default [
       ["code", "Điểm truy cập chọn trước người dùng", "Nhân viên chi nhánh không dùng terminal", "red"],
       ["pin", "MCP bê từ dự án cũ", "Ngân hàng không có client Claude nào khác để tái sử dụng", "amber"],
       ["robot", "Tuân thủ giao cho subagents", "Luồng hệ quả nhất chạy trên lớp tất định yếu nhất", "blue"],
-    ], "Ba lỗi. Một: chọn điểm truy cập trước khi gọi tên người dùng, mà nhân viên chi nhánh không dùng terminal. Hai: MCP bê từ dự án trước sang, dù không có client nào khác. Ba: kiểm tra tuân thủ, việc hệ trọng nhất, lại giao cho subagents, lớp kém tất định nhất."),
+    ], "Ba cơ chế gây lỗi. Một: điểm truy cập bị chọn trước khi gọi tên người dùng, mà nhân viên chi nhánh không dùng terminal. Hai: MCP bị bê từ dự án trước sang làm mặc định, trong khi ngân hàng không có client Claude nào khác. Ba: kiểm tra tuân thủ, luồng có hệ quả lớn nhất, lại giao cho subagents, lớp có bảo đảm tất định yếu nhất. Mẫu thiết kế đã bị đảo ngược."),
     compare("Kiến trúc đúng ngay từ đầu", ["Đề xuất", "Claude Code + MCP + subagents tuân thủ"], ["Đúng", "Web app gọi API · tuân thủ trong mã server tất định · SSO ngân hàng · kiểm toán mọi tool call"],
       "Kiến trúc phù hợp là một ứng dụng web tuỳ chỉnh gọi trực tiếp API. Kiểm tra tuân thủ nằm trong mã phía máy chủ mang tính tất định. Giao diện xác thực qua SSO của ngân hàng, hợp quy trình nghiệp vụ. Mọi lời gọi công cụ được kiểm toán tại biên máy chủ.", "green"),
     quote("Điểm truy cập phải đi theo người dùng và công việc — không theo dự án trước.", "Bài học", "với tay chọn công cụ quen = trả tiền cho năng lực không cần",
-      "Điểm truy cập phải đi theo người dùng và công việc, không theo dự án trước.", "red"),
+      "Bài học: lựa chọn điểm truy cập phải đi theo người dùng và công việc. Với tay chọn Claude Code hay MCP chỉ vì dự án trước đã dùng là trả tiền cho những năng lực đối tác không hề cần.", "red"),
     outro(["Bạn từng thấy", "lỗi này chưa?"], "Comment nhé 👇", "Bạn đã từng thấy dự án nào chọn công cụ theo thói quen thay vì theo người dùng chưa? Comment nhé."),
   ]),
 
   video("10.7", "Kiểm tra: chọn điểm truy cập & gọi tên đánh đổi quyết định", [
     hook("Kiểm tra · Chọn điểm truy cập", ["Đúng điểm truy cập", "nhưng sai lý do", "vẫn là sai"], ["vẫn là sai"],
-      "Năm kịch bản. Chọn đúng cả điểm truy cập lẫn lý do; đúng đáp án mà sai lý do vẫn không tính.", "bulb", "amber"),
+      "Với mỗi kịch bản, phải chọn đúng cả điểm truy cập lẫn sự đánh đổi dẫn dắt lựa chọn đó. Đúng đáp án nhưng sai lý do vẫn không tính. Ví dụ mẫu: đội vận hành không chuyên kỹ thuật cần trợ lý chat trên tài liệu nội bộ, đáp án là Claude chấm ai kèm Project, vì đánh đổi quyết định là đối tượng người dùng.", "bulb", "amber"),
     quiz("Kịch bản 2", "Ngân hàng chạy AWS, có thoả thuận doanh nghiệp, cần trợ lý truy xuất core banking cho chuyên viên tín dụng.", [
       "AWS Bedrock — độ sâu tích hợp",
       "claude.ai Enterprise — độ sâu tích hợp",
